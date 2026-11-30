@@ -1,15 +1,15 @@
 name = "Cleanroom Relauncher"
-filename = "!cleanroom-relauncher-1.1.4.jar"
+filename = "!cleanroom-relauncher-1.3.0.jar"
 side = "client"
 
 [download]
 hash-format = "sha1"
-hash = "3b8adfb23f353635895798fb058343c75ef2bcdb"
+hash = "501b3b38e782d1d1655dbb7921962d6aaf0e25f8"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 8839582
+file-id = 9290129
 project-id = 1214490
 
 [option]

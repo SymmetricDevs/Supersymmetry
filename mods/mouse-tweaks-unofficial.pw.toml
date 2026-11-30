@@ -1,13 +1,13 @@
 name = "Mouse Tweaks Unofficial"
-filename = "mousetweaks-1.12.2-3.1.5.jar"
+filename = "mousetweaks-1.12.2-3.2.1.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "793920175608d000688a88fce14f4c04efdedc58"
+hash = "d7e7548cebe5016c81b18110eff7c22e1289fefa"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 5876158
+file-id = 9330373
 project-id = 461660
