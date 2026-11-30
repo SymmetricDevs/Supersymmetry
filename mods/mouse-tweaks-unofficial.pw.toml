@@ -1,6 +1,6 @@
 name = "Mouse Tweaks Unofficial"
 filename = "mousetweaks-1.12.2-3.2.1.jar"
-side = "both"
+side = "client"
 
 [download]
 hash-format = "sha1"
