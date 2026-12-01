@@ -1,13 +1,7 @@
 {
-  "preRequisiteTypes:7": [
-    0,
-    1,
-    0
-  ],
   "preRequisites:11": [
     1706791533,
-    1913677484,
-    1253484270
+    1913677484
   ],
   "properties:10": {
     "betterquesting:10": {

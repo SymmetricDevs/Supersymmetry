@@ -1,6 +1,6 @@
 {
   "preRequisites:11": [
-    1855192630
+    68366121
   ],
   "properties:10": {
     "betterquesting:10": {
@@ -17,5 +17,15 @@
     }
   },
   "questID:3": 1222175954,
-  "tasks:9": {}
+  "tasks:9": {
+    "0:10": {
+      "requiredFluids:9": {
+        "0:10": {
+          "Amount:3": 1000,
+          "FluidName:8": "epoxy_molding_compound"
+        }
+      },
+      "taskID:8": "bq_standard:fluid"
+    }
+  }
 }

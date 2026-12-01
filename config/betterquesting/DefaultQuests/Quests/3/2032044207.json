@@ -15,5 +15,26 @@
     }
   },
   "questID:3": 2032044207,
-  "tasks:9": {}
+  "tasks:9": {
+    "0:10": {
+      "requiredItems:9": {
+        "0:10": {
+          "Count:3": 1,
+          "Damage:2": 2758,
+          "id:8": "gregtech:meta_item_2"
+        },
+        "1:10": {
+          "Count:3": 1,
+          "Damage:2": 2795,
+          "id:8": "gregtech:meta_item_2"
+        },
+        "2:10": {
+          "Count:3": 1,
+          "Damage:2": 2789,
+          "id:8": "gregtech:meta_item_2"
+        }
+      },
+      "taskID:8": "bq_standard:retrieval"
+    }
+  }
 }

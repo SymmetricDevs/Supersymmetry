@@ -1,21 +1,40 @@
 {
   "preRequisites:11": [
-    2097328808
+    1855192630
   ],
   "properties:10": {
     "betterquesting:10": {
       "desc:8": "susy.quest.db.68366121.desc",
       "frame:8": "GATE",
       "icon:10": {
-        "id:8": "appliedenergistics2:dummy_fluid_item",
-        "tag:10": {
-          "FluidName:8": "cresol_novolacs_oligomer"
-        }
+        "Damage:2": 4200,
+        "id:8": "gregtech:meta_dust"
       },
       "ismain:1": 1,
       "name:8": "susy.quest.db.68366121.title"
     }
   },
   "questID:3": 68366121,
-  "tasks:9": {}
+  "tasks:9": {
+    "0:10": {
+      "requiredFluids:9": {
+        "0:10": {
+          "Amount:3": 1000,
+          "FluidName:8": "cresol_novolacs_oligomer"
+        }
+      },
+      "taskID:8": "bq_standard:fluid"
+    },
+    "1:10": {
+      "index:3": 1,
+      "requiredItems:9": {
+        "0:10": {
+          "Count:3": 1,
+          "Damage:2": 4200,
+          "id:8": "gregtech:meta_dust"
+        }
+      },
+      "taskID:8": "bq_standard:retrieval"
+    }
+  }
 }

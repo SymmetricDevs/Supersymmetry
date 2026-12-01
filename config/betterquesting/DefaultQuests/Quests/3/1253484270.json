@@ -1,6 +1,5 @@
 {
   "preRequisites:11": [
-    1468576597,
     74028351
   ],
   "properties:10": {
@@ -16,5 +15,26 @@
     }
   },
   "questID:3": 1253484270,
-  "tasks:9": {}
+  "tasks:9": {
+    "0:10": {
+      "requiredItems:9": {
+        "0:10": {
+          "Count:3": 1,
+          "Damage:2": 7518,
+          "id:8": "gregtech:meta_item_2"
+        },
+        "1:10": {
+          "Count:3": 1,
+          "Damage:2": 7516,
+          "id:8": "gregtech:meta_item_2"
+        },
+        "2:10": {
+          "Count:3": 1,
+          "Damage:2": 7517,
+          "id:8": "gregtech:meta_item_2"
+        }
+      },
+      "taskID:8": "bq_standard:retrieval"
+    }
+  }
 }

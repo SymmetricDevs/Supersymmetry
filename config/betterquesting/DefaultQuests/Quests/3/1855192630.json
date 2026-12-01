@@ -1,7 +1,6 @@
 {
   "preRequisites:11": [
-    68366121,
-    745182757
+    407
   ],
   "properties:10": {
     "betterquesting:10": {
@@ -18,5 +17,15 @@
     }
   },
   "questID:3": 1855192630,
-  "tasks:9": {}
+  "tasks:9": {
+    "0:10": {
+      "requiredFluids:9": {
+        "0:10": {
+          "Amount:3": 1000,
+          "FluidName:8": "epichlorohydrin"
+        }
+      },
+      "taskID:8": "bq_standard:fluid"
+    }
+  }
 }
