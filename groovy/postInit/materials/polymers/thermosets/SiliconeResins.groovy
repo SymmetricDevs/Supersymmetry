@@ -27,7 +27,7 @@ DT.recipeBuilder()
     .fluidOutputs(fluid('methyltrichlorosilane') * 100)
     .fluidOutputs(fluid('methyldichlorosilane') * 50)
     .fluidOutputs(fluid('trimethylsilyl_chloride') * 50)
-    .duration(400)
+    .duration(100)
     .EUt(VA[LV] * 2)
     .buildAndRegister()
 
