@@ -76,6 +76,16 @@ ASSEMBLER.recipeBuilder()
     .EUt(VA[MV])
     .buildAndRegister()
 
+ASSEMBLER.recipeBuilder()
+    .inputs(metaitem('component.capacitor.film.core'))
+    .inputs(ore('wireFineAnnealedCopper') * 2)
+    .fluidInputs(fluid('high_temperature_solder') * 72)
+    .fluidInputs(fluid('phenolic_novolacs_resin') * 50)
+    .outputs(metaitem('component.capacitor.film'))
+    .duration(120)
+    .EUt(VA[MV])
+    .buildAndRegister()
+
 // Aluminium electrolytic capacitors (HV)
 // anodization process from https://doi.org/10.1007/s12039-015-1006-8
 ELECTROLYZER.recipeBuilder()
