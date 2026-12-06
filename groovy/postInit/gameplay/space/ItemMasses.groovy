@@ -144,3 +144,6 @@ tiers.each { tier ->
     }
 }
 
+//Example ItemMassRegistry.setMass(item_tag, 000.000)
+// we doing food items now
+ItemMassRegistry.setMass(item('gregtechfoodoption:gtfo_meta_item', 77), 158) //Onion
