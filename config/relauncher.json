@@ -1,12 +1,12 @@
 {
-  "selectedVersion": "0.7.16-alpha",
-  "latestVersion": "0.7.16-alpha",
+  "selectedVersion": "0.7.19-alpha",
+  "latestVersion": "0.7.19-alpha",
   "targetJavaVersion": 25,
   "targetVendor": "Azul Zulu",
   "args": "-XX:+UseCompactObjectHeaders",
   "autoSetup": true,
   "enableRelauncher": true,
-  "fetchUpdates": true,
+  "fetchUpdates": false,
   "clearCleanroomFolder": false,
   "clearJavaProvisionFolder": false,
   "darkMode": true
