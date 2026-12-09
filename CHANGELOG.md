@@ -1,3 +1,46 @@
+# UPDATE 0.2.0.6-rc1
+## Mod Changes
+### Mod Updates
+- SusyCore 0.2.9 → 0.2.10
+- MixinBooter 11.17 → 12.7
+- Cleanroom Relauncher 1.1.4 → 1.3.0 
+- Fugue 0.24.4 → 0.25.5
+- Retro Sophisticated Backpacks 1.1.4 → 1.1.7
+- MouseTweaks 3.1.5 → 3.2.1
+### Mod Additions
+- ArchitectureCraft: Renovated (Fork of current ArchitectureCraft mod)
+### Mod Removals
+- ArchitectureCraft - TridentMC Version
+## Changes
+### New Features
+- Added silicon based Planar Transistors as an HV unlocked upgrade to Alloy-Junction Transistors. (#2121 by obihz6)
+- Extended Chisel Maker now has HEI compatibility, along with improved searchability. (sc#776 by JorgeMIng)
+### Changed Features
+- Buffed recipe outputs for Metallized Capacitor Film and Alloy-Junction Transistor Die (Step One). (#2126/#2131 by WideMann)
+- Added alternative MV recipe for Inductors and Film Capacitors using Phenolic Novolacs Resin instead of Epoxy Molding Compound. (#2131 by WideMann)
+- Increased max parallels of Ball Mill to 64. (sc#781 by BensonDE)
+- Improved Multiblock Tank flexibility by allowing the controller to be (almost) anywhere. (sc#782 by TheFriedEgg618)
+### Fixes
+- Sputtering target recipes now work with either a Nichrome or Kanthal Spring, removing a progression block. (#2125 by Fiery36)
+- Fixed backpacks being loadable on rockets. (sc#777 by lanicerine)
+And thanks to @m4n02, @JorgeMing, and @Fiery36 for helping maintain the pack.
+# UPDATE 0.2.0.5
+## Mod Changes
+### Mod Updates
+- SusyCore 0.2.7 → 0.2.9
+- Had Enough Items 4.35.0 → 4.38.1
+- HBM Doors: Refreshed 1.0.26 → 1.0.51
+## Changes
+### New Features
+- You can now obtain Mineral-Rich Sand from a Quarry in the Nether. (#2115 by BensonDE)
+### Changed Features
+- HMTA solution recipe duration has been decreased from 2.5 to 0.25 seconds. (#2120 by WideMann)
+- Increased Smoke/Flare Stack max height to 16 and decreased Incinerator clearance requirement to 3. (sc#771/774 by BensonDE)
+- MV Cargo Drones no longer require Stainless Steel. (#2124 by lanicerine)
+### Fixes
+- Eccentric Roll Crusher should (fingers crossed) finally be able to reach 32 parallels. (sc#761 by PeterKlimk)
+- The Floppy Disk Controller is no longer unobtainable. (#2123 by Fiery36)
+And thanks to @WideMann, @PeterKlimk, @Fiery36, and @costajohnt for helping maintain the pack.
 # UPDATE 0.2.0.4-rc1
 ## Mod Changes
 ### Mod Updates

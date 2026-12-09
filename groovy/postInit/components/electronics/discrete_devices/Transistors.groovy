@@ -23,7 +23,7 @@ mods.gregtech.assembler.removeByInput(480, [metaitem('foilGallium'), metaitem('w
 
 // Alloy-junction bipolar transistor (MV)
 
-Packaging.generateDicingRecipe('wafer.germanium.n_doped', 'die.alloy_junction_transistor.step_one', 4, 400, LV, false)
+Packaging.generateDicingRecipe('wafer.germanium.n_doped', 'die.alloy_junction_transistor.step_one', 32, 400, LV, false)
 
 RESISTANCE_FURNACE.recipeBuilder()
     .notConsumable(ore('springCupronickel'))
@@ -58,7 +58,60 @@ ASSEMBLER.recipeBuilder()
     .EUt(VA[MV])
     .buildAndRegister();
 
-// Signal MOSFET (EV, SMD)
+// Planar transistor (HV)
+// Sources: https://patents.google.com/patent/US3025589A/en
+//          https://patents.google.com/patent/US3698077A/en?oq=US3698077
+
+// Generate SiO2 doping mask and etch holes into it for P doped regions
+Deposition.generateSiliconDioxideGrowthRecipe('wafer.silicon.n_doped', 'wafer.transistor.planar.step_one', 400, true, 2)
+Lithography.generatePhotolithographyRecipes('wafer.transistor.planar.step_one', 'wafer.transistor.planar.step_two', 'novolac_resist', 'mask_set.transistor.planar', true)
+Etching.generateWetEtchingRecipe('wafer.transistor.planar.step_two', 'wafer.transistor.planar.step_three', 'silicon_dioxide', 400, false)
+Lithography.generateResistStrippingRecipes('wafer.transistor.planar.step_three', 'wafer.transistor.planar.step_four', 1, false, true)
+
+// Doping of boron and drive-in
+Doping.generateBoronDiffusionDopingRecipes('wafer.transistor.planar.step_four', 'wafer.transistor.planar.step_five', 400)
+Doping.generateDriveInRecipe('wafer.transistor.planar.step_five', 'wafer.transistor.planar.step_six', 400)
+
+// Generate SiO2 doping mask and etch holes into it for N doped regions
+Deposition.generateSiliconDioxideGrowthRecipe('wafer.transistor.planar.step_six', 'wafer.transistor.planar.step_seven', 400, false)
+Lithography.generatePhotolithographyRecipes('wafer.transistor.planar.step_seven', 'wafer.transistor.planar.step_eight', 'novolac_resist', 'mask_set.transistor.planar', true)
+Etching.generateWetEtchingRecipe('wafer.transistor.planar.step_eight', 'wafer.transistor.planar.step_nine', 'silicon_dioxide', 400, false)
+Lithography.generateResistStrippingRecipes('wafer.transistor.planar.step_nine', 'wafer.transistor.planar.step_ten', 1, false, true)
+
+// Doping of phosphorus and drive-in
+Doping.generatePhosphorusDiffusionDopingRecipes('wafer.transistor.planar.step_ten', 'wafer.transistor.planar.step_eleven', 400)
+Doping.generateDriveInRecipe('wafer.transistor.planar.step_eleven', 'wafer.transistor.planar.step_twelve', 400)
+
+// Generate SiO2 doping mask and etch holes into it for contact window
+Deposition.generateSiliconDioxideGrowthRecipe('wafer.transistor.planar.step_twelve', 'wafer.transistor.planar.step_thirteen', 400, false)
+Lithography.generatePhotolithographyRecipes('wafer.transistor.planar.step_thirteen', 'wafer.transistor.planar.step_fourteen', 'novolac_resist', 'mask_set.transistor.planar', true)
+Etching.generateWetEtchingRecipe('wafer.transistor.planar.step_fourteen', 'wafer.transistor.planar.step_fifteen', 'silicon_dioxide', 400, false)
+Lithography.generateResistStrippingRecipes('wafer.transistor.planar.step_fifteen', 'wafer.transistor.planar.step_sixteen', 1, false, true)
+
+// metallization 
+Deposition.generateSputteringRecipe('wafer.transistor.planar.step_sixteen', 'wafer.transistor.planar.step_seventeen', [ 'aluminium' : 396, 'silicon' : 4 ])
+Lithography.generatePhotolithographyRecipes('wafer.transistor.planar.step_seventeen', 'wafer.transistor.planar.step_eighteen', 'novolac_resist', 'mask_set.transistor.planar', false)
+Etching.generateWetEtchingRecipe('wafer.transistor.planar.step_eighteen', 'wafer.transistor.planar.step_nineteen', 'aluminium', 400, false)
+Lithography.generateResistStrippingRecipes('wafer.transistor.planar.step_nineteen', 'wafer.transistor.planar.step_twenty', 1, false, true)
+Deposition.generateSinteringRecipe('wafer.transistor.planar.step_twenty', 'wafer.transistor.planar.step_twenty_one', 400, HV)
+
+// Protection and packaging
+Mechanicals.generateBackgrindingRecipe('wafer.transistor.planar.step_twenty_one', 'wafer.transistor.planar.step_twenty_two', 400, HV)
+Deposition.generateEvaporationRecipe('wafer.transistor.planar.step_twenty_two', 'wafer.transistor.planar.step_twenty_three', 100, 'gold_antimony', false) // contact
+Deposition.generateSinteringRecipe('wafer.transistor.planar.step_twenty_three', 'wafer.transistor.planar.step_twenty_four', 400, HV)
+Packaging.generateDicingRecipe('wafer.transistor.planar.step_twenty_four', 'die.transistor.planar', 16, 400, HV)
+Packaging.generateWireBondingRecipe('die.transistor.planar', 'die.transistor.planar.bonded', 'gold', 50, HV)
+
+ASSEMBLER.recipeBuilder()
+    .inputs(metaitem('die.transistor.planar.bonded'))
+    .fluidInputs(fluid('epoxy_molding_compound') * 36)
+    .outputs(metaitem('component.transistor.planar'))
+    .duration(100)
+    .EUt(VA[HV])
+    .cleanroom(CleanroomType.CLEANROOM)
+    .buildAndRegister()
+
+// Signal MOSFET (HV, SMD)
 // Sources: https://patents.google.com/patent/US4319396A/en
 //          https://patents.google.com/patent/US4299024A/en
 
