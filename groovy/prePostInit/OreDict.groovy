@@ -35,12 +35,8 @@ ore('componentCapacitorSmall').add(metaitem('component.bme_cap'))
 ore('componentTransistor').add(metaitem('component.transistor.alloy_junction'))
 ore('componentTransistor').add(metaitem('component.transistor.planar'))
 
-ore('componentTransistorSignal').add(metaitem('component.transistor.signal_mosfet'))
 ore('componentTransistorSignal').add(metaitem('component.transistor.alloy_junction'))
 ore('componentTransistorSignal').add(metaitem('component.transistor.planar'))
-
-ore('componentTransistorSignalSilicon').add(metaitem('component.transistor.signal_mosfet'))
-ore('componentTransistorSignalSilicon').add(metaitem('component.transistor.planar'))
 
 ore('componentInductorSmall').add(metaitem('component.smd.inductor'))
 
