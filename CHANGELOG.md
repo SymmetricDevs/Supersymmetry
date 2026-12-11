@@ -1,3 +1,7 @@
+# UPDATE 0.2.0.6-patch1
+## Changes
+### Fixes
+- Fixed certain Resist Processor recipes being EV that were intended to be HV. (#2137 by obihz6)
 # UPDATE 0.2.0.6
 ## Mod Changes
 ### Mod Updates
