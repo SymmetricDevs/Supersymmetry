@@ -365,7 +365,7 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(2762, "component.transistor.planar")
         // FREE ID: 2763 - 2764
         addItem(2765, "component.clock_generator")
-        addItem(2766, "component.crystal_oscillator")
+        // FREE ID: 2766
         addItem(2767, "component.diode.schottky")
         addItem(2768, "component.floppy_controller")
         addItem(2769, "component.floppy_disk")
