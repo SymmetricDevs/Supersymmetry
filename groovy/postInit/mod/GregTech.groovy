@@ -1371,7 +1371,7 @@ CUTTER.recipeBuilder()
     .buildAndRegister();
 
 COMPRESSOR.recipeBuilder()
-    .inputs(metaitem('dustStone'))
+    .inputs(ore('dustStone'))
     .outputs(metaitem('plateStone'))
     .duration(50)
     .EUt(VA[ULV])
