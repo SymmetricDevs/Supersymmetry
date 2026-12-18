@@ -10,6 +10,10 @@ import globals.semiconductors.Deposition
 import globals.semiconductors.Packaging
 import globals.semiconductors.Doping
 
+mods.jei.ingredient.yeet(
+    metaitem('circuit.nand_chip')
+)
+
 // NAND Chip * 8
 mods.gregtech.circuit_assembler.removeByInput(120, [metaitem('circuit_board.good'), metaitem('plate.simple_system_on_chip'), metaitem('boltRedAlloy') * 2, metaitem('wireFineTin') * 2], [fluid('tin') * 144])
 mods.gregtech.circuit_assembler.removeByInput(120, [metaitem('circuit_board.good'), metaitem('plate.simple_system_on_chip'), metaitem('boltRedAlloy') * 2, metaitem('wireFineTin') * 2], [fluid('soldering_alloy') * 72])
