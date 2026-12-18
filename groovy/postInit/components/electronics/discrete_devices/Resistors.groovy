@@ -216,7 +216,6 @@ SCREEN_PRINTING.recipeBuilder()
     .cleanroom(CleanroomType.CLEANROOM)
     .buildAndRegister()
 
-
 SCREEN_PRINTING.recipeBuilder()
     .notConsumable(metaitem('screen_printing.pattern.resistor'))
     .inputs(metaitem('component.resistor.wafer.pads'))

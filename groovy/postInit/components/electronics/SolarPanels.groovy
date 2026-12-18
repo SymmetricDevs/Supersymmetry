@@ -9,7 +9,7 @@ import globals.semiconductors.Packaging
 import globals.semiconductors.Doping
 import globals.semiconductors.Mechanicals
 
-// Fire-through dielectric paste
+// Fire-through dielectric paste & stencil
 
 MIXER.recipeBuilder()
     .inputs(ore('dustSilver') * 52)
@@ -22,16 +22,33 @@ MIXER.recipeBuilder()
     .EUt(VA[MV])
     .buildAndRegister()
 
+UV_LIGHT_BOX.recipeBuilder()
+    .inputs(metaitem('mesh.stainless_steel'))
+    .notConsumable(metaitem('stencil.solar_panel'))
+    .fluidInputs(fluid('acrylate_resist_mixture') * 50)
+    .outputs(metaitem('screen_printing.pattern.solar_panel'))
+    .duration(200)
+    .EUt(VA[HV])
+    .buildAndRegister()
+
 // mono-Si
 Doping.generateIonImplantationRecipes('wafer.silicon.p_doped', 'wafer.monosilicon_photovoltaic.step_one', 100, 'arsine')
 Doping.generateIonImplantationRecipes('wafer.monosilicon_photovoltaic.step_one', 'wafer.monosilicon_photovoltaic.step_two', 100, 'boron_trifluoride')
 Doping.generateDriveInRecipe('wafer.monosilicon_photovoltaic.step_two', 'wafer.monosilicon_photovoltaic.step_three', 200)
 Deposition.generateChemicalVaporDepositionRecipe('wafer.monosilicon_photovoltaic.step_three', 'wafer.monosilicon_photovoltaic.step_four', 80, 'silicon_nitride.silane')
-Lithography.generatePhotolithographyRecipes('wafer.monosilicon_photovoltaic.step_four', 'wafer.monosilicon_photovoltaic.step_five', 'novolac_resist', 'mask.monosilicon_photovoltaic', true)
-Deposition.generateSputteringRecipe('wafer.monosilicon_photovoltaic.step_five', 'wafer.monosilicon_photovoltaic.step_six', ['aluminium' : 30, 'titanium' : 30])
-Lithography.generateResistStrippingRecipes('wafer.monosilicon_photovoltaic.step_six', 'wafer.monosilicon_photovoltaic.step_seven', 1, false, true)
-Deposition.generateSinteringRecipe('wafer.monosilicon_photovoltaic.step_seven', 'wafer.monosilicon_photovoltaic.step_eight', 200, MV)
-Packaging.generateDicingRecipe('wafer.monosilicon_photovoltaic.step_eight', 'cell.monosilicon_photovoltaic', 1, 80, MV)
+
+SCREEN_PRINTING.recipeBuilder()
+    .notConsumable(metaitem('screen_printing.pattern.solar_panel'))
+    .inputs(metaitem('wafer.monosilicon_photovoltaic.step_four'))
+    .fluidInputs(fluid('fire_through_dielectric_paste') * 10)
+    .outputs(metaitem('wafer.monosilicon_photovoltaic.step_five'))
+    .duration(100)
+    .EUt(VA[HV])
+    .cleanroom(CleanroomType.CLEANROOM)
+    .buildAndRegister()
+
+Deposition.generateSinteringRecipe('wafer.monosilicon_photovoltaic.step_five', 'wafer.monosilicon_photovoltaic.step_six', 200, MV)
+Packaging.generateDicingRecipe('wafer.monosilicon_photovoltaic.step_six', 'cell.monosilicon_photovoltaic', 1, 80, MV)
 
 // multijunction Ge/GaAs/InGaP
 // source: https://patents.google.com/patent/CN101859814B/en
