@@ -9,6 +9,19 @@ import globals.semiconductors.Packaging
 import globals.semiconductors.Doping
 import globals.semiconductors.Mechanicals
 
+// Fire-through dielectric paste
+
+MIXER.recipeBuilder()
+    .inputs(ore('dustSilver') * 52)
+    .inputs(ore('dustSmallTelluriteGlass') * 6)
+    .inputs(ore('dustSmallEthylCellulose'))
+    .inputs(ore('dustTinyEthyleneBisStearamide'))
+    .fluidInputs(fluid('terpineol_mixture') * 4300)
+    .fluidOutputs(fluid('fire_through_dielectric_paste') * 4300)
+    .duration(40)
+    .EUt(VA[MV])
+    .buildAndRegister()
+
 // mono-Si
 Doping.generateIonImplantationRecipes('wafer.silicon.p_doped', 'wafer.monosilicon_photovoltaic.step_one', 100, 'arsine')
 Doping.generateIonImplantationRecipes('wafer.monosilicon_photovoltaic.step_one', 'wafer.monosilicon_photovoltaic.step_two', 100, 'boron_trifluoride')

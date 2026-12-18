@@ -5,6 +5,8 @@ import gregtech.api.unification.material.Materials
 import gregtech.api.unification.ore.OrePrefix
 import gregtech.api.unification.stack.UnificationEntry
 
+// Alkali Cellulose (DS = 0.75)
+
 CHEMICAL_BATH.recipeBuilder()
     .inputs(ore('dustCellulose') * 4)
     .fluidInputs(fluid('manganese_ii_sulfate_solution') * 50)
@@ -15,7 +17,7 @@ CHEMICAL_BATH.recipeBuilder()
     .EUt(VA[MV])
     .buildAndRegister()
 
-// Rayon
+// Rayon (DS = 0.75)
 
 LCR.recipeBuilder()
     .fluidInputs(fluid('carbon_disulfide') * 1000)
@@ -53,7 +55,7 @@ COMPRESSOR.recipeBuilder()
     .EUt(VA[LV])
     .buildAndRegister()
 
-// Sodium Carboxymethyl Cellulose (CMC)
+// Sodium Carboxymethyl Cellulose (CMC) (DS = 0.75)
 // 4 C6H7O2(OH)2ONa + 5 ClCH2COOH + 6 NaOH -> 4 C6H7O2(OH)2OCH2COONa + HOCH2COONa + 5 H2O + 5 NaCl
 
 BR.recipeBuilder()
@@ -81,4 +83,84 @@ DT.recipeBuilder()
     .fluidOutputs(fluid('wastewater') * 11000)
     .duration(240)
     .EUt(VA[MV])
+    .buildAndRegister()
+
+// Cellulose diacetate (DS = 2.5)
+
+BR.recipeBuilder()
+    .inputs(ore('dustCellulose'))
+    .fluidInputs(fluid('sulfuric_acid') * 1000)
+    .fluidInputs(fluid('gtfo_acetic_anhydride') * 1000)
+    .fluidOutputs(fluid('acidic_cellulose_solution') * 1000)
+    .EUt(VA[MV])
+    .duration(160)
+    .buildAndRegister()
+
+BR.recipeBuilder()
+    .fluidInputs(fluid('acidic_cellulose_solution') * 1000)
+    .fluidInputs(fluid('acetic_acid') * 50)
+    .fluidInputs(fluid('distilled_water') * 1950)
+    .outputs(metaitem('dustCelluloseAcetate'))
+    .fluidOutputs(fluid('acidic_wastewater') * 1000)
+    .EUt(VA[MV])
+    .duration(80)
+    .buildAndRegister()
+
+MIXER.recipeBuilder()
+    .inputs(ore('dustCelluloseAcetate'))
+    .fluidInputs(fluid('acetone') * 1000)
+    .fluidOutputs(fluid('cellulose_acetate_solution') * 1000)
+    .EUt(VA[LV])
+    .duration(80)
+    .buildAndRegister()
+
+DRYER.recipeBuilder()
+    .fluidInputs(fluid('cellulose_acetate_solution') * 2000)
+    .fluidInputs(fluid('hot_air') * 1000)
+    .notConsumable(metaitem('spinneret'))
+    .outputs(metaitem('fiberCelluloseAcetate') * 8)
+    .fluidOutputs(fluid('air') * 1000)
+    .fluidOutputs(fluid('acetone') * 1000)
+    .EUt(VA[HV])
+    .duration(100)
+    .buildAndRegister()
+
+// Ethyl Cellulose (DS = 2.5)
+
+BR.recipeBuilder()
+    .inputs(ore('dustCellulose'))
+    .fluidInputs(fluid('ethyl_chloride') * 9000)
+    .fluidInputs(fluid('sodium_hydroxide_solution') * 6000)
+    .fluidInputs(fluid('gtfo_heated_water') * 6000)
+    .fluidOutputs(fluid('ethyl_cellulose_suspension') * 11000) // 1 EtCellulose, 5.5 NaCl, 0.5 NaOH, 11 H2O
+    .fluidOutputs(fluid('ethyl_cellulose_waste') * 10000) // 1 EtOH 1 Et2O, 3.5 EtCl, 4.5 H2O
+    .EUt(VA[MV])
+    .duration(240)
+    .buildAndRegister()
+
+DT.recipeBuilder()
+    .fluidInputs(fluid('ethyl_cellulose_waste') * 10000)
+    .fluidOutputs(fluid('water') * 3402)
+    .fluidOutputs(fluid('ethanol_water_azeotrope') * 1098)
+    .fluidOutputs(fluid('diethyl_ether') * 1000)
+    .fluidOutputs(fluid('ethyl_chloride') * 3500)
+    .EUt(VA[LV])
+    .duration(60)
+    .buildAndRegister()
+
+MIXER.recipeBuilder()
+    .fluidInputs(fluid('ethyl_cellulose_suspension') * 11000)
+    .fluidInputs(fluid('hydrochloric_acid') * 500)
+    .fluidOutputs(fluid('neutralized_ethyl_cellulose_solution') * 12000)
+    .EUt(VA[LV])
+    .duration(20)
+    .buildAndRegister()
+
+SIFTER.recipeBuilder()
+    .notConsumable(metaitem('item_filter'))
+    .fluidInputs(fluid('neutralized_ethyl_cellulose_solution') * 12000)
+    .outputs(metaitem('dustEthylCellulose'))
+    .fluidOutputs(fluid('diluted_salt_water') * 12000)
+    .EUt(VA[MV])
+    .duration(80)
     .buildAndRegister()

@@ -1471,46 +1471,6 @@ ROASTER.recipeBuilder()
     .EUt(VA[LV])
     .buildAndRegister()
 
-// Cellulose Acetate
-
-BR.recipeBuilder()
-    .inputs(ore('dustCellulose'))
-    .fluidInputs(fluid('sulfuric_acid') * 1000)
-    .fluidInputs(fluid('gtfo_acetic_anhydride') * 1000)
-    .fluidOutputs(fluid('acidic_cellulose_solution') * 1000)
-    .EUt(VA[MV])
-    .duration(160)
-    .buildAndRegister()
-
-BR.recipeBuilder()
-    .fluidInputs(fluid('acidic_cellulose_solution') * 1000)
-    .fluidInputs(fluid('acetic_acid') * 50)
-    .fluidInputs(fluid('distilled_water') * 1950)
-    .outputs(metaitem('dustCelluloseAcetate'))
-    .fluidOutputs(fluid('acidic_wastewater') * 1000)
-    .EUt(VA[MV])
-    .duration(80)
-    .buildAndRegister()
-
-MIXER.recipeBuilder()
-    .inputs(ore('dustCelluloseAcetate'))
-    .fluidInputs(fluid('acetone') * 1000)
-    .fluidOutputs(fluid('cellulose_acetate_solution') * 1000)
-    .EUt(VA[LV])
-    .duration(80)
-    .buildAndRegister()
-
-DRYER.recipeBuilder()
-    .fluidInputs(fluid('cellulose_acetate_solution') * 2000)
-    .fluidInputs(fluid('hot_air') * 1000)
-    .notConsumable(metaitem('spinneret'))
-    .outputs(metaitem('fiberCelluloseAcetate') * 8)
-    .fluidOutputs(fluid('air') * 1000)
-    .fluidOutputs(fluid('acetone') * 1000)
-    .EUt(VA[HV])
-    .duration(100)
-    .buildAndRegister()
-
 // Distilled Water
 
 DISTILLERY.recipeBuilder()

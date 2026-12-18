@@ -311,7 +311,7 @@ import static gregtech.api.unification.ore.OrePrefix.dye;
     long-chain carboxylic acids, fatty acid esters,
     ethers, alcohols, amides*/
 
-    // Oleomide
+    // Oleylamide
 
     CSTR.recipeBuilder()
         .notConsumable(ore('springEarly'))
