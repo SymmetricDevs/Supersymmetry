@@ -1,13 +1,13 @@
 name = "SusyCore"
-filename = "Susy-Core-0.2.7.jar"
+filename = "Susy-Core-0.2.10.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "467dc1cc9da297e886e8fdff444499688b8a84a6"
+hash = "fd8ad96f9983c9fe7217111e0376dcbb79451226"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9552258
+file-id = 10155526
 project-id = 846224

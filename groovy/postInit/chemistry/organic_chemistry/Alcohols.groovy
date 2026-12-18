@@ -192,13 +192,13 @@ DT.recipeBuilder()
 
     // Isobutyl alcohol
 
-    BR.recipeBuilder()
-        .fluidInputs(fluid('isobutyraldehyde') * 1000)
-        .fluidInputs(fluid('hydrogen') * 2000)
+    FIXED_BR.recipeBuilder()
+        .fluidInputs(fluid('isobutyraldehyde') * 50)
+        .fluidInputs(fluid('hydrogen') * 100)
         .notConsumable(metaitem('catalystBedSupportedPlatinum'))
-        .fluidOutputs(fluid('isobutyl_alcohol') * 1000)
+        .fluidOutputs(fluid('isobutyl_alcohol') * 50)
         .EUt(VA[HV])
-        .duration(80)
+        .duration(4)
         .buildAndRegister()
 
 // n-Pentanol

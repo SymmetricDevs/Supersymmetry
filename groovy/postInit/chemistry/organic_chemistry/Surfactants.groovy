@@ -185,7 +185,7 @@ DT.recipeBuilder()
     // Chain transfer agent
 
     BR.recipeBuilder()
-        .inputs(ore('dustSodiumHydrosulfide'))
+        .inputs(ore('dustSodiumHydrosulfide')*3)
         .fluidInputs(fluid('glycidol') * 1000)
         .fluidInputs(fluid('distilled_water') * 2000)
         .fluidOutputs(fluid('thioglycerol_solution') * 2000)
