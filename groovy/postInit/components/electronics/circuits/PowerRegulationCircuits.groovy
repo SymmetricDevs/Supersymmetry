@@ -1,6 +1,12 @@
 import static prePostInit.Recipemaps.*
 import static gregtech.api.GTValues.*
 
+mods.jei.ingredient.yeet(
+    metaitem('circuit.basic_integrated'),
+    metaitem('circuit.good_integrated'),
+    metaitem('circuit.advanced_integrated')
+)
+
 // Miniaturized Electronic Circuit * 2
 mods.gregtech.circuit_assembler.removeByInput(16, [metaitem('circuit_board.basic'), metaitem('plate.integrated_logic_circuit'), metaitem('component.resistor') * 2, metaitem('component.diode') * 2, metaitem('wireFineCopper') * 2, metaitem('boltTin') * 2], [fluid('soldering_alloy') * 72])
 mods.gregtech.circuit_assembler.removeByInput(16, [metaitem('circuit_board.basic'), metaitem('plate.integrated_logic_circuit'), metaitem('component.resistor') * 2, metaitem('component.diode') * 2, metaitem('wireFineCopper') * 2, metaitem('boltTin') * 2], [fluid('tin') * 144])

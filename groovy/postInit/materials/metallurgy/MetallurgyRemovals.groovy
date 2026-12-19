@@ -200,6 +200,14 @@ mods.gregtech.fluid_solidifier.removeByInput(20, [metaitem('shape.mold.rotor')],
 // Mar-M246 Rotor * 1
 mods.gregtech.fluid_solidifier.removeByInput(20, [metaitem('shape.mold.rotor')], [fluid('mar_m_246') * 576])
 
+// Malachite Slurry * 1296
+mods.gregtech.extractor.removeByInput(30, [metaitem('blockMalachite')], null)
+// Malachite Slurry * 144
+mods.gregtech.extractor.removeByInput(30, [metaitem('gemMalachite')], null)
+// Malachite Slurry * 288
+mods.gregtech.extractor.removeByInput(30, [metaitem('gemFlawlessMalachite')], null)
+// Malachite Slurry * 576
+mods.gregtech.extractor.removeByInput(30, [metaitem('gemExquisiteMalachite')], null)
 
 
 

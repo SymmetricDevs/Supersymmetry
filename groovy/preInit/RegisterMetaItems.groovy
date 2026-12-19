@@ -360,15 +360,12 @@ eventManager.listen { PostMaterialEvent event ->
         // circuit overhaul metaitems: 2750 - 3000
         // FREE ID: 2750 - 2755
         addItem(2756, "component.transistor.alloy_junction")
-        addItem(2757, "plate.ultra_low_power_integrated_circuit")
-        addItem(2758, "plate.low_power_integrated_circuit")
-        addItem(2759, "plate.power_integrated_circuit")
-        addItem(2760, "plate.high_power_integrated_circuit")
+        // FREE ID: 2757 - 2760
         addItem(2761, "component.quartz_oscillator")
         addItem(2762, "component.transistor.planar")
         // FREE ID: 2763 - 2764
         addItem(2765, "component.clock_generator")
-        addItem(2766, "component.crystal_oscillator")
+        // FREE ID: 2766
         addItem(2767, "component.diode.schottky")
         addItem(2768, "component.floppy_controller")
         addItem(2769, "component.floppy_disk")
@@ -889,7 +886,6 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(8020, "wafer.indium_phosphide.raw")
         addItem(8021, "wafer.zener_diode.alloy.step_one")
 
-        addItem(8022, "wafer.silicon")
         addItem(8023, "wafer.silicon.polished")
         addItem(8024, "wafer.silicon.raw")
         addItem(8025, "wafer.silicon.p_doped")
