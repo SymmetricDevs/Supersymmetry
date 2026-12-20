@@ -3443,6 +3443,14 @@ susy.material.disproportionated_abietic_acid=Disproportionated Abietic Acid
 susy.material.abietic_acid_emulsifier=Abietic Acid Emulsifier
 susy.material.dihydrooxaphosphaphenanthreneoxide=9,10-Dihydro-9-oxa-10-phosphaphenanthrene-10-oxide (DOPO)
 susy.material.two_phenylphenol=2-Phenylphenol
+susy.material.crude_terpineol=Crude Terpineol
+susy.material.ethyl_cellulose_suspension=Ethyl Cellulose Suspension
+susy.material.ethyl_cellulose_waste=Ethyl Cellulose Waste
+susy.material.neutralized_ethyl_cellulose_suspension=Neutralized Ethyl Cellulose Suspension
+susy.material.ethyl_cellulose=Ethyl Cellulose
+susy.material.ethylene_bis_stearamide=Ethylene Bis(stearamide)
+susy.material.terpin_hydrate=Terpin Hydrate
+susy.material.terpineol=Terpineol
 
 # Isotopes
 

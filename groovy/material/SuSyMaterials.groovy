@@ -2849,6 +2849,10 @@ class SuSyMaterials {
     public static Material DodecylamineAcetate
     public static Material Lauronitrile
     public static Material Dodecylamine
+    public static Material EthylCellulose
+    public static Material EthyleneBisStearamide
+    public static Material TerpinHydrate
+    public static Material Terpineol
 
     // Third Degree Materials
 
@@ -3106,6 +3110,10 @@ class SuSyMaterials {
     public static Material MoSiSlurry
     public static Material MoSiPrecursor
     public static Material ImpureOxalicAcidSolution
+    public static Material CrudeTerpineol
+    public static Material EthylCelluloseSuspension
+    public static Material EthylCelluloseWaste
+    public static Material NeutralizedEthylCelluloseSuspension
 
     // Thermodynamics Materials
 

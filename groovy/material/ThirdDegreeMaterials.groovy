@@ -1524,5 +1524,30 @@ class ThirdDegreeMaterials {
                 .build()
 
         PolyhydroxystyreneResist.setFormula('(?)(C6H10O3)3(C4H10O2)', true)
+
+        CrudeTerpineol = new Material.Builder(24264, SuSyUtility.susyId('crude_terpineol'))
+                .liquid()
+                .components(Terpineol * 8, Limonene, Water)
+                .colorAverage()
+                .build()
+
+        EthylCelluloseSuspension = new Material.Builder(24265, SuSyUtility.susyId('ethyl_cellulose_suspension'))
+                .liquid()
+                .components(EthylCellulose * 2, Salt * 11, SodiumHydroxide, Water * 22)
+                .colorAverage()
+                .build()
+
+        EthylCelluloseWaste = new Material.Builder(24266, SuSyUtility.susyId('ethyl_cellulose_waste'))
+                .liquid()
+                .components(Ethanol * 2, DiethylEther * 2, Chloroethane * 7, Water * 9)
+                .colorAverage()
+                .build()
+
+        NeutralizedEthylCelluloseSuspension = new Material.Builder(24267, SuSyUtility.susyId('neutralized_ethyl_cellulose_suspension'))
+                .liquid()
+                .components(EthylCellulose, Salt * 6, Water * 12)
+                .colorAverage()
+                .build()
     }
 }
+11

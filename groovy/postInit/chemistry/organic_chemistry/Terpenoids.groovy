@@ -75,7 +75,7 @@ DISTILLERY.recipeBuilder()
 
     VACUUM_DT.recipeBuilder()
         .fluidInputs(fluid('crude_terpineol') * 1000)
-        .fluidOutputs(fluid('terpineol_mixture') * 800)
+        .fluidOutputs(fluid('terpineol') * 800)
         .fluidOutputs(fluid('limonene') * 100)
         .fluidOutputs(fluid('water') * 100)
         .duration(80)

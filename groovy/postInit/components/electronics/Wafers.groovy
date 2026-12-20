@@ -189,19 +189,18 @@ CRYSTALLIZER.recipeBuilder()
     .notConsumable(metaitem('crucible.graphite'))
     .notConsumable(metaitem('electric.pump.mv'))
     .inputs(metaitem('seed_crystal.germanium'))
-    .inputs(ore('blockHighPurityGermanium'))
+    .fluidInputs(fluid('high_purity_germanium') * 1296)
     .outputs(metaitem('boule.germanium.n_doped'))
     .duration(9600)
     .EUt(VA[MV])
     .buildAndRegister()
 
 CRYSTALLIZER.recipeBuilder()
-    .fluidInputs(fluid('argon') * 100)
-    .fluidInputs(fluid('phosphine'))
+    .fluidInputs(fluid('high_purity_gallium'))
     .notConsumable(metaitem('crucible.graphite'))
     .inputs(metaitem('seed_crystal.germanium'))
-    .inputs(ore('blockHighPurityGermanium'))
-    .outputs(metaitem('boule.germanium.n_doped'))
+    .fluidInputs(fluid('high_purity_germanium') * 1296)
+    .outputs(metaitem('boule.germanium.p_doped'))
     .duration(1200)
     .EUt(VA[MV])
     .buildAndRegister()
@@ -336,6 +335,7 @@ def wafers = [
     new Wafer('boule.silicon.fz.n_doped', 'wafer.small.silicon.n_doped', 'seed_crystal.silicon', 'dustSilicon', true),
     new Wafer('boule.silicon.fz.heavily_n_doped', 'wafer.small.silicon.heavily_n_doped', 'seed_crystal.silicon', 'dustSilicon', true),
     new Wafer('boule.germanium.n_doped', 'wafer.germanium.n_doped', 'seed_crystal.germanium', 'dustGermanium', true),
+    new Wafer('boule.germanium.p_doped', 'wafer.germanium.p_doped', 'seed_crystal.germanium', 'dustGermanium', true),
 //    new Wafer('boule.gallium_arsenide.n_doped', 'wafer.gallium_arsenide.n_doped', 'seed_crystal.gallium_arsenide', 'dustGalliumArsenide', true),
     new Wafer('boule.indium_phosphide', 'wafer.indium_phosphide', 'seed_crystal.indium_phosphide', 'dustIndiumPhosphide', false)
 ]

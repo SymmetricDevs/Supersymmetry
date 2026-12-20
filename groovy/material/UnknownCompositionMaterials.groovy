@@ -3987,5 +3987,10 @@ class UnknownCompositionMaterials {
                 .liquid()
                 .color(0xc9c48a)
                 .build()
+
+        FireThroughDielectricPaste = new Material.Builder(4834, SuSyUtility.susyId('fire_through_dielectric_paste'))
+                .liquid()
+                .color(0xb3cff5)
+                .build()
     }
 }

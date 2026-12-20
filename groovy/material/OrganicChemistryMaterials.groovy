@@ -145,6 +145,7 @@ class OrganicChemistryMaterials {
                 .components(Carbon * 6, Hydrogen * 9, Oxygen * 5, Sodium * 1)
                 .color(0x7d6547)
                 .build()
+
         AlkaliCellulose.setFormula('[C6H7O2(OH)2ONa]n', true)
 
         SodiumCelluloseXanthate = new Material.Builder(15016, SuSyUtility.susyId('sodium_cellulose_xanthate'))
@@ -4666,5 +4667,33 @@ class OrganicChemistryMaterials {
             .build()
 
         Dodecylamine.setFormula('CH3(CH2)11NH2', true)
+
+        EthylCellulose = new Material.Builder(15773, SuSyUtility.susyId('ethyl_cellulose'))
+                .dust()
+                .components(Carbon * 12, Hydrogen * 22, Oxygen * 5)
+                .color(0xede7c0)
+                .build()
+                
+        EthylCellulose.setFormula('[C6H7O2(OC2H6)3]n', true)
+
+        EthyleneBisStearamide = new Material.Builder(15774, SuSyUtility.susyId('ethylene_bis_stearamide'))
+                .dust()
+                .components(Carbon * 38, Hydrogen * 76, Nitrogen * 2, Oxygen * 2)
+                .color(0xcdb2d4)
+                .build()
+
+        TerpinHydrate = new Material.Builder(15775, SuSyUtility.susyId('terpin_hydrate'))
+                .dust()
+                .components(Carbon * 10, Hydrogen * 20, Oxygen * 2, Water)
+                .color(0x9b83cc)
+                .build()
+
+        TerpinHydrate.setFormula('(C10H18O2)(H2O)', true)
+
+        Terpineol = new Material.Builder(15776, SuSyUtility.susyId('terpineol'))
+                .liquid()
+                .components(Carbon * 10, Hydrogen * 18, Oxygen)
+                .color(0x7f6aa1)
+                .build()
     }
 }

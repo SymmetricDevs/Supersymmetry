@@ -280,6 +280,7 @@ class Deposition {
         "silicon_oxycarbide_hydride": new cvdRecipe(['diethoxymethylsilane' : 5, 'alpha_terpinene' : 5, 'helium' : 50], ['corrosive_gas' : 50], EV, 30, 23, 0.005), // PECVD via DEMS decomposition in He carrier gas.
         "silicon_oxynitride": new cvdRecipe(['silane': 5, 'ammonia': 10 , 'nitrous_oxide': 5, 'nitrogen': 60], ['waste_gas' : 300], EV, 30, 36, 0.0025), // PECVD via silane, ammonia, and nitrous oxide reaction.
         "germanium": new cvdRecipe(['germane' : 10, 'hydrogen' : 100], ['hydrogen' : 140], EV, 20, 14, 0.01),
+        "n_doped_germanium": new cvdRecipe(['germane' : 49, 'phosphine' : 1, 'hydrogen' : 501], ['hydrogen' : 700], EV, 200, 14, 0.05),
         "indium_gallium_phosphide": new cvdRecipe(['trimethyl_indium' : 10, 'trimethyl_gallium' : 10, 'phosphine' : 20, 'hydrogen' : 100], ['hydrogen' : 100, 'methane' : 60], HV, 40, 13, 0.04),
         "indium_gallium_phosphide.be_doped": new cvdRecipe(['trimethyl_indium' : 50, 'trimethyl_gallium' : 50, 'phosphine' : 100, 'hydrogen' : 500, 'bismethylcyclopentadienyl_beryllium' : 1], ['hydrogen' : 500, 'methane' : 300], HV, 40, 13, 0.2),
         "indium_aluminium_phosphide": new cvdRecipe(['trimethyl_indium' : 10, 'trimethylaluminium' : 10, 'phosphine' : 20, 'hydrogen' : 100], ['hydrogen' : 100, 'methane' : 60], HV, 40, 13, 0.04),
