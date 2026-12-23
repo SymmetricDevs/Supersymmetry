@@ -304,7 +304,7 @@ ELECTROLYTIC_CELL.recipeBuilder()
     .fluidOutputs(fluid('oxygen') * 1050)
     .fluidOutputs(fluid('sulfuric_acid') * 1050)
     .EUt(VA[MV])
-    .duration(200)
+    .duration(160)
     .buildAndRegister()
 
 // From lead processing
