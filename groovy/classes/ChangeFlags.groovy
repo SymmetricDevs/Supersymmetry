@@ -164,6 +164,7 @@ class ChangeFlags {
         // Flags
 
         Asbestos.addFlags("generate_foil");
+        AluminiumAlloy6061.addFlags("generate_double_plate")
         Magnesium.addFlags("generate_rod", "generate_plate");
         Tellurium.addFlags("generate_plate");
         Steel.addFlags("generate_spring", "generate_spring_small", "continuously_cast");
