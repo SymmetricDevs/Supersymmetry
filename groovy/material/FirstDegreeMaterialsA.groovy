@@ -2056,6 +2056,7 @@ class FirstDegreeMaterialsA {
                 .color(0xfcf403)
                 .components(Silver, Gold)
                 .build()
+        RawElectrum.setFormula("(?)(AgAu)", true)
 
         NeodymiumAlloy = new Material.Builder(8400, SuSyUtility.susyId('neodymium_alloy'))
                 .ingot()
