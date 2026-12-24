@@ -3942,5 +3942,8 @@ class UnknownCompositionMaterials {
                 .iconSet(SHINY)
                 .color(0xb21383)
                 .build()
+        
+        Zincite.setFormula("(?)(ZnO)", true)
+
     }
 }
