@@ -54,28 +54,28 @@ Packaging.generateDicingRecipe('wafer.monosilicon_photovoltaic.step_eight', 'cel
 
 // Multijunction Ge/GaAs/InGaP, n on p subcells.
 
-Deposition.generateChemicalVaporDepositionRecipe('wafer.germanium_p_doped', 'wafer.multijunction_photovoltaic.step_one', 100, 'n_doped_germanium') // p-doped Ge substrate, n-doped Ge emitter
-Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_one', 'wafer.multijunction_photovoltaic.step_two', 10, 'heavily_n_doped_indium_gallium_phosphide') // n+ InGaP window layer
-Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_two', 'wafer.multijunction_photovoltaic.step_three', 10, 'ultra_heavily_n_doped_gallium_arsenide') // n++ GaAs tunnel junction layer
-Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_three', 'wafer.multijunction_photovoltaic.step_four', 75, 'ultra_heavily_p_doped_gallium_arsenide') // p++ GaAs tunnel junction layer
+Deposition.generateChemicalVaporDepositionRecipe('wafer.germanium_p_doped', 'wafer.multijunction_photovoltaic.step_one', 300, 'n_doped_germanium') // p-doped Ge substrate, n-doped Ge emitter
+Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_one', 'wafer.multijunction_photovoltaic.step_two', 100, 'heavily_n_doped_indium_gallium_phosphide') // n+ InGaP window layer
+Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_two', 'wafer.multijunction_photovoltaic.step_three', 20, 'ultra_heavily_n_doped_gallium_arsenide') // n++ GaAs tunnel junction layer
+Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_three', 'wafer.multijunction_photovoltaic.step_four', 20, 'ultra_heavily_p_doped_gallium_arsenide') // p++ GaAs tunnel junction layer
 Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_four', 'wafer.multijunction_photovoltaic.step_five', 100, 'heavily_p_doped_indium_gallium_phosphide') // p+ InGaP back surface field layer
-Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_five', 'wafer.multijunction_photovoltaic.step_six', 100, 'p_doped_gallium_arsenide') // p-doped GaAs base layer
-Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_six', 'wafer.multijunction_photovoltaic.step_seven', 100, 'n_doped_gallium_arsenide') // n-doped GaAs emitter layer
-Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_seven', 'wafer.multijunction_photovoltaic.step_eight', 20, 'heavily_n_doped_indium_gallium_phosphide') // n+ InGaP window layer
-Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_eight', 'wafer.multijunction_photovoltaic.step_nine', 10, 'ultra_heavily_n_doped_indium_gallium_phosphide') // n++ InGaP tunnel junction layer
-Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_nine', 'wafer.multijunction_photovoltaic.step_ten', 10, 'ultra_heavily_p_doped_aluminium_gallium_arsenide') // p++ AlGaAs tunnel junction layer
-Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_ten', 'wafer.multijunction_photovoltaic.step_eleven', 75, 'heavily_p_doped_aluminium_indium_phosphide') // p+ AlInP back surface field layer
-Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_eleven', 'wafer.multijunction_photovoltaic.step_twelve', 100, 'p_doped_indium_gallium_phosphide') // p-doped InGaP base layer
-Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_twelve', 'wafer.multijunction_photovoltaic.step_thirteen', 100, 'n_doped_indium_gallium_phosphide') // n-doped InGaP emitter layer
-Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_thirteen', 'wafer.multijunction_photovoltaic.step_fourteen', 20, 'heavily_n_doped_aluminium_indium_phosphide') // n+ AlInP window layer
-Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_fourteen', 'wafer.multijunction_photovoltaic.step_fifteen', 10, 'ultra_heavily_n_doped_gallium_arsenide') // n++ GaAs sacrificial cap layer
+Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_five', 'wafer.multijunction_photovoltaic.step_six', 3000, 'p_doped_gallium_arsenide') // p-doped GaAs base layer
+Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_six', 'wafer.multijunction_photovoltaic.step_seven', 150, 'n_doped_gallium_arsenide') // n-doped GaAs emitter layer
+Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_seven', 'wafer.multijunction_photovoltaic.step_eight', 100, 'heavily_n_doped_indium_gallium_phosphide') // n+ InGaP window layer
+Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_eight', 'wafer.multijunction_photovoltaic.step_nine', 20, 'ultra_heavily_n_doped_indium_gallium_phosphide') // n++ InGaP tunnel junction layer
+Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_nine', 'wafer.multijunction_photovoltaic.step_ten', 20, 'ultra_heavily_p_doped_aluminium_gallium_arsenide') // p++ AlGaAs tunnel junction layer
+Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_ten', 'wafer.multijunction_photovoltaic.step_eleven', 100, 'heavily_p_doped_aluminium_indium_phosphide') // p+ AlInP back surface field layer
+Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_eleven', 'wafer.multijunction_photovoltaic.step_twelve', 700, 'p_doped_indium_gallium_phosphide') // p-doped InGaP base layer
+Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_twelve', 'wafer.multijunction_photovoltaic.step_thirteen', 150, 'n_doped_indium_gallium_phosphide') // n-doped InGaP emitter layer
+Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_thirteen', 'wafer.multijunction_photovoltaic.step_fourteen', 30, 'heavily_n_doped_aluminium_indium_phosphide') // n+ AlInP window layer
+Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_fourteen', 'wafer.multijunction_photovoltaic.step_fifteen', 350, 'ultra_heavily_n_doped_gallium_arsenide') // n++ GaAs sacrificial cap layer
 Lithography.generatePhotolithographyRecipes('wafer.multijunction_photovoltaic.step_fifteen', 'wafer.multijunction_photovoltaic.step_sixteen', 'novolac_liftoff_resist', 'mask_set.multijunction_photovoltaic', true) // Liftoff resist for metal contact patterning
-Deposition.generateSputteringRecipe('wafer.multijunction_photovoltaic.step_fifteen', 'wafer.multijunction_photovoltaic.step_fifteen.deposited', ['gold' : , 'germanium' : , 'nickel' : ]) // Sputter metal contact layer
+Deposition.generateSputteringRecipe('wafer.multijunction_photovoltaic.step_fifteen', 'wafer.multijunction_photovoltaic.step_fifteen.deposited', ['gold_germanium' : 50, 'nickel' : 10, 'gold' : 100]) // Sputter metal contact layer
 Lithography.generateResistStrippingRecipes('wafer.multijunction_photovoltaic.step_sixteen', 'wafer.multijunction_photovoltaic.step_seventeen', 1, false, true)
-Etching.generateWetEtchingRecipe('wafer.multijunction_photovoltaic.step_seventeen', 'wafer.multijunction_photovoltaic.step_eighteen', 'gallium_arsenide', 100, false)
+Etching.generateWetEtchingRecipe('wafer.multijunction_photovoltaic.step_seventeen', 'wafer.multijunction_photovoltaic.step_eighteen', 'gallium_arsenide', 350, false) // Re-expose InGaP subcell for ARC deposition
 Lithography.generatePhotolithographyRecipes('wafer.multijunction_photovoltaic.step_eighteen', 'wafer.multijunction_photovoltaic.step_nineteen', 'novolac_liftoff_resist', 'mask_set.multijunction_photovoltaic', true) // Liftoff resist for metal contact patterning
 
-EVAPORATION_DEPOSITION.recipeBuilder()
+EVAPORATION_DEPOSITION.recipeBuilder() // SiO2/TiO2 ARC
     .notConsumable(metaitem('electron_gun'))
     .inputs(metaitem('wafer.multijunction_photovoltaic.step_eighteen'))
     .inputs(metaitem('dustTitaniumDioxide'))
@@ -85,10 +85,10 @@ EVAPORATION_DEPOSITION.recipeBuilder()
     .EUt(VA[EV])
     .buildAndRegister();
 
-Lithography.generateResistStrippingRecipes('wafer.multijunction_photovoltaic.step_nineteen', 'wafer.multijunction_photovoltaic.step_twenty', 1, false, true)
-Deposition.generateSputteringRecipe('wafer.multijunction_photovoltaic.step_twenty', 'wafer.multijunction_photovoltaic.step_twenty_one', ['titanium' : , 'palladium' : , 'silver' : ]) // Sputter metal contact layer
+Lithography.generateResistStrippingRecipes('wafer.multijunction_photovoltaic.step_nineteen', 'wafer.multijunction_photovoltaic.step_twenty', 1, false, true) // Remove ARC from front contact
+Deposition.generateSputteringRecipe('wafer.multijunction_photovoltaic.step_twenty', 'wafer.multijunction_photovoltaic.step_twenty_one', ['titanium': 200, 'palladium' : 400, 'silver' : 200]) // Sputter backside contact layer
 Deposition.generateSinteringRecipe('wafer.multijunction_photovoltaic.step_twenty_one', 'wafer.multijunction_photovoltaic.step_twenty_two', 200, MV)
-Packaging.generateDicingRecipe('wafer.multijunction_photovoltaic.step_twenty_two', 'cell.multijunction_photovoltaic', 1, , MV)
+Packaging.generateDicingRecipe('wafer.multijunction_photovoltaic.step_twenty_two', 'cell.multijunction_photovoltaic', 1, 40, MV)
 
 /*
 // source: https://patents.google.com/patent/CN101859814B/en

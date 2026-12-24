@@ -41,14 +41,15 @@ BR.recipeBuilder()
 // Gaseous effluents
 
 ROASTER.recipeBuilder()
+    .notConsumable(metaitem('item_filter'))
     .fluidInputs(fluid('corrosive_gas') * 1000)
-    .fluidOutputs(fluid('waste_gas') * 1000)
+    .fluidOutputs(fluid('burned_gas') * 1000)
     .duration(80)
     .EUt(VA[LV])
     .buildAndRegister()
 
 BCR.recipeBuilder()
-    .fluidInputs(fluid('waste_gas') * 1000)
+    .fluidInputs(fluid('burned_gas') * 1000)
     .fluidInputs(fluid('diluted_sodium_hydroxide_solution') * 2000)
     .fluidOutputs(fluid('wastewater') * 2000)
     .duration(80)
