@@ -430,6 +430,25 @@ mods.gregtech.assembler.recipeBuilder()
     .EUt(16)
     .buildAndRegister()
 
+// Redstone Lamp recycling
+RecyclingHelper.removeRecyclingRecipes(item('minecraft:redstone_lamp'))
+
+mods.gregtech.macerator.recipeBuilder()
+    .inputs(item('minecraft:redstone_lamp'))
+    .outputs(item('minecraft:redstone'))
+    .outputs(ore('dustTinyAsh').first() * 2)
+    .duration(100)
+    .EUt(2)
+    .buildAndRegister()
+
+mods.gregtech.arc_furnace.recipeBuilder()
+    .inputs(item('minecraft:redstone_lamp'))
+    .outputs(item('minecraft:redstone'))
+    .outputs(ore('dustTinyAsh').first() * 2)
+    .duration(100)
+    .EUt(VA[LV])
+    .buildAndRegister()
+
 // Piston Removals
 // Piston * 1
 mods.gregtech.assembler.removeByInput(16, [metaitem('plateBronze'), item('minecraft:planks') * 3, item('minecraft:cobblestone') * 4, item('minecraft:redstone')], null)
