@@ -1,3 +1,19 @@
+# UPDATE 0.2.0.7
+## Mod Changes
+### Mod Updates
+- SusyCore 0.2.10 → 0.2.11
+- HBM Doors: Refreshed 1.0.26 → 1.0.99
+- ArchitectureCraft: Renovated 0.9.1 → 0.9.2
+## Changes
+- **BREAKING:** Fixed Sulfuric Acid duping in the Naphthalene Oil line, but it now outputs Wastewater instead of Sodium Sulfate Solution. (#2139 by planetme)
+### New Features
+- Added Multiblock variants of SuSy chemical reactors, unlocked in HV. (sc#778/#2141 by WideMann)
+### Changed Features
+- Reduced recipe durations in the Sphalerite line (#2147 by @Brebexe)
+### Fixes
+- Fixed some SuSy multiblocks running fewer parallels than intended. (sc#778 commit by lanicerine)
+- Fixed certain recipes not working on servers due to stale oreDict (e.g. recipes using Power Circuits). (sc#784 by NeoRussia)
+And thanks to @NeoRussia, @jethro-3000, and @Fiery36 for helping maintain the pack.
 # UPDATE 0.2.0.6-patch1
 ## Changes
 ### Fixes
