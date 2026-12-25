@@ -2079,7 +2079,7 @@ mods.gregtech.blender.removeByInput(7680, [metaitem('dustPalladium') * 3, metait
 // prevent conflict with slicer blades
 mods.gregtech.forming_press.removeByInput(256, [metaitem('plateIron') * 10, metaitem('screwIron') * 2], null)
 
-RecyclingHelper.replaceShaped"(gregtech:basic_terminal", metaitem('terminal'), [
+RecyclingHelper.replaceShaped"gregtech:basic_terminal", metaitem('terminal'), [
     [metaitem('screwWroughtIron'), ore('paneGlass'), metaitem('screwWroughtIron')],
     [ore("plateWroughtIron"), item('minecraft:book'), ore("plateWroughtIron")],
     [ore("plateWroughtIron"), item('minecraft:redstone'), ore("plateWroughtIron")]
