@@ -186,23 +186,71 @@ for (entry in buttonItemMap) {
     ])
 }
 
-crafting.replaceShaped('minecraft:dispenser', item('minecraft:dispenser'), [
+RecyclingHelper.replaceShaped('minecraft:dispenser', item('minecraft:dispenser'), [
     [ore('cobblestone'), ore('gearIron'), ore('cobblestone')],
     [ore('string'), ore('springSteel'), metaitem('electric.motor.lv')],
     [ore('cobblestone'), ore('wireFineTin'), ore('cobblestone')]
 ])
 
-crafting.replaceShaped('minecraft:noteblock', item('minecraft:noteblock'), [
+// Dispenser * 1
+mods.gregtech.assembler.removeByInput(30, [metaitem('circuit.integrated').withNbt(['Configuration': 1]), item('minecraft:cobblestone') * 7 * 7, item('minecraft:bow'), item('minecraft:redstone')], null)
+
+ASSEMBLER.recipeBuilder()
+    .circuitMeta(11)
+    .inputs(ore('cobblestone'))
+    .inputs(ore('springSteel'))
+    .inputs(ore('string'))
+    .inputs(ore('wireFineTin'))
+    .inputs(metaitem('electric.motor.lv'))
+    .outputs(item('minecraft:dispenser'))
+    .duration(20)
+    .EUt(16)
+    .buildAndRegister()
+
+RecyclingHelper.replaceShaped('minecraft:noteblock', item('minecraft:noteblock'), [
     [ore('plankWood'), ore('leather'), ore('plankWood')],
     [ore('wireFineTin'), ore('stickIronMagnetic'), ore('wireFineTin')],
     [ore('plankWood'), ore('leather'), ore('plankWood')]
 ])
 
-crafting.replaceShaped('minecraft:piston', item('minecraft:piston'),  [
+ASSEMBLER.recipeBuilder()
+    .inputs(ore('plankWood') * 4)
+    .inputs(ore('stickIronMagnetic') * 1)
+    .inputs(ore('wireFineCopper') * 2)
+    .inputs(item('minecraft:leather') * 2)
+    .circuitMeta(9)
+    .outputs(item('minecraft:noteblock'))
+    .duration(100)
+    .EUt(VA[LV])
+    .buildAndRegister();
+
+RecyclingHelper.replaceShaped('minecraft:piston', item('minecraft:piston'),  [
     [ore('plankWood'), ore('plankWood'), ore('plankWood')],
     [ore('cobblestone'), metaitem('electric.piston.lv'), ore('cobblestone')],
     [ore('cobblestone'), ore('wireFineTin'), ore('cobblestone')]
 ])
+
+// Piston * 1
+mods.gregtech.assembler.removeByInput(16, [metaitem('plateBronze'), item('minecraft:planks') * 3, item('minecraft:cobblestone') * 4, item('minecraft:redstone')], null)
+// Piston * 1
+mods.gregtech.assembler.removeByInput(16, [metaitem('plateIron'), item('minecraft:planks') * 3, item('minecraft:cobblestone') * 4, item('minecraft:redstone')], null)
+// Piston * 2
+mods.gregtech.assembler.removeByInput(16, [metaitem('plateSteel'), item('minecraft:planks') * 3, item('minecraft:cobblestone') * 4, item('minecraft:redstone')], null)
+// Piston * 4
+mods.gregtech.assembler.removeByInput(16, [metaitem('plateAluminium'), item('minecraft:planks') * 3, item('minecraft:cobblestone') * 4, item('minecraft:redstone')], null)
+// Piston * 8
+mods.gregtech.assembler.removeByInput(16, [metaitem('plateTitanium'), item('minecraft:planks') * 3, item('minecraft:cobblestone') * 4, item('minecraft:redstone')], null)
+
+ASSEMBLER.recipeBuilder()
+    .circuitMeta(10)
+    .inputs(ore('cobblestone') * 4)
+    .inputs(ore('plankWood') * 3)
+    .inputs(ore('wireFineTin'))
+    .inputs(metaitem('electric.piston.lv'))
+    .outputs(item('minecraft:piston'))
+    .duration(20)
+    .EUt(16)
+    .buildAndRegister()
 
 RecyclingHelper.replaceShaped('minecraft:tripwire_hook', item('minecraft:tripwire_hook'), [
     [null, ore('ringIron'), null],
@@ -226,7 +274,7 @@ ASSEMBLER.recipeBuilder()
     .EUt(4)
     .buildAndRegister()
 
-crafting.replaceShaped('minecraft:lever', item('minecraft:lever'), [
+RecyclingHelper.replaceShaped('minecraft:lever', item('minecraft:lever'), [
         [null, ore('stickWood'), ore('craftingToolHardHammer')],
         [ore('ringIron'), ore('cobblestone'), ore('screwIron')],
         [null, ore('dustRedstone'), ore('craftingToolScrewdriver')]
@@ -252,22 +300,59 @@ crafting.replaceShaped('quark:iron_rod', item('quark:iron_rod'), [
     [null, ore('stickIron'), null]
 ])
 
-crafting.replaceShaped('minecraft:redstone_lamp', item('minecraft:redstone_lamp') * 4, [
+RecyclingHelper.replaceShaped('minecraft:redstone_lamp', item('minecraft:redstone_lamp') * 4, [
     [null, ore('plateRedstone'), null],
     [ore('plateRedstone'), ore('gtLight'), ore('plateRedstone')],
     [null, ore('plateRedstone'), null]
 ])
 
-crafting.replaceShaped('minecraft:dropper', item('minecraft:dropper'), [
+// Redstone Lamp * 1
+mods.gregtech.assembler.removeByInput(1, [item('minecraft:redstone') * 4 * 4, item('minecraft:glowstone_dust') * 4 * 4], null)
+
+mods.gregtech.assembler.recipeBuilder()
+    .circuitMeta(1)
+    .inputs(ore('dustRedstone') * 4)
+    .inputs(ore('gtLight') * 1)
+    .outputs(item('minecraft:redstone_lamp') * 4)
+    .duration(20)
+    .EUt(16)
+    .buildAndRegister()
+
+RecyclingHelper.replaceShaped('minecraft:dropper', item('minecraft:dropper'), [
     [ore('cobblestone'), ore('cobblestone'), ore('cobblestone')],
     [ore('cobblestone'), metaitem('electric.piston.lv'), null],
     [ore('cobblestone'), ore('wireFineTin'), ore('cobblestone')]
 ])
 
+// Dropper * 1
+mods.gregtech.assembler.removeByInput(30, [metaitem('circuit.integrated').withNbt(['Configuration': 2]), item('minecraft:cobblestone') * 7 * 7, item('minecraft:redstone')], null)
+
+ASSEMBLER.recipeBuilder()
+    .circuitMeta(12)
+    .inputs(ore('cobblestone'))
+    .inputs(ore('wireFineTin'))
+    .inputs(metaitem('electric.piston.lv'))
+    .outputs(item('minecraft:dropper'))
+    .duration(20)
+    .EUt(16)
+    .buildAndRegister()
+
 crafting.replaceShaped('minecraft:repeater', item('minecraft:repeater'), [
     [item('minecraft:redstone_torch'), ore('wireFineTin'), item('minecraft:redstone_torch')],
     [ore('plateStone'), ore('plateStone'), ore('plateStone')]
 ])
+
+// Redstone Repeater * 1
+mods.gregtech.assembler.removeByInput(10, [item('minecraft:redstone_torch') * 2, item('minecraft:redstone')], [fluid('concrete') * 144])
+
+ASSEMBLER.recipeBuilder()
+    .inputs(ore('wireFineTin'))
+    .inputs(ore('plateStone'))
+    .inputs(item('minecraft:redstone_torch') * 2)
+    .outputs(item('minecraft:repeater'))
+    .duration(20)
+    .EUt(16)
+    .buildAndRegister()
 
 crafting.replaceShaped('minecraft:comparator', item('minecraft:comparator'), [
     [null, item('minecraft:redstone_torch'), null],
@@ -311,13 +396,26 @@ crafting.replaceShaped('minecraft:observer', item('minecraft:observer'), [
     [ore('cobblestone'), ore('cobblestone'), ore('cobblestone')]
 ])
 
-crafting.replaceShaped('minecraft:golden_rail', item('minecraft:golden_rail') * 6, [
+RecyclingHelper.replaceShaped('minecraft:golden_rail', item('minecraft:golden_rail') * 6, [
     [ore('stickBrass'), ore('stickSteelMagnetic'), ore('stickBrass')],
     [ore('stickBrass'), ore('stickWood'), ore('stickBrass')],
     [ore('stickBrass'), ore('wireFineTin'), ore('stickBrass')]
 ])
 
-crafting.replaceShaped('minecraft:detector_rail', item('minecraft:detector_rail') * 6, [
+// Powered Rail * 12
+mods.gregtech.assembler.removeByInput(30, [metaitem('stickGold') * 12, item('minecraft:stick'), item('minecraft:redstone'), metaitem('circuit.integrated').withNbt(["Configuration": 2])], null)
+
+ASSEMBLER.recipeBuilder()
+    .circuitMeta(2)
+    .inputs(ore('stickBrass') * 12)
+    .inputs(ore('stickWood'))
+    .inputs(ore('wireFineTin'))
+    .outputs(item('minecraft:golden_rail') * 12)
+    .duration(100)
+    .EUt(VA[LV])
+    .buildAndRegister()
+
+RecyclingHelper.replaceShaped('minecraft:detector_rail', item('minecraft:detector_rail') * 6, [
     [ore('stickSteel'), null, ore('stickSteel')],
     [ore('stickSteel'), item('minecraft:stone_pressure_plate'), ore('stickSteel')],
     [ore('stickSteel'), null, ore('stickSteel')]
@@ -329,7 +427,15 @@ crafting.replaceShaped('minecraft:rail', item('minecraft:rail') * 16, [
     [ore('stickSteel'), null, ore('stickSteel')]
 ])
 
-crafting.replaceShaped('minecraft:activator_rail', item('minecraft:activator_rail') * 6, [
+ASSEMBLER.recipeBuilder()
+    .inputs(ore('stickWood'))
+    .fluidInputs(fluid('steel') * 144)
+    .outputs(item('minecraft:rail') * 16)
+    .duration(20)
+    .EUt(10)
+    .buildAndRegister()
+
+RecyclingHelper.replaceShaped('minecraft:activator_rail', item('minecraft:activator_rail') * 6, [
     [ore('stickSteel'), ore('stickWood'), ore('stickSteel')],
     [ore('stickSteel'), item('minecraft:redstone_torch'), ore('stickSteel')],
     [ore('stickSteel'), ore('stickWood'), ore('stickSteel')]
@@ -378,129 +484,14 @@ crafting.addShaped('gregtech:curing_rotten_flesh', item('minecraft:leather') * 6
         [metaitem('washed_rotten_flesh'), fluid('creosote') * 1000, metaitem('washed_rotten_flesh')]
 ])
 
-/*
-crafting.replaceShaped('minecraft:compass', item('minecraft:compass'), [
+crafting.replaceShaped('gregtech:compass', item('minecraft:compass'), [
     [null, ore('plateIron'), null],
     [ore('plateIron'), ore('stickIronMagnetic'), ore('plateIron')],
     [null, ore('plateIron'), null]
 ])
-*/
-
-crafting.addShapeless(item("minecraft:writable_book"), [
-        item("minecraft:book"), item("minecraft:feather"), metaitem("ink_bottle"), metaitem("ink_bottle"), metaitem("ink_bottle")
-])
-
-//GT Machines recipes
-//Assembler
 
 // Bow * 1
 mods.gregtech.assembler.removeByInput(4, [item('minecraft:string') * 3 * 3, item('minecraft:stick') * 3 * 3], null)
-
-// Redstone Repeater * 1
-mods.gregtech.assembler.removeByInput(10, [item('minecraft:redstone_torch') * 2, item('minecraft:redstone')], [fluid('concrete') * 144])
-mods.gregtech.assembler.recipeBuilder()
-    .inputs(ore('wireFineTin'))
-    .inputs(ore('plateStone'))
-    .inputs(item('minecraft:redstone_torch') * 2)
-    .outputs(item('minecraft:repeater'))
-    .duration(20)
-    .EUt(16)
-    .buildAndRegister()
-
-// Redstone Repeater * 4
-mods.gregtech.assembler.recipeBuilder()
-    .circuitMeta(4)
-    .inputs(ore('plateMica'))
-    .inputs(ore('wireFineRedAlloy') * 4)
-    .inputs(item('minecraft:redstone_torch') * 4)
-    .outputs(item('minecraft:repeater') * 4)
-    .duration(60)
-    .EUt(16)
-    .buildAndRegister()
-
-// Redstone Lamp * 1
-mods.gregtech.assembler.removeByInput(1, [item('minecraft:redstone') * 4 * 4, item('minecraft:glowstone_dust') * 4 * 4], null)
-
-mods.gregtech.assembler.recipeBuilder()
-    .circuitMeta(1)
-    .inputs(ore('dustRedstone') * 4)
-    .inputs(ore('gtLight') * 1)
-    .outputs(item('minecraft:redstone_lamp') * 4)
-    .duration(20)
-    .EUt(16)
-    .buildAndRegister()
-
-// Piston Removals
-// Piston * 1
-mods.gregtech.assembler.removeByInput(16, [metaitem('plateBronze'), item('minecraft:planks') * 3, item('minecraft:cobblestone') * 4, item('minecraft:redstone')], null)
-// Piston * 1
-mods.gregtech.assembler.removeByInput(16, [metaitem('plateIron'), item('minecraft:planks') * 3, item('minecraft:cobblestone') * 4, item('minecraft:redstone')], null)
-// Piston * 2
-mods.gregtech.assembler.removeByInput(16, [metaitem('plateSteel'), item('minecraft:planks') * 3, item('minecraft:cobblestone') * 4, item('minecraft:redstone')], null)
-// Piston * 4
-mods.gregtech.assembler.removeByInput(16, [metaitem('plateAluminium'), item('minecraft:planks') * 3, item('minecraft:cobblestone') * 4, item('minecraft:redstone')], null)
-// Piston * 8
-mods.gregtech.assembler.removeByInput(16, [metaitem('plateTitanium'), item('minecraft:planks') * 3, item('minecraft:cobblestone') * 4, item('minecraft:redstone')], null)
-// Powered Rail * 12
-mods.gregtech.assembler.removeByInput(30, [metaitem('stickGold') * 12, item('minecraft:stick'), item('minecraft:redstone'), metaitem('circuit.integrated').withNbt(["Configuration": 2])], null)
-// Gold Nugget * 4
-mods.gregtech.arc_furnace.removeByInput(30, [item('minecraft:golden_rail')], [fluid('oxygen') * 87])
-
-mods.gregtech.assembler.recipeBuilder()
-    .circuitMeta(2)
-    .inputs(ore('stickBrass') * 12)
-    .inputs(ore('stickWood'))
-    .inputs(ore('wireFineTin'))
-    .outputs(item('minecraft:golden_rail') * 12)
-    .duration(100)
-    .EUt(VA[LV])
-    .buildAndRegister()
-
-mods.gregtech.arc_furnace.recipeBuilder()
-    .inputs(item('minecraft:golden_rail') * 12)
-    .fluidInputs(fluid('oxygen') * 87)
-    .outputs(metaitem('ingotBrass') * 6)
-    .outputs(metaitem('nuggetRedAlloy'))
-    .duration(100)
-    .EUt(VA[LV])
-    .buildAndRegister()
-
-mods.gregtech.assembler.recipeBuilder()
-    .circuitMeta(10)
-    .inputs(ore('cobblestone') * 4)
-    .inputs(ore('plankWood') * 3)
-    .inputs(ore('wireFineTin'))
-    .inputs(metaitem('electric.piston.lv'))
-    .outputs(item('minecraft:piston'))
-    .duration(20)
-    .EUt(16)
-    .buildAndRegister()
-
-// Dispenser * 1
-mods.gregtech.assembler.removeByInput(30, [metaitem('circuit.integrated').withNbt(['Configuration': 1]), item('minecraft:cobblestone') * 7 * 7, item('minecraft:bow'), item('minecraft:redstone')], null)
-mods.gregtech.assembler.recipeBuilder()
-    .circuitMeta(11)
-    .inputs(ore('cobblestone'))
-    .inputs(ore('springSteel'))
-    .inputs(ore('string'))
-    .inputs(ore('wireFineTin'))
-    .inputs(metaitem('electric.motor.lv'))
-    .outputs(item('minecraft:dispenser'))
-    .duration(20)
-    .EUt(16)
-    .buildAndRegister()
-
-// Dropper * 1
-mods.gregtech.assembler.removeByInput(30, [metaitem('circuit.integrated').withNbt(['Configuration': 2]), item('minecraft:cobblestone') * 7 * 7, item('minecraft:redstone')], null)
-mods.gregtech.assembler.recipeBuilder()
-    .circuitMeta(12)
-    .inputs(ore('cobblestone'))
-    .inputs(ore('wireFineTin'))
-    .inputs(metaitem('electric.piston.lv'))
-    .outputs(item('minecraft:dropper'))
-    .duration(20)
-    .EUt(16)
-    .buildAndRegister()
 
 // Enchantment Table * 1
 mods.gregtech.assembler.removeByInput(7, [item('minecraft:obsidian') * 4, item('minecraft:diamond') * 2, item('minecraft:book')], null)
@@ -520,18 +511,15 @@ mods.gregtech.assembler.removeByInput(7, [item('minecraft:chest'), item('minecra
 //mods.gregtech.assembler.removeByInput(30, [metaitem('stickIron') * 12, item('minecraft:stick'), item('minecraft:redstone'), circuit(4)], null)
 // Rail * 32
 //mods.gregtech.assembler.removeByInput(30, [metaitem('stickIron') * 12, item('minecraft:stick'), circuit(1)], null)
-mods.gregtech.assembler.recipeBuilder()
-    .inputs(ore('stickWood'))
-    .fluidInputs(fluid('steel') * 144)
-    .outputs(item('minecraft:rail') * 16)
-    .duration(20)
-    .EUt(10)
-    .buildAndRegister()
 // Activator Rail * 12
 //mods.gregtech.assembler.removeByInput(30, [metaitem('stickIron') * 12, item('minecraft:stick') * 2, item('minecraft:redstone_torch'), circuit(4)], null)
 
+crafting.addShapeless(item("minecraft:writable_book"), [
+    item("minecraft:book"), item("minecraft:feather"), metaitem("ink_bottle"), metaitem("ink_bottle"), metaitem("ink_bottle")
+])
+
 // Book and Quill * 1
-mods.gregtech.assembler.recipeBuilder()
+ASSEMBLER.recipeBuilder()
     .inputs(item("minecraft:book"))
     .inputs(item("minecraft:feather"))
     .inputs(metaitem("ink_bottle") * 3)
@@ -540,7 +528,7 @@ mods.gregtech.assembler.recipeBuilder()
     .EUt(VA[ULV])
     .buildAndRegister()
 
-mods.gregtech.assembler.recipeBuilder()
+ASSEMBLER.recipeBuilder()
     .inputs(item("minecraft:book"))
     .inputs(item("minecraft:feather"))
     .inputs(item("minecraft:glass_bottle") * 3)
@@ -550,7 +538,7 @@ mods.gregtech.assembler.recipeBuilder()
     .EUt(VA[ULV])
     .buildAndRegister()
 
-mods.gregtech.assembler.recipeBuilder()
+ASSEMBLER.recipeBuilder()
     .inputs(item("minecraft:book"))
     .inputs(item("minecraft:feather"))
     .inputs(item("minecraft:glass_bottle") * 3)
@@ -562,7 +550,7 @@ mods.gregtech.assembler.recipeBuilder()
 
 //Autoclave
 
-mods.gregtech.autoclave.recipeBuilder()
+AUTOCLAVE.recipeBuilder()
         .inputs(ore('dustWood'))
         .fluidInputs(fluid('distilled_water') * 100)
         .outputs(metaitem('dustPaper'))
@@ -570,7 +558,7 @@ mods.gregtech.autoclave.recipeBuilder()
         .EUt(4)
         .buildAndRegister()
 
-mods.gregtech.autoclave.recipeBuilder()
+AUTOCLAVE.recipeBuilder()
         .inputs(ore('dustWood'))
         .fluidInputs(fluid('water') * 100)
         .outputs(metaitem('dustPaper'))
@@ -582,7 +570,7 @@ mods.gregtech.autoclave.recipeBuilder()
 // Blaze Powder * 1
 mods.gregtech.centrifuge.removeByInput(5, [item('minecraft:magma_cream')], null)
 
-mods.gregtech.centrifuge.recipeBuilder()
+CENTRIFUGE.recipeBuilder()
         .inputs(metaitem('sugar_cane_dust') * 1)
         .fluidInputs(fluid('water') * 250)
         .outputs(metaitem('dustWood') * 1)
@@ -605,7 +593,7 @@ mods.gregtech.chemical_bath.removeByInput(4, [metaitem('dustWood')], [fluid('wat
 // Paper * 1
 mods.gregtech.chemical_bath.removeByInput(4, [metaitem('dustWood')], [fluid('distilled_water') * 100])
 
-mods.gregtech.chemical_bath.recipeBuilder()
+CHEMICAL_BATH.recipeBuilder()
         .inputs(item('minecraft:rotten_flesh'))
         .fluidInputs(fluid('water') * 100)
         .outputs(metaitem('washed_rotten_flesh'))
@@ -613,7 +601,7 @@ mods.gregtech.chemical_bath.recipeBuilder()
         .EUt(4)
         .buildAndRegister()
 
-mods.gregtech.chemical_bath.recipeBuilder()
+CHEMICAL_BATH.recipeBuilder()
         .inputs(item('minecraft:rotten_flesh'))
         .fluidInputs(fluid('distilled_water') * 100)
         .outputs(metaitem('washed_rotten_flesh'))
@@ -621,7 +609,7 @@ mods.gregtech.chemical_bath.recipeBuilder()
         .EUt(4)
         .buildAndRegister()
 
-mods.gregtech.chemical_bath.recipeBuilder()
+CHEMICAL_BATH.recipeBuilder()
         .inputs(metaitem('washed_rotten_flesh'))
         .fluidInputs(fluid('creosote') * 50)
         .outputs(item('minecraft:leather'))
@@ -648,7 +636,7 @@ CRYSTALLIZER.recipeBuilder()
         .buildAndRegister()
 
 //Extractor
-mods.gregtech.extractor.recipeBuilder()
+EXTRACTOR.recipeBuilder()
     .inputs(item('quark:glass_shards:0'))
     .fluidOutputs(fluid('glass') * 36)
     .duration(20)
@@ -686,7 +674,7 @@ mods.gregtech.mixer.recipeBuilder()
     .EUt(VA[ULV])
     .buildAndRegister()
 
-mods.gregtech.mixer.recipeBuilder()
+MIXER.recipeBuilder()
         .inputs(ore('dustQuicklime'))
         .fluidInputs(fluid('sugary_water') * 10000)
         .fluidOutputs(fluid('clarified_sugary_water') * 10000)
@@ -694,7 +682,7 @@ mods.gregtech.mixer.recipeBuilder()
         .EUt(VA[ULV])
         .buildAndRegister()
 
-mods.gregtech.mixer.recipeBuilder()
+MIXER.recipeBuilder()
         .inputs(ore('dustSmallQuicklime'))
         .fluidInputs(fluid('sugary_water') * 2500)
         .fluidOutputs(fluid('clarified_sugary_water') * 2500)
