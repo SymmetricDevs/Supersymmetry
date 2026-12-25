@@ -484,7 +484,7 @@ crafting.addShaped('gregtech:curing_rotten_flesh', item('minecraft:leather') * 6
         [metaitem('washed_rotten_flesh'), fluid('creosote') * 1000, metaitem('washed_rotten_flesh')]
 ])
 
-crafting.replaceShaped('gregtech:compass', item('minecraft:compass'), [
+RecyclingHelper.replaceShaped('gregtech:compass', item('minecraft:compass'), [
     [null, ore('plateIron'), null],
     [ore('plateIron'), ore('stickIronMagnetic'), ore('plateIron')],
     [null, ore('plateIron'), null]
@@ -1012,8 +1012,6 @@ crafting.addShaped("tnt_block", item('minecraft:tnt'), [
         [ore('dustSiliconDioxide'), ore('wireFineTin'), ore('dustSiliconDioxide')],
         [null, ore('dustTnt'), null]
 ]);
-
-mods.gregtech.macerator.removeByInput(2, [item('minecraft:golden_rail')], null)
 
 //Change Netherrack Breaking Time
 net.minecraft.init.Blocks.NETHERRACK.blockHardness = 3.0

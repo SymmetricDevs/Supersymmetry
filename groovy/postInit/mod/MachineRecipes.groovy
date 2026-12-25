@@ -2217,10 +2217,17 @@ RecyclingHelper.replaceShaped("gregtech:gregtech.machine.transformer.ulv", metai
         [ore('cableGtSingleTin'), metaitem('gregtech:hull.ulv'), null],
         [null, ore('cableGtSingleLead'), ore('cableGtSingleLead')]])
 
-RecyclingHelper.replaceShaped("gregtech:gregtech.machine.transformer.hi_amp.ulv", metaitem('gregtech:transformer.hi_amp.ulv'), [
+crafting.replaceShaped("gregtech:gregtech.machine.transformer.hi_amp.ulv", metaitem('gregtech:transformer.hi_amp.ulv'), [
         [null, ore('cableGtQuadrupleLead'), ore('cableGtQuadrupleLead')],
         [ore('cableGtQuadrupleTin'), metaitem('gregtech:transformer.ulv'), null],
         [null, ore('cableGtQuadrupleLead'), ore('cableGtQuadrupleLead')]])
+
+RecyclingHelper.removeRecyclingRecipes(metaitem('gregtech:transformer.hi_amp.ulv'))
+RecyclingHelper.handleRecycling(metaitem('gregtech:transformer.hi_amp.ulv'), [
+    ore('cableGtSingleLead') * 4,
+    ore('cableGtQuadrupleTin'),
+    metaitem('gregtech:transformer.ulv')
+])
 
 RecyclingHelper.replaceShaped("gregtech:gregtech.machine.charger.ulv", metaitem('gregtech:charger.ulv'), [
         [ore('wireGtQuadrupleLead'), item('minecraft:chest'), ore('wireGtQuadrupleLead')],
