@@ -110,6 +110,17 @@ BALL_MILL.recipeBuilder()
         .EUt(VA[MV])
         .buildAndRegister()
 
+    // Co-Mo oxide/Al2O3
+
+    SINTERING_OVEN.recipeBuilder()
+        .inputs(ore('dustFineGammaAlumina') * 5)
+        .fluidInputs(fluid('ammonium_molybdate_solution') * 100)
+        .fluidInputs(fluid('cobalt_ii_nitrate_solution') * 25)
+        .outputs(metaitem('dustSupportedCobaltMolybdenumOxide'))
+        .duration(200)
+        .EUt(VA[MV])
+        .buildAndRegister()
+
 // Silica supports
 
     // AlCl3

@@ -49,6 +49,8 @@ ROASTER.recipeBuilder()
     .EUt(VA[ULV])
     .buildAndRegister()
 
+// Claus Process
+
 REACTION_FURNACE.recipeBuilder()
     .fluidInputs(fluid('hydrogen_sulfide') * 3000)
     .fluidInputs(fluid('oxygen') * 3000)
@@ -75,6 +77,16 @@ REACTION_FURNACE.recipeBuilder()
     .duration(40)
     .EUt(VA[LV])
     .buildAndRegister()
+    
+REACTION_FURNACE.recipeBuilder()
+    .notConsumable(metaitem('catalystBedAlumina'))
+    .fluidInputs(fluid('hydrogen_sulfide') * 2000)
+    .fluidInputs(fluid('sulfur_dioxide') * 1000)
+    .fluidOutputs(fluid('dense_steam') * 3000)
+    .outputs(metaitem('dustSulfur') * 2)
+    .duration(40)
+    .EUt(VA[LV])
+    .buildAndRegister()
 
 // Hydrogen sulfide
 
@@ -83,6 +95,16 @@ BR.recipeBuilder()
     .fluidInputs(fluid('hydrogen') * 2000)
     .fluidOutputs(fluid('hydrogen_sulfide') * 1000)
     .duration(40)
+    .EUt(VA[LV])
+    .buildAndRegister()
+
+FIXED_BR.recipeBuilder()
+    .notConsumable(ore('catalystBedCobaltMolybdenumOxide'))
+    .fluidInputs(fluid('sulfur_dioxide') * 50)
+    .fluidInputs(fluid('hydrogen') * 300)
+    .fluidOutputs(fluid('hydrogen_sulfide') * 50)
+    .fluidOutputs(fluid('water') * 100)
+    .duration(6)
     .EUt(VA[LV])
     .buildAndRegister()
 
