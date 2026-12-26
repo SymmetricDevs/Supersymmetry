@@ -1486,5 +1486,12 @@ class SecondDegreeMaterials {
                 .color(0xd4b8c2)
                 .iconSet(SHINY)
                 .build()
+
+        TelluriteGlassBlend = new Material.Builder(13228, SuSyUtility.susyId('tellurite_glass_blend'))
+                .dust().liquid(new FluidBuilder().temperature(1000))
+                .components(TelluriumDioxide * 50, LeadIIOxide * 45, BismuthIIIOxide * 2, BoronTrioxide * 3)
+                .color(0xb8a878)
+                .iconSet(DULL)
+                .build()
     }
 }
