@@ -2105,6 +2105,7 @@ class SuSyMaterials {
     public static Material GoldAntimony
     public static Material MetalHydrideMixAnode
     public static Material SupportedVanadiumPentoxide
+    public static Material SupportedCobaltMolybdenumOxide
     public static Material RawInvestmentCastingMixture
     public static Material SilicaCoatedInvestmentCastingMixture
     public static Material DriedSilicaCoatedInvestmentCastingMixture
