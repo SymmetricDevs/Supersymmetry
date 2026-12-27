@@ -2057,7 +2057,7 @@ ASSEMBLER.recipeBuilder()
     .inputs(item('gregtech:planks:1') * 4)
 	.inputs(ore('plateLead'))
     .outputs(item('gregtech:steam_casing', 5))
-    .duration(25)
+    .duration(50)
     .EUt(VA[ULV])
     .buildAndRegister();
 
@@ -2067,7 +2067,7 @@ ASSEMBLER.recipeBuilder()
     .inputs(ore('ringLead'))
     .inputs(ore('rotorLead'))
     .outputs(item('gregtech:machine', 1596))
-    .duration(100)
+    .duration(50)
     .EUt(VA[ULV])
     .buildAndRegister();
 
@@ -2077,7 +2077,7 @@ ASSEMBLER.recipeBuilder()
     .inputs(ore('ringSteel'))
     .inputs(ore('rotorSteel'))
     .outputs(item('gregtech:machine', 1598))
-    .duration(200)
+    .duration(50)
     .EUt(VA[LV])
     .buildAndRegister();
 
@@ -2100,7 +2100,7 @@ ASSEMBLER.recipeBuilder()
     .inputs(ore('screwSteel'))
     .outputs(item('gregtech:machine', 14501))
     .EUt(VA[LV])
-    .duration(200)
+    .duration(100)
     .buildAndRegister()
 
 ASSEMBLER.recipeBuilder()
@@ -2108,6 +2108,10 @@ ASSEMBLER.recipeBuilder()
     .inputs(ore('frameGtTreatedWood'))
     .inputs(ore('boltSteel') * 2)
     .outputs(item('susy:coagulation_tank_wall', 0))
+    .EUt(VA[LV])
+    .duration(50)
+    .buildAndRegister()
+
 //Attrition Scrubber
 
 ASSEMBLER.recipeBuilder()
