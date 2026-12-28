@@ -1,13 +1,13 @@
 name = "HBM Doors: Refreshed/ClosedSecurity"
-filename = "ntmdoors-1.0.99.jar"
+filename = "ntmdoors-1.0.26.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "5e2d7b3503b1d2e055963ca00cca48ad9311d7a5"
+hash = "833ac002c35469e32dbb50c0fb8255fff24de422"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 10524647
+file-id = 9352459
 project-id = 1770444

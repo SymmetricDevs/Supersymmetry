@@ -2,7 +2,6 @@
 ## Mod Changes
 ### Mod Updates
 - SusyCore 0.2.10 → 0.2.13
-- HBM Doors: Refreshed 1.0.26 → 1.0.99
 - ArchitectureCraft: Renovated 0.9.1 → 0.9.2
 - GroovyScript 1.4.3 → 1.6.0
 ## Changes
