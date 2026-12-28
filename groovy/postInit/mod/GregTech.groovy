@@ -16,8 +16,6 @@ log.infoMC("Running GregTech.groovy...")
 
 // Note Block * 1
 mods.gregtech.assembler.removeByInput(16, [metaitem('plateWood') * 8, item('minecraft:redstone'), metaitem('circuit.integrated').withNbt(['Configuration': 9])], null)
-// Wood Pulp * 8
-mods.gregtech.macerator.removeByInput(2, [item('minecraft:noteblock')], null)
 // Carbon Dust * 2
 mods.gregtech.centrifuge.removeByInput(30, [metaitem('dustCoal')], null)
 // Small Pile of Rare Earth * 1
@@ -1371,7 +1369,7 @@ CUTTER.recipeBuilder()
     .buildAndRegister();
 
 COMPRESSOR.recipeBuilder()
-    .inputs(metaitem('dustStone'))
+    .inputs(ore('dustStone'))
     .outputs(metaitem('plateStone'))
     .duration(50)
     .EUt(VA[ULV])
@@ -1611,26 +1609,6 @@ GroovyUtils.removeRecipesContainingFluid(mods.gregtech.assembler, fluid('polyben
 GroovyUtils.removeRecipesContainingFluid(mods.gregtech.autoclave, fluid('polybenzimidazole'))
 GroovyUtils.removeRecipesContainingFluid(mods.gregtech.fluid_solidifier, fluid('polybenzimidazole'))
 GroovyUtils.removeRecipesContainingFluid(mods.gregtech.assembly_line, fluid('polybenzimidazole'))
-
-ASSEMBLER.recipeBuilder()
-    .inputs(ore('plankWood') * 4)
-    .inputs(ore('stickIronMagnetic') * 1)
-    .inputs(ore('wireFineCopper') * 2)
-    .inputs(item('minecraft:leather') * 2)
-    .circuitMeta(9)
-    .outputs(item('minecraft:noteblock'))
-    .duration(100)
-    .EUt(VA[LV])
-    .buildAndRegister();
-
-MACERATOR.recipeBuilder()
-    .inputs(item('minecraft:noteblock'))
-    .outputs(metaitem('dustWood') * 4)
-    .outputs(metaitem('dustSmallIron') * 2)
-    .outputs(metaitem('dustSmallRedAlloy'))
-    .duration(869)
-    .EUt(VA[ULV])
-    .buildAndRegister();
 
 // MV Alternate Energy Handling
 crafting.addShaped('gregtech:energy_hatch.mv2', item('gregtech:machine', 1212), [
@@ -2100,3 +2078,9 @@ mods.gregtech.blender.removeByInput(7680, [metaitem('dustPalladium') * 3, metait
 
 // prevent conflict with slicer blades
 mods.gregtech.forming_press.removeByInput(256, [metaitem('plateIron') * 10, metaitem('screwIron') * 2], null)
+
+RecyclingHelper.replaceShaped"gregtech:basic_terminal", metaitem('terminal'), [
+    [metaitem('screwWroughtIron'), ore('paneGlass'), metaitem('screwWroughtIron')],
+    [ore("plateWroughtIron"), item('minecraft:book'), ore("plateWroughtIron")],
+    [ore("plateWroughtIron"), item('minecraft:redstone'), ore("plateWroughtIron")]
+]

@@ -10,8 +10,7 @@
         "id:8": "gregtech:machine"
       },
       "name:8": "susy.quest.db.39.title",
-      "tasklogic:8": "OR",
-      "visibility:8": "COMPLETED"
+      "tasklogic:8": "OR"
     }
   },
   "questID:3": 39,

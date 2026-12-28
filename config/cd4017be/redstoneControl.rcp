@@ -265,8 +265,8 @@ moddedRecipes() {
 		add("circuitMat", it("cd4017be_lib:m"):404,	0,  0, 1, -1, 0, 0); !1 mem/size
 		add("circuitMat", it("cd4017be_lib:m"):405,	0,  0, 4, -4, 0, 0); !1 mem/size
 		!Replace OC Capacitor
-		add("battery", ore("componentCapacitor"), 4000 * energy_unit_EU);
-		add("circuitMat", ore("componentCapacitor"), 0, 0, 0, -8, 1, 400 * energy_unit_EU);
+		add("battery", ore("componentCapacitorMedium"), 4000 * energy_unit_EU);
+		add("circuitMat", ore("componentCapacitorMedium"), 0, 0, 0, -8, 1, 400 * energy_unit_EU);
 		!Replace OC Transistor
 		add("circuitMat", ore("componentTransistor"), 16, 24, 0, -4, 1, 3);
 	}
