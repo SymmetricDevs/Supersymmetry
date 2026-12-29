@@ -1189,7 +1189,14 @@ class SecondDegreeMaterials {
                 .flags(GENERATE_CATALYST_BED)
                 .build()
       
-        // FREE ID: 13185-13186
+        // FREE ID: 13185
+
+        SupportedCobaltMolybdenumOxide = new Material.Builder(13186, SuSyUtility.susyId('supported_cobalt_molybdenum_oxide'))
+                .dust()
+                .flags(GENERATE_CATALYST_BED)
+                .components(CobaltOxide, MolybdenumTrioxide * 4, Alumina * 40)
+                .colorAverage()
+                .build()
 
         MetalHydrideMixAnode = new Material.Builder(13187, SuSyUtility.susyId('metal_hydride_mix_anode'))
                 .dust()
