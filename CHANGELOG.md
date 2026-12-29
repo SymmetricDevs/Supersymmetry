@@ -1,7 +1,8 @@
-# UPDATE 0.2.0.7
+# UPDATE 0.2.0.7-patch1
 ## Mod Changes
 ### Mod Updates
-ntmdoors-1.0.26.jar -> ntmdoors-1.0.103.jar
+- HBM Doors: Refreshed 1.0.26 → 1.0.103
+Thanks to Obih for fixing this.
 # UPDATE 0.2.0.7
 ## Mod Changes
 ### Mod Updates
