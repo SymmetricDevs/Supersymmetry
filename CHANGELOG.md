@@ -1,3 +1,8 @@
+# UPDATE 0.2.0.7-patch1
+## Mod Changes
+### Mod Updates
+- HBM Doors: Refreshed 1.0.26 → 1.0.103
+Thanks to Obih for fixing this.
 # UPDATE 0.2.0.7
 ## Mod Changes
 ### Mod Updates
@@ -11,7 +16,7 @@
 ### Changed Features
 - Reduced recipe durations in the Sphalerite line (#2147 by @Brebexe)
 ### Fixes
-- Fixed stacked Storage Racks from Industrial Renewal not sharing an inventory after rejoining a world, or when placed in certain orders (sc#766 by PeterKlimk)
+- Fixed stacked Storage Racks from Industrial Renewal not sharing an inventory after rejoining a world. (sc#766 by PeterKlimk)
 - Fixed some SuSy multiblocks running fewer parallels than intended. (sc#778 commit by lanicerine)
 - Fixed certain recipes not working on servers due to stale oreDict (e.g. recipes using Power Circuits). (sc#784/sc#785 by NeoRussia)
 And thanks to @oliwier509, @NeoRussia, @jethro-3000, and @Fiery36 for helping maintain the pack.
