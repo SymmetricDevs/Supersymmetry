@@ -4613,7 +4613,6 @@ class OrganicChemistryMaterials {
 
         SodiumMethylcyclopentadienide.setFormula('Na(MeCp)', true)
 
-
         BismethylcyclopentadienylBeryllium = new Material.Builder(15765, SuSyUtility.susyId('bismethylcyclopentadienyl_beryllium'))
                 .dust().gas(new FluidBuilder().temperature(506))
                 .components(Beryllium * 1, Carbon * 12, Hydrogen * 14)
@@ -4694,6 +4693,18 @@ class OrganicChemistryMaterials {
                 .liquid()
                 .components(Carbon * 10, Hydrogen * 18, Oxygen)
                 .color(0x7f6aa1)
+                .build()
+
+        Diethylzinc = new Material.Builder(15777, SuSyUtility.susyId('diethylzinc'))
+                .liquid()
+                .components(Carbon * 4, Hydrogen * 10, Zinc)
+                .color(0xa5a6d9)
+                .build()
+                
+        Diethyltelluride = new Material.Builder(15778, SuSyUtility.susyId('diethyltelluride'))
+                .liquid()
+                .components(Carbon * 4, Hydrogen * 10, Tellurium)
+                .color(0xa9b36d)
                 .build()
     }
 }

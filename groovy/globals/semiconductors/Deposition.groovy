@@ -251,15 +251,15 @@ class Deposition {
 
         def generateRecipe(String input, String product, double thickness) {
             // Clamp low consumption recipes to base value
-            moles = Math.max(this.moles * thickness / this.molar_volume, 0.1)
+            def scale = Math.max(thickness / this.molar_volume, 0.1)
 
             def tmp = CVD.recipeBuilder()
                 .inputs(metaitem(input));
             for (gas in this.inputs) {
-                tmp.fluidInputs(fluid(gas.key) * (int) (gas.value * moles/this.moles))
+                tmp.fluidInputs(fluid(gas.key) * (int) (gas.value * scale/this.moles))
             }
             for (offgas in this.offgases) {
-                tmp.fluidOutputs(fluid(offgas.key) * (int) (Math.max(offgas.value * moles/this.moles, 1)))
+                tmp.fluidOutputs(fluid(offgas.key) * (int) (Math.max(offgas.value * scale/this.moles, 1)))
             }
 
             tmp.outputs(metaitem(product))
@@ -296,7 +296,7 @@ class Deposition {
         "ultra_heavily_p_doped_aluminium_gallium_arsenide": new cvdRecipe(['trimethylaluminium' : 30, 'trimethylgallium' : 70, 'arsine' : 100, 'diluted_carbon_tetrabromide' : 5, 'hydrogen' : 995], ['corrosive_gas' : 1000], HV, 25, 27, 0.1), // MOCVD in H2 carrier gas with 5000 ppm CBr for p++ doping (~10^19 sites/cm^3)
 
         // Indium gallium phosphide
-        "indium_gallium_phosphide": new cvdRecipe(['trimethylindium' : 5, 'trimethylgallium' : 5, 'phosphine' : 10, 'hydrogen' : 100], ['corrosive_gas' * 100], HV, 25, 27, 0.01),
+        "indium_gallium_phosphide": new cvdRecipe(['trimethylindium' : 5, 'trimethylgallium' : 5, 'phosphine' : 10, 'hydrogen' : 100], ['corrosive_gas' : 100], HV, 25, 27, 0.01),
         "n_doped_indium_gallium_phosphide": new cvdRecipe(['trimethylindium' : 50, 'trimethylgallium' : 50, 'phosphine' : 100, 'diluted_silane' : 5, 'hydrogen' : 995], ['corrosive_gas' : 1000], HV, 250, 27, 0.1), // MOCVD in H2 carrier gas in 50 ppm SiH4 for n-type doping (~10^17 sites/cm^3)
         "heavily_n_doped_indium_gallium_phosphide": new cvdRecipe(['trimethylindium' : 50, 'trimethylgallium' : 50, 'phosphine' : 100, 'diluted_silane' : 50, 'hydrogen' : 950], ['corrosive_gas' : 1000], HV, 250, 27, 0.1), // MOCVD in H2 carrier gas in 500 ppm SiH4 for n++ doping (~10^18 sites/cm^3)
         "ultra_heavily_n_doped_indium_gallium_phosphide": new cvdRecipe(['trimethylindium' : 50, 'trimethylgallium' : 50, 'phosphine' : 100, 'diluted_diethyltelluride' : 5, 'hydrogen' : 995], ['corrosive_gas' : 1000], HV, 250, 27, 0.1), // MOCVD in H2 carrier gas in 500 ppm DETe for n++ doping (~10^19 sites/cm^3)
@@ -348,18 +348,18 @@ class Deposition {
 
         def generateRecipe(String input, String product, double thickness) {
             // Clamp low consumption recipes to base value
-            moles = Math.max(this.moles * thickness / this.molar_volume, 0.1)
+            def scale = Math.max(this.moles * thickness / this.molar_volume, 0.1)
 
             def tmp = ALD.recipeBuilder()
                 .inputs(metaitem(input));
             for (gas in this.inputs) {
-                tmp.fluidInputs(fluid(gas.key) * (int) (Math.max(gas.value * moles/this.moles, 1)))
+                tmp.fluidInputs(fluid(gas.key) * (int) (Math.max(gas.value * scale/this.moles, 1)))
             }
             for (purge in this.purgeGas) {
-                    tmp.fluidInputs(fluid(purge.key) * (int) (Math.max(purge.value * moles/this.moles, 1)))
+                    tmp.fluidInputs(fluid(purge.key) * (int) (Math.max(purge.value * scale/this.moles, 1)))
             }
             for (offgas in this.offgases) {
-                tmp.fluidOutputs(fluid(offgas.key) * (int) (Math.max(offgas.value * moles/this.moles, 1)))
+                tmp.fluidOutputs(fluid(offgas.key) * (int) (Math.max(offgas.value * scale/this.moles, 1)))
             }
 
             tmp.outputs(metaitem(product))

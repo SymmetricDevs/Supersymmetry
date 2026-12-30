@@ -3451,6 +3451,17 @@ susy.material.ethyl_cellulose=Ethyl Cellulose
 susy.material.ethylene_bis_stearamide=Ethylene Bis(stearamide)
 susy.material.terpin_hydrate=Terpin Hydrate
 susy.material.terpineol=Terpineol
+susy.material.burned_gas=Burned Gas
+susy.material.flammable_gas=Flammable Gas
+susy.material.diluted_silane=Diluted Silane
+susy.material.diluted_phosphine=Diluted Phosphine
+susy.material.diluted_diborane=Diluted Diborane
+susy.material.diluted_carbon_tetrabromide=Diluted Carbon Tetrabromide
+susy.material.diethylzinc=Diethylzinc
+susy.material.diethyltelluride=Diethyltelluride
+susy.material.crude_diethylzinc=Crude Diethylzinc
+susy.material.diluted_diethylzinc=Diluted Diethylzinc
+susy.material.diluted_diethyltelluride=Diluted Diethyltelluride
 
 # Isotopes
 

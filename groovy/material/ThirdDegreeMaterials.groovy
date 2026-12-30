@@ -1548,6 +1548,24 @@ class ThirdDegreeMaterials {
                 .components(EthylCellulose, Salt * 6, Water * 12)
                 .colorAverage()
                 .build()
+
+        CrudeDiethylzinc = new Material.Builder(24268, SuSyUtility.susyId('crude_diethylzinc'))
+                .gas(new FluidBuilder().temperature(390))
+                .components(Diethylzinc, Argon)
+                .colorAverage()
+                .build()
+
+        DilutedDiethylzinc = new Material.Builder(24269, SuSyUtility.susyId('diluted_diethylzinc'))
+                .gas(new FluidBuilder().temperature(390))
+                .components(Diethylzinc, Hydrogen * 9999)
+                .color(0x4c5ea8)
+                .build()
+
+        DilutedDiethyltelluride = new Material.Builder(24270, SuSyUtility.susyId('diluted_diethyltelluride'))
+                .gas(new FluidBuilder().temperature(410))
+                .components(Diethyltelluride, Hydrogen * 99)
+                .color(0xa1d6a9)
+                .build()
     }
 }
 11

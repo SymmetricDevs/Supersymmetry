@@ -939,7 +939,8 @@ class SuSyMaterials {
     public static Material LunarWeaklyMagnetic
     public static Material Ink
     public static Material RWGSCatalyst
-
+    public static Material BurnedGas
+    public static Material FlammableGas
 
     // Petrochem Materials
 
@@ -2149,6 +2150,10 @@ class SuSyMaterials {
     public static Material WetSupportedCalciumAluminateNickel
     public static Material SupportedCalciumAluminateNickel
     public static Material PhosphoricChromicAcidSolution
+    public static Material DilutedSilane
+    public static Material DilutedPhosphine
+    public static Material DilutedDiborane
+    public static Material DilutedCarbonTetrabromide
 
     // Organic Chemistry Materials
 
@@ -2807,8 +2812,8 @@ class SuSyMaterials {
     public static Material Norbornene
     public static Material PetroleumResin
     public static Material HydrogenatedPetroleumResin
-    public static Material TrimethylGallium
-    public static Material TrimethylIndium
+    public static Material Trimethylgallium
+    public static Material Trimethylindium
     public static Material DiallyldimethylammoniumChloride
     public static Material Bromobenzene
     public static Material Triethylaluminium
@@ -2853,6 +2858,8 @@ class SuSyMaterials {
     public static Material EthyleneBisStearamide
     public static Material TerpinHydrate
     public static Material Terpineol
+    public static Material Diethylzinc
+    public static Material Diethyltelluride
 
     // Third Degree Materials
 
@@ -3086,8 +3093,8 @@ class SuSyMaterials {
     public static Material IsopreneSolution
     public static Material DiethylammoniumChlorideSolution
     public static Material PetroleumResinSolution
-    public static Material TrimethylGalliumSolution
-    public static Material TrimethylIndiumSolution
+    public static Material TrimethylgalliumSolution
+    public static Material TrimethylindiumSolution
     public static Material DiallyldimethylammoniumChlorideSolution
     public static Material PolydiallyldimethylammoniumChlorideSolution
     public static Material NafionDispersion
@@ -3114,6 +3121,9 @@ class SuSyMaterials {
     public static Material EthylCelluloseSuspension
     public static Material EthylCelluloseWaste
     public static Material NeutralizedEthylCelluloseSuspension
+    public static Material CrudeDiethylzinc
+    public static Material DilutedDiethylzinc
+    public static Material DilutedDiethyltelluride
 
     // Thermodynamics Materials
 
