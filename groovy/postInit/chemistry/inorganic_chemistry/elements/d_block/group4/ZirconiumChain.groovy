@@ -264,3 +264,21 @@ TUBE_FURNACE.recipeBuilder()
     .EUt(VA[MV])
     .buildAndRegister()
 
+// ALD precursor
+
+BR.recipeBuilder()
+    .inputs(ore('dustZirconiumTetrachloride') * 5)
+    .fluidInputs(fluid('lithium_dimethylamide_solution') * 4000)
+    .outputs(metaitem('dustLithiumChloride') * 8)
+    .fluidOutputs(fluid('tetrakis_dimethylamido_zirconium_solution') * 4000)
+    .duration(200)
+    .EUt(VA[MV])
+    .buildAndRegister()
+
+VACUUM_DT.recipeBuilder()
+    .fluidInputs(fluid('tetrakis_dimethylamido_zirconium_solution') * 4000)
+    .fluidOutputs(fluid('tetrakis_dimethylamido_zirconium') * 1000)
+    .fluidOutputs(fluid('diethyl_ether') * 4000)
+    .duration(200)
+    .EUt(VA[MV])
+    .buildAndRegister()

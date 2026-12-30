@@ -3423,6 +3423,9 @@ susy.material.electrolytic_capacitor_electrolyte=Electrolytic Capacitor Electrol
 susy.material.abietic_acid=Abietic Acid
 susy.material.disproportionated_abietic_acid=Disproportionated Abietic Acid
 susy.material.abietic_acid_emulsifier=Abietic Acid Emulsifier
+susy.material.tetrakis_dimethylamido_zirconium=Tetrakis(dimethylamido)zirconium
+susy.material.tetrakis_dimethylamido_zirconium_solution=Tetrakis(dimethylamido)zirconium Solution
+susy.material.bis_diethylamino_silane=Bis(diethylamino)silane
 susy.material.dihydrooxaphosphaphenanthreneoxide=9,10-Dihydro-9-oxa-10-phosphaphenanthrene-10-oxide (DOPO)
 susy.material.two_phenylphenol=2-Phenylphenol
 

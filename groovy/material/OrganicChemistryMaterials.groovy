@@ -4643,6 +4643,22 @@ class OrganicChemistryMaterials {
 
         AbieticAcidEmulsifier.setFormula('(C20H29O2Na)(H2O)', true)
 
+        TetrakisDimethylamidoZirconium = new Material.Builder(15770, SuSyUtility.susyId('tetrakis_dimethylamido_zirconium'))
+                .liquid(new FluidBuilder().temperature(333))
+                .components(Zirconium, Nitrogen * 4, Carbon * 8, Hydrogen * 24)
+                .color(0xc9d47a)
+                .build()
+
+        TetrakisDimethylamidoZirconium.setFormula('Zr(N(CH3)2)4', true)
+
+        BisDiethylaminoSilane = new Material.Builder(15771, SuSyUtility.susyId('bis_diethylamino_silane'))
+                .liquid()
+                .components(Silicon, Nitrogen * 2, Carbon * 8, Hydrogen * 22)
+                .color(0xd9b98c)
+                .build()
+
+        BisDiethylaminoSilane.setFormula('SiH2(N(C2H5)2)2', true)
+
 
     }
 }

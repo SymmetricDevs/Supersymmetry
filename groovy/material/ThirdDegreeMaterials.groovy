@@ -1524,5 +1524,13 @@ class ThirdDegreeMaterials {
                 .build()
 
         PolyhydroxystyreneResist.setFormula('(?)(C6H10O3)3(C4H10O2)', true)
+
+        TetrakisDimethylamidoZirconiumSolution = new Material.Builder(24264, SuSyUtility.susyId('tetrakis_dimethylamido_zirconium_solution'))
+                .liquid()
+                .components(Zirconium, Nitrogen * 4, Carbon * 8, Hydrogen * 24, DiethylEther * 4)
+                .color(0xd4e07a)
+                .build()
+
+        TetrakisDimethylamidoZirconiumSolution.setFormula('(Zr(N(CH3)2)4)(C4H10O)4', true)
     }
 }

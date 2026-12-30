@@ -2831,6 +2831,8 @@ class SuSyMaterials {
     public static Material AbieticAcid
     public static Material DisproportionatedAbieticAcid
     public static Material AbieticAcidEmulsifier
+    public static Material TetrakisDimethylamidoZirconium
+    public static Material BisDiethylaminoSilane
 
     // Third Degree Materials
 
@@ -3044,6 +3046,7 @@ class SuSyMaterials {
     public static Material PotassiumTertButoxideSolution
     public static Material LithiumDimethylamideSolution
     public static Material TetrakisDimethylamidoHafniumSolution
+    public static Material TetrakisDimethylamidoZirconiumSolution
     public static Material LithiumAluminiumHydrideSolution
     public static Material TetrafluoroethaneMixture
     public static Material AlphaMethacryloxyGammaButyrolactoneSolution
