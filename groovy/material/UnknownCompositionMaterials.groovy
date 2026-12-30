@@ -428,7 +428,12 @@ class UnknownCompositionMaterials {
                 .color(0x242221)
                 .build();
         
-        // Free ID 4085
+        RWGSCatalyst = new Material.Builder(4085, SuSyUtility.susyId('rwgs_catalyst'))
+                .dust()
+                .iconSet(DULL)
+                .flags(GENERATE_CATALYST_BED)
+                .color(0x384578)
+                .build()
 
         LangbeiniteLeach = new Material.Builder(4086, SuSyUtility.susyId('langbeinite_leach'))
                 .liquid()
@@ -3913,5 +3918,32 @@ class UnknownCompositionMaterials {
                 .liquid()
                 .color(0x6a9191)
                 .build()
+
+        HeavyMineralTailing = new Material.Builder(4821, SuSyUtility.susyId('heavy_mineral_tailing'))
+                .dust()
+                .iconSet(SHINY)
+                .color(0x2b3138)
+                .build()
+
+        WeaklyMagneticHeavyMineralTailing = new Material.Builder(4822, SuSyUtility.susyId('weakly_magnetic_heavy_mineral_tailing'))
+                .dust()
+                .iconSet(SHINY)
+                .color(0x2b3156)
+                .build()
+
+        NonMagneticHeavyMineralTailing = new Material.Builder(4823, SuSyUtility.susyId('non_magnetic_heavy_mineral_tailing'))
+                .dust()
+                .iconSet(SHINY)
+                .color(0x2b3115)
+                .build()
+
+        ZirconMonaziteConcentrate = new Material.Builder(4824, SuSyUtility.susyId('zircon_monazite_concentrate'))
+                .dust()
+                .iconSet(SHINY)
+                .color(0xb21383)
+                .build()
+        
+        Zincite.setFormula("(?)(ZnO)", true)
+
     }
 }

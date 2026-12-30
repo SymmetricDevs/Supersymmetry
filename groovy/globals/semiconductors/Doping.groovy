@@ -35,7 +35,8 @@ class Doping {
         new IonSource("boron_trifluoride", "boron"),
         new IonSource("phosphine", "phosphorus"),
         new IonSource("arsine", "arsenic"),
-        new IonSource("purified_antimony_trioxide", "antimony")
+        new IonSource("purified_antimony_trioxide", "antimony"),
+        new IonSource("silane", "silicon"),
     ]
 
     static void generateIonImplantationRecipes(String input, String product, int duration, String sourceName) {
@@ -91,6 +92,30 @@ class Doping {
             .cleanroom(CleanroomType.CLEANROOM)
             .EUt(VA[HV])
             .buildAndRegister();
+    }
+
+    static void generateSealedDiffusionRecipe(String input, String product, int duration, int voltage, String diffusant, String diffusant2 = null){
+        if (diffusant2 != null){
+        TUBE_FURNACE.recipeBuilder() 
+            .inputs(metaitem(input))
+            .inputs(ore("dust" + diffusant))
+            .inputs(ore("dust" + diffusant2))
+            .outputs(metaitem(product))
+            .duration(duration)
+            .cleanroom(CleanroomType.CLEANROOM)
+            .EUt(VA[voltage])
+            .buildAndRegister();
+        } else {
+            TUBE_FURNACE.recipeBuilder() 
+            .inputs(metaitem(input))
+            .inputs(ore("dust" + diffusant))
+            .outputs(metaitem(product))
+            .duration(duration)
+            .cleanroom(CleanroomType.CLEANROOM)
+            .EUt(VA[voltage])
+            .buildAndRegister();
+        }
+        
     }
 
     

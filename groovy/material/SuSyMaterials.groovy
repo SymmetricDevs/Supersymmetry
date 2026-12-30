@@ -872,6 +872,10 @@ class SuSyMaterials {
     public static Material PalladiumNanoparticleSuspension
     public static Material BasicCMPSlurry
     public static Material OxidativeCMPSlurry
+    public static Material HeavyMineralTailing
+    public static Material WeaklyMagneticHeavyMineralTailing
+    public static Material NonMagneticHeavyMineralTailing
+    public static Material ZirconMonaziteConcentrate
     public static Material CalciumAluminateConcrete
     public static Material AnorthositicRegolith
     public static Material BasalticRegolith
@@ -925,6 +929,7 @@ class SuSyMaterials {
     public static Material StrongAnorthositeLeach
     public static Material LunarWeaklyMagnetic
     public static Material Ink
+    public static Material RWGSCatalyst
 
 
     // Petrochem Materials
@@ -1117,6 +1122,8 @@ class SuSyMaterials {
     public static Material CokingEffluents
     public static Material RPOne
     public static Material DehexanizedNaphtha
+    public static Material SodiumMethylcyclopentadienide
+    public static Material BismethylcyclopentadienylBeryllium
 
     // First Degree Materials A
 
@@ -1613,6 +1620,7 @@ class SuSyMaterials {
     public static Material Incoloy908
     public static Material ReneN5
     public static Material Monel500
+    public static Material Monel400
     public static Material StelliteJ
     public static Material Stellite6
     public static Material HSLA980X
@@ -1834,6 +1842,7 @@ class SuSyMaterials {
     public static Material MON3
     public static Material PureGaseousTitaniumTetrachloride
     public static Material FineAluminium
+    public static Material HighPuritySilica
 
     // HP Materials
 
@@ -2120,6 +2129,11 @@ class SuSyMaterials {
     public static Material LunarRGlass
     public static Material SGlass
     public static Material ALICE
+    public static Material SilicaSulfurMix
+    public static Material LunarConcrete
+    public static Material WetSupportedCalciumAluminateNickel
+    public static Material SupportedCalciumAluminateNickel
+    public static Material PhosphoricChromicAcidSolution
 
     // Organic Chemistry Materials
 
@@ -2807,6 +2821,16 @@ class SuSyMaterials {
     public static Material FiberReinforcedNylon
     public static Material IridiumAcetylacetonate
     public static Material Aerozine50
+    public static Material SodiumFormate
+    public static Material SodiumOxalate
+    public static Material Dihydrooxaphosphaphenanthreneoxide
+    public static Material TwoPhenylphenol
+    public static Material TwoCyclohexenylCyclohexanone
+    public static Material TwoCyclohexenylcyclohexanoneSolution
+    public static Material BenzalChloride
+    public static Material AbieticAcid
+    public static Material DisproportionatedAbieticAcid
+    public static Material AbieticAcidEmulsifier
 
     // Third Degree Materials
 
@@ -3056,12 +3080,14 @@ class SuSyMaterials {
     public static Material FluoromethaneMixture
     public static Material NitratolacticAcidSolution
     public static Material NitricOxalicAcidSolution
+    public static Material ElectrolyticCapacitorElectrolyte
     public static Material SodiumPolyacrylateSolution
     public static Material ChloropreneEmulsion
     public static Material NeopreneLatex
     public static Material AluminosilicateMix
     public static Material MoSiSlurry
     public static Material MoSiPrecursor
+    public static Material ImpureOxalicAcidSolution
 
     // Thermodynamics Materials
 

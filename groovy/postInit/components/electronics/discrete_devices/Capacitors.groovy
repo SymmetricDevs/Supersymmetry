@@ -1,9 +1,18 @@
 import static prePostInit.Recipemaps.*
 import static gregtech.api.GTValues.*
 import globals.semiconductors.Packaging
+import globals.semiconductors.Etching
 import globals.Sintering
 import gregtech.api.metatileentity.multiblock.CleanroomType
 
+mods.jei.ingredient.yeet(
+    metaitem('component.capacitor'),
+    metaitem('component.smd.capacitor'),
+    metaitem('component.advanced_smd.capacitor')
+)
+
+// Capacitor * 8
+mods.gregtech.assembler.removeByInput(120, [metaitem('foilPlastic'), metaitem('foilAluminium') * 2], [fluid('plastic') * 144])
 // SMD Capacitor * 8
 mods.gregtech.assembler.removeByInput(480, [metaitem('foilSiliconeRubber'), metaitem('foilAluminium')], [fluid('plastic') * 72])
 // SMD Capacitor * 12
@@ -13,7 +22,7 @@ mods.gregtech.assembler.removeByInput(480, [metaitem('foilSiliconeRubber'), meta
 // SMD Capacitor * 24
 mods.gregtech.assembler.removeByInput(480, [metaitem('foilPolyvinylChloride') * 2, metaitem('foilTantalum')], [fluid('plastic') * 72])
 
-// Silver mica capacitors
+// Silver mica capacitors (LV)
 
 ASSEMBLER.recipeBuilder()
     .inputs(ore('foilSilver') * 2)
@@ -37,12 +46,13 @@ ASSEMBLER.recipeBuilder()
     .EUt(VA[LV])
     .buildAndRegister()
 
+// Plastic film capacitors (MV)
 
 
-EVAPORATION.recipeBuilder()
+EVAPORATION_DEPOSITION.recipeBuilder()
     .inputs(ore('nuggetAluminium'))
     .inputs(ore('capacitorFilm') * 8)
-    .outputs(metaitem('component.capacitor.film.metallized_film'))
+    .outputs(metaitem('component.capacitor.film.metallized_film') * 16)
     .duration(160)
     .EUt(VA[MV])
     .buildAndRegister()
@@ -57,7 +67,7 @@ ASSEMBLER.recipeBuilder()
     .buildAndRegister()
 
 ASSEMBLER.recipeBuilder()
-    .inputs(metaitem('component.capacitor.film.metallized_film.impregnated'))
+    .inputs(metaitem('component.capacitor.film.core'))
     .inputs(ore('wireFineAnnealedCopper') * 2)
     .fluidInputs(fluid('high_temperature_solder') * 72)
     .fluidInputs(fluid('epoxy_molding_compound') * 16)
@@ -66,6 +76,88 @@ ASSEMBLER.recipeBuilder()
     .EUt(VA[MV])
     .buildAndRegister()
 
+ASSEMBLER.recipeBuilder()
+    .inputs(metaitem('component.capacitor.film.core'))
+    .inputs(ore('wireFineAnnealedCopper') * 2)
+    .fluidInputs(fluid('high_temperature_solder') * 72)
+    .fluidInputs(fluid('phenolic_novolacs_resin') * 50)
+    .outputs(metaitem('component.capacitor.film'))
+    .duration(120)
+    .EUt(VA[MV])
+    .buildAndRegister()
+
+// Aluminium electrolytic capacitors (HV)
+// anodization process from https://doi.org/10.1007/s12039-015-1006-8
+ELECTROLYZER.recipeBuilder()
+    .inputs(ore('foilAluminium') * 8)
+    .notConsumable(ore('springPlatinum'))
+    .notConsumable(fluid('oxalic_acid_solution') * 1000)
+    .outputs(metaitem('component.capacitor.electrolytic.preanodized_foil') * 8)
+    .duration(200)
+    .EUt(VA[HV])
+    .buildAndRegister()
+
+MIXER.recipeBuilder()
+    .inputs(ore('dustChromiumTrioxide'))
+    .fluidInputs(fluid('phosphoric_acid') * 1250)
+    .fluidInputs(fluid('distilled_water') * 8750)
+    .fluidOutputs(fluid('phosphoric_chromic_acid_solution') * 10000)
+    .duration(100)
+    .EUt(VA[MV])
+    .buildAndRegister()
+
+CHEMICAL_BATH.recipeBuilder()
+    .inputs(metaitem('component.capacitor.electrolytic.preanodized_foil'))
+    .fluidInputs(fluid('phosphoric_chromic_acid_solution') * 10)
+    .outputs(metaitem('component.capacitor.electrolytic.etched_foil'))
+    .duration(100)
+    .EUt(VA[HV])
+    .buildAndRegister()
+
+ELECTROLYZER.recipeBuilder()
+    .inputs(metaitem('component.capacitor.electrolytic.etched_foil') * 8)
+    .notConsumable(ore('springPlatinum'))
+    .notConsumable(fluid('diluted_phosphoric_acid') * 1000)
+    .outputs(metaitem('component.capacitor.electrolytic.anode_foil') * 8)
+    .duration(60)
+    .EUt(VA[HV])
+    .buildAndRegister()
+
+MIXER.recipeBuilder()
+    .fluidInputs(fluid('ethylene_glycol') * 500)
+    .fluidInputs(fluid('phosphoric_acid') * 5)
+    .fluidInputs(fluid('water') * 700)
+    .fluidInputs(fluid('acetic_acid') * 50)
+    .fluidInputs(fluid('ammonium_acetate_solution') * 45)
+    .fluidOutputs(fluid('electrolytic_capacitor_electrolyte') * 1300)
+    .duration(40)
+    .EUt(VA[MV])
+    .buildAndRegister()
+
+ASSEMBLER.recipeBuilder()
+    .inputs(metaitem('component.capacitor.electrolytic.anode_foil'))
+    .inputs(metaitem('foilAluminium'))
+    .inputs(ore('paper') * 2)
+    .inputs(metaitem('wireFineAnnealedCopper') * 2)
+    .fluidInputs(fluid('electrolytic_capacitor_electrolyte') * 80)
+    .outputs(metaitem('component.capacitor.electrolytic.core'))
+    .duration(10)
+    .EUt(VA[LV])
+    .buildAndRegister()
+
+ASSEMBLER.recipeBuilder()
+    .inputs(metaitem('component.capacitor.electrolytic.core'))
+    .inputs(ore('ringRubber') * 4)
+    .inputs(ore('foilPlastic') * 2) 
+    .fluidInputs(fluid('soldering_alloy') * 72)
+    .outputs(metaitem('component.capacitor.electrolytic'))
+    .duration(20)
+    .EUt(VA[MV])
+    .buildAndRegister()
+
+// Electric double-layer (EDLC) supercapacitor, EV-tier aqueous component.
+// "Supercapacitors: Concepts and advances"
+// (IOP, 2025), sections 4.13, 5.6, 5.7.
 
 
 // --- Electrode chain (book section 4.13) ---
@@ -159,6 +251,7 @@ MIXER.recipeBuilder()
     .fluidInputs(fluid('polyethylene_glycol') * 20)
     .fluidInputs(fluid('polyvinyl_alcohol_binder') * 80)
     .outputs(metaitem('barium_titanate_paste') * 5)
+    .circuitMeta(1)
     .duration(100)
     .EUt(VA[LV])
     .buildAndRegister()
@@ -205,6 +298,8 @@ COMPRESSOR.recipeBuilder()
     .buildAndRegister()
 
 Packaging.generateDicingRecipe("component.bme_cap.wafer", "component.bme_cap.unfired", 64, 100, HV);
+
+Packaging.generateDicingRecipe("component.pme_cap.wafer", "component.pme_cap.unfired", 64, 100, HV);
 
 Sintering.blankets.each { blanket ->
     SINTERING_OVEN.recipeBuilder()

@@ -39,8 +39,8 @@ def wordsFromNumber(int num) {
 toadd_list = []
 
 // Generic wafer-step metaitem registration for a single wafer namespace.
-// opts (all optional): start (first step, default 2); photoresist / ashed / trilayer are arrays of
-// step numbers needing those substep variants; mask + die register the component-level items.
+// opts (all optional): start (first step, default 2); photoresist / liftoff / ashed / bsg / psg / trilayer are
+// arrays of step numbers needing those substep variants; mask + die register the component-level items.
 def registerWaferSteps(String name, int stepCount, Map opts = [:]) {
     for (int i = opts.get('start', 2); i <= stepCount; i++) {
         toadd_list.add("wafer." + name + ".step_" + wordsFromNumber(i))
@@ -48,6 +48,15 @@ def registerWaferSteps(String name, int stepCount, Map opts = [:]) {
     for (step in opts.get('photoresist', [])) {
         toadd_list.add("wafer." + name + ".step_" + wordsFromNumber(step) + ".coated")
         toadd_list.add("wafer." + name + ".step_" + wordsFromNumber(step) + ".exposed")
+    }
+    for (step in opts.get('liftoff', [])) { // liftoff resist: metal deposited on the exposed wafer before development; listed alongside photoresist
+        toadd_list.add("wafer." + name + ".step_" + wordsFromNumber(step) + ".deposited")
+    }
+    for (step in opts.get('bsg', [])) { // boron diffusion doping glass
+        toadd_list.add("wafer." + name + ".step_" + wordsFromNumber(step) + ".bsg")
+    }
+    for (step in opts.get('psg', [])) { // phosphorus diffusion doping glass
+        toadd_list.add("wafer." + name + ".step_" + wordsFromNumber(step) + ".psg")
     }
     for (step in opts.get('ashed', [])) {
         toadd_list.add("wafer." + name + ".step_" + wordsFromNumber(step) + ".ashed")
@@ -71,6 +80,9 @@ def registerWaferSteps(String name, int stepCount, Map opts = [:]) {
 }
 
 def registerNMOSMetaitems(String name, int stepCount = 25, List photoresist = [7, 12, 15, 21]) {
+    // Step 1 is the LOCOS split layer: the family forks off the shared nmos trunk at exposure,
+    // so only step_one.exposed is per-family (step_one.coated belongs to nmos)
+    toadd_list.add("wafer." + name + ".step_one.exposed")
     registerWaferSteps(name, stepCount, [photoresist: photoresist, mask: true, die: true])
 }
 
@@ -208,9 +220,10 @@ eventManager.listen { PostMaterialEvent event ->
 
         addItem(179, "dry_film_photoresist")
 
-        addItem(180, "patterned_thick_film_substrate_wafer")
-        addItem(181, "thick_film_resistor_wafer")
+        //addItem(180, "patterned_thick_film_substrate_wafer")
+        //addItem(181, "thick_film_resistor_wafer")
         addItem(182, "metallized_plastic_film")
+        /*
         addItem(183, "metallized_plastic_square")
         addItem(184, "raw_smd_capacitor")
         addItem(185, "raw_capacitor_roll")
@@ -226,10 +239,10 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(194, "chip.insulated_silicon_germanium")
         addItem(195, "chip.n_doped_silicon")
         addItem(196, "chip.silicon_dioxide")
-
+        */
         addItem(197, "fused_quartz")
 
-        addItem(200, "thick_film_substrate_wafer")
+        //addItem(200, "thick_film_substrate_wafer")
 
         addItem(201, "vti_rich_pig_iron")
         addItem(202, "vt_slag")
@@ -271,6 +284,8 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(550, "mo_si_rod.wet")
         addItem(551, "mo_si_rod.unsintered")
         addItem(552, "graphite_boat")
+        addItem(553, "mo_si_spring.wet")
+        addItem(554, "mo_si_spring.unsintered")
 
         addItem(1000, "chunk.magnetite")
         addItem(1001, "hot_iron_rod")
@@ -350,7 +365,8 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(2759, "plate.power_integrated_circuit")
         addItem(2760, "plate.high_power_integrated_circuit")
         addItem(2761, "component.quartz_oscillator")
-        // FREE ID: 2762 - 2764
+        addItem(2762, "component.transistor.planar")
+        // FREE ID: 2763 - 2764
         addItem(2765, "component.clock_generator")
         addItem(2766, "component.crystal_oscillator")
         addItem(2767, "component.diode.schottky")
@@ -377,7 +393,7 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(2788, "component.relay")
         addItem(2789, "component.capacitor.film.core")
         addItem(2790, "component.capacitor.film.metallized_film")
-        addItem(2791, "component.capacitor.film.metallized_film.impregnated")
+        //addItem(2791, "component.capacitor.film.metallized_film.impregnated")     film core already impregnated
         addItem(2792, "component.capacitor.silver_mica")
         addItem(2793, "component.diode.alloy_junction")
         addItem(2794, "component.diode.planar")
@@ -452,8 +468,18 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(2864, "component.capacitor.edlc")
         addItem(2865, "component.thyristor.assembly")
         addItem(2866, "component.thyristor")
-
         addItem(2867, "circuit.power.iv")
+
+        addItem(2868, "component.capacitor.electrolytic.preanodized_foil")
+        addItem(2869, "component.capacitor.electrolytic.etched_foil")
+        addItem(2870, "component.capacitor.electrolytic.anode_foil")
+        addItem(2871, "component.capacitor.electrolytic.core")
+        addItem(2872, "component.capacitor.electrolytic")
+        addItem(2873, "component.resistor.metal_film.core.deposited")
+        addItem(2874, "component.resistor.metal_film.core.uncut")
+        addItem(2875, "component.resistor.metal_film.core")
+        addItem(2876, "component.resistor.metal_film")
+        addItem(2877, "component.photodiode")
 
         // circuit overhaul dies 2950 - 3000
         addItem(2954, "die.diode.alloy")
@@ -581,44 +607,81 @@ eventManager.listen { PostMaterialEvent event ->
         //Photomasks 5000-5099
         addItem(5000, "rubylith")
         addItem(5001, "rubylith_film")
-        addItem(5002, "stencil.ic")
-        addItem(5003, "stencil.cpu")
-        addItem(5004, "stencil.ram")
+        addItem(5002, "stencil.capacitor")
+        addItem(5003, "stencil.resistor_pads")
+        addItem(5004, "stencil.signal_mosfet")
         addItem(5005, "stencil.pcb")
-        addItem(5006, "stencil.ulpic")
-        addItem(5007, "stencil.lpic")
-        addItem(5008, "stencil.resistor")
-        addItem(5009, "stencil.capacitor")
-        addItem(5010, "stencil.resistor_pads")
+        addItem(5006, "stencil.resistor")
+        addItem(5007, "stencil.nmos_cpu")
+        addItem(5008, "stencil.nmos_sram")
+        addItem(5009, "stencil.nmos_uart")
+        addItem(5010, "stencil.nmos_mask_rom")
+        addItem(5011, "stencil.nmos_bus_controller")
+        addItem(5012, "stencil.nmos_dram")
+        addItem(5013, "stencil.diode.power")
+        addItem(5014, "stencil.diode.schottky")
+        addItem(5015, "stencil.thyristor")
+        addItem(5016, "stencil.bjt_pic_base")
+        addItem(5017, "stencil.bjt_ulpic")
+        addItem(5018, "stencil.bjt_lpic")
+        addItem(5019, "stencil.bjt_pic")
+
+
 
         addItem(5020, "mask.blank")
-        addItem(5021, "mask.ic")
-        addItem(5022, "mask.cpu")
-        addItem(5023, "mask.ram")
+        addItem(5021, "stencil.photodiode")
+        addItem(5022, "stencil.diode.planar")
+        addItem(5023, "stencil.monosilicon_photovoltaic")
         addItem(5024, "mask.pcb")
-        addItem(5025, "mask.ulpic")
-        addItem(5026, "mask.lpic")
-        addItem(5027, "mask.nand")
-        addItem(5028, "mask.nor")
-        addItem(5029, "mask.advanced")
+        //addItem(5025, "mask.ulpic")
+        //addItem(5026, "mask.lpic")
+        //addItem(5027, "mask.nand")
+        //addItem(5028, "mask.nor")
+        //addItem(5029, "mask.advanced")
         addItem(5030, "mask.diode.planar")
-        addItem(5031, "mask_set.diode.power")
-        addItem(5032, "mask_set.diode.schottky")
+        //addItem(5031, "mask_set.diode.power")         Duped?
+        //addItem(5032, "mask_set.diode.schottky")      Duped?
         addItem(5033, "mask.resistor")
+        addItem(5034, "mask_set.vdmos")
 
-        addItem(5100, "patterned.ic")
-        addItem(5101, "patterned.cpu")
-        addItem(5102, "patterned.ram")
-        addItem(5103, "patterned.ulpic")
-        addItem(5104, "patterned.lpic")
-        addItem(5105, "patterned.silicon_dioxide")
-        addItem(5106, "patterned.polysilicon")
-        addItem(5107, "patterned.silicon_nitride")
-        addItem(5108, "patterned.nand")
-        addItem(5109, "patterned.nor")
+        addItem(5035, "mask.substrate_ev")
+        addItem(5036, "stencil.transistor.planar")
+
+        addItem(5050, "mask.blank.chromium")
+        addItem(5051, "mask.blank.chromium_oxide")
+        addItem(5052, "mask.blank.chromium_oxide.wet")
+        addItem(5053, "mask.blank.chromium_oxide.coated")
+
+        def ebeam_mask_list = [
+            'mask_set.cmos_cpu',
+            'mask_set.cmos_gpu',
+            'mask_set.cmos_chipset',
+            'mask_set.cmos_phy',
+            'mask_set.vdmos',
+            'mask_set.bcd_base',
+            'mask_set.bcd_lpic',
+            'mask_set.bcd_pic',
+            'mask_set.bcd_hpic',
+            'mask.substrate_ev',
+            'mask.multijunction_photovoltaic'
+        ]
+
+        def stages = ['exposed', 'developed', 'etched']
+
+        int ebeam_id = 5054
+        for (prefix in ebeam_mask_list) {
+            for (stage in stages) {
+                addItem(ebeam_id, prefix + '.' + stage)
+                ebeam_id++
+            }
+        }
+
+
+
         addItem(5150, "patterned.board.phenolic")
-        addItem(5151, "patterned.board.plastic")
+        //addItem(5151, "patterned.board.plastic")
         addItem(5200, "laminated.board.phenolic")
+        /*
         addItem(5300, "etched.ic")
         addItem(5301, "etched.cpu")
         addItem(5302, "etched.ram")
@@ -627,6 +690,7 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(5305, "etched.silicon_dioxide")
         addItem(5306, "etched.polysilicon")
         addItem(5307, "etched.silicon_nitride")
+        */
 
         //Epoxy Circuit Board + Components 5800-5900
         addItem(5800, "board.fr4.prepreg")
@@ -655,15 +719,16 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(5822, "circuit_board.g10")
         addItem(5823, "board.g10.developed")
 
-        //Good Circuit Components 5900-6000
-        addItem(5900, "op_amp")
-        addItem(5901, "heat_sink")
-        addItem(5902, "protector_chip")
-        addItem(5903, "zener_diode")
-        addItem(5904, "fuse.hv")
-        addItem(5905, "voltage_regulator.hv.unsealed")
-        addItem(5906, "voltage_regulator.mv")
-        addItem(5907, "voltage_regulator.hv")
+        addItem(5850, "substrate.fr4.patterned")
+        addItem(5851, "substrate.fr4.developed")
+        addItem(5852, "substrate.fr4.etched")
+        addItem(5853, "substrate.fr4.drilled")
+        addItem(5854, "substrate.fr4.electroless")
+        addItem(5855, "substrate.fr4.electrolytic")
+        addItem(5856, "substrate.fr4.wet_masked")
+        addItem(5857, "substrate.fr4.mask_affixed")
+        addItem(5858, "substrate.fr4.array")
+        addItem(5859, "substrate.fr4.cut")
 
         //Light Sources 6000-6100
         addItem(6000, "carbon_arc_lamp")
@@ -765,23 +830,24 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(7000, "seed_crystal.silicon")
         addItem(7001, "seed_crystal.gallium_arsenide")
         addItem(7002, "seed_crystal.alumina")
-        addItem(7003, "seed_crystal.beryllium_oxide")
+        //addItem(7003, "seed_crystal.beryllium_oxide")
         addItem(7004, "seed_crystal.emerald")
         addItem(7005, "seed_crystal.lithium_niobate")
         addItem(7006, "seed_crystal.neodymium_yttrium_aluminium_garnet")
         addItem(7007, "seed_crystal.germanium")
+        addItem(7008, "seed_crystal.indium_phosphide")
 
         //Boules 7500-8000
 
-        addItem(7500, "unrefined_boule.silicon")
+        //addItem(7500, "unrefined_boule.silicon")
         addItem(7501, "boule.gallium_arsenide")
-        addItem(7502, "unrefined_boule.gallium_arsenide")
-        addItem(7503, "boule.alumina")
-        addItem(7504, "boule.beryllium_oxide")
+        //addItem(7502, "unrefined_boule.gallium_arsenide")
+        //addItem(7503, "boule.alumina")
+        //addItem(7504, "boule.beryllium_oxide")
         addItem(7505, "boule.emerald")
         addItem(7506, "boule.sapphire")
         addItem(7507, "boule.ruby")
-        addItem(7508, "boule.silicon_germanium")
+        //addItem(7508, "boule.silicon_germanium")
         addItem(7509, "boule.lithium_niobate")
         addItem(7510, "boule.neodymium_yttrium_aluminium_garnet")
         // overhaul boules
@@ -792,9 +858,10 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(7515, "boule.silicon.fz.heavily_n_doped")
         addItem(7516, "boule.germanium.n_doped")
         addItem(7517, "boule.gallium_arsenide.n_doped")
+        addItem(7518, "boule.indium_phosphide")
 
         //Wafers 8000-9000
-
+        /*
         addItem(8000, "wafer.doped.silicon")
         addItem(8001, "wafer.n_doped.silicon")
         addItem(8002, "wafer.silicon_dioxide")
@@ -811,13 +878,15 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(8013, "wafer.gallium_arsenide")
         addItem(8014, "wafer.raw.silicon")
         addItem(8015, "wafer.treated.silicon")
+        */
 
         // new wafers in overhaul; not going to delete any already existing materials
+        // ^ you might not, but i will -j3k
         addItem(8016, "wafer.quartz.at_cut.tuned")
         addItem(8017, "wafer.quartz.at_cut")
         addItem(8018, "wafer.diode.alloy.step_one")
-        addItem(8019, "wafer.silicon.small.heavily_n_doped")
-        addItem(8020, "wafer.silicon.small.n_doped")
+        addItem(8019, "wafer.indium_phosphide.polished")
+        addItem(8020, "wafer.indium_phosphide.raw")
         addItem(8021, "wafer.zener_diode.alloy.step_one")
 
         addItem(8022, "wafer.silicon")
@@ -847,7 +916,8 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(8044, "wafer.cmos_base.step_one")
         addItem(8045, "wafer.cmos_base.step_two")
         addItem(8046, "wafer.cmos_base.step_two.coated")
-        // FREE ID: 8047 - 8048 (per-family step_two.exposed now comes from registerCMOSMetaitems)
+        addItem(8047, "wafer.indium_phosphide")
+        // FREE ID: 8048 (per-family step_two.exposed now comes from registerCMOSMetaitems)
 
         registerNMOSMetaitems("nmos_cpu")
         registerNMOSMetaitems("nmos_sram")
@@ -860,10 +930,13 @@ eventManager.listen { PostMaterialEvent event ->
         registerWaferSteps("bjt_lpic", 19, [start: 1, mask: true, die: true, photoresist: [5, 10, 15]])
         registerWaferSteps("bjt_pic", 17, [start: 1, mask: true, die: true, photoresist: [5, 9, 13]])
         registerCMOSMetaitems("cmos_cpu")
-        registerWaferSteps("diode.planar", 10, [start: 1, mask: true])
-        registerWaferSteps("diode.power", 14, [mask: true])
-        registerWaferSteps("diode.schottky", 13, [mask: true])
-        registerWaferSteps("thyristor", 11, [start: 1, mask: true])
+        registerWaferSteps("diode.alloy", 2)
+        registerWaferSteps("zener_diode.alloy", 2)
+        registerWaferSteps("diode.drift", 1, [start: 1, photoresist: [1]]) // shared by power + schottky diodes
+        registerWaferSteps("diode.planar", 10, [start: 1, mask: false, photoresist: [1], bsg: [4]])
+        registerWaferSteps("diode.power", 14, [mask: true, photoresist: [3, 9], liftoff: [9]])
+        registerWaferSteps("diode.schottky", 13, [mask: true, photoresist: [5, 8], liftoff: [8]])
+        registerWaferSteps("thyristor", 10, [start: 1, mask: true, photoresist: [3, 7], liftoff: [7]])
         registerCMOSMetaitems("cmos_gpu")
         registerBCDMetaitems() // enable together with the BCD recipe chain (still commented in NanoIntegratedCircuits.groovy)
 
@@ -872,48 +945,50 @@ eventManager.listen { PostMaterialEvent event ->
         toadd_list.add("mask.monosilicon_photovoltaic")
         toadd_list.add("cell.monosilicon_photovoltaic")
 
+        // Multijunction photovoltaic cells
+        registerWaferSteps("multijunction_photovoltaic", 25, [start: 1, photoresist: [21]])
+        toadd_list.add("mask.multijunction_photovoltaic")
+        toadd_list.add("cell.multijunction_photovoltaic")
+
+        // Photodiodes
+        registerWaferSteps("photodiode", 5, [start: 1, mask: false, die: true, photoresist: [1]])
+        toadd_list.add("mask.photodiode")
+
         // EV logic die families; ride the same 45nm CMOS flow as cmos_cpu/cmos_gpu
         registerCMOSMetaitems("cmos_chipset") // PCIe root complex / memory controller
         registerCMOSMetaitems("cmos_phy")     // Ethernet/USB serdes I/O
 
-        addItem(8049, "wafer.diode.alloy.step_two")
-        addItem(8050, "wafer.zener_diode.alloy.step_two")
-        addItem(8051, "wafer.diode.drift.step_one")
-        addItem(8052, "wafer.diode.planar.step_four.bsg")
-        addItem(8053, "wafer.diode.power.step_three.coated")
-        addItem(8054, "wafer.diode.power.step_three.exposed")
-        addItem(8055, "wafer.diode.power.step_nine.coated")
-        addItem(8056, "wafer.diode.power.step_nine.exposed")
-        addItem(8057, "wafer.diode.power.step_nine.deposited")
-        addItem(8058, "wafer.diode.planar.step_one.coated")
-        addItem(8059, "wafer.diode.planar.step_one.exposed")
-        addItem(8060, "wafer.diode.schottky.step_eight.coated")
-        addItem(8061, "wafer.diode.schottky.step_eight.exposed")
-        addItem(8062, "wafer.diode.schottky.step_eight.deposited")
-        // FREE ID: 8063/4
+        // Base-wafer resist variants, trunk coat and finished thyristor wafer (not step families, so kept explicit)
         addItem(8065, "wafer.silicon.n_doped.coated")
         addItem(8066, "wafer.silicon.n_doped.exposed")
-        addItem(8067, "wafer.thyristor.step_one.coated")
-        addItem(8068, "wafer.thyristor.step_one.exposed")
-        addItem(8069, "wafer.thyristor.step_three.coated")
-        addItem(8070, "wafer.thyristor.step_three.exposed")
-        addItem(8073, "wafer.thyristor.step_seven.coated")
-        addItem(8074, "wafer.thyristor.step_seven.exposed")
-        addItem(8075, "wafer.thyristor.step_seven.deposited")
         addItem(8076, "wafer.thyristor")
         addItem(8077, "wafer.nmos.step_one.coated")
-        addItem(8078, "wafer.nmos_cpu.step_one.exposed")
-        addItem(8079, "wafer.nmos_sram.step_one.exposed")
-        addItem(8080, "wafer.nmos_uart.step_one.exposed")
-        addItem(8081, "wafer.nmos_mask_rom.step_one.exposed")
-        addItem(8082, "wafer.nmos_bus_controller.step_one.exposed")
-        addItem(8083, "wafer.nmos_dram.step_one.exposed")
         addItem(8084, "wafer.silicon.p_doped.coated")
         addItem(8085, "wafer.silicon.p_doped.exposed")
-        addItem(8086, "wafer.diode.drift.step_one.coated")
-        addItem(8087, "wafer.diode.drift.step_one.exposed")
-        addItem(8088, "wafer.diode.schottky.step_five.coated")
-        addItem(8089, "wafer.diode.schottky.step_five.exposed")
+        // FREE ID: 8049 - 8064, 8067 - 8075, 8080 - 8083, 8086 - 8141, 8145 - 8195 (diode/thyristor/nmos split/vdmos/signal_mosfet wafer steps now come from registerWaferSteps)
+
+        // Trench VDMOS (die/package keep their fixed IDs; mask_set.vdmos is 5034)
+        registerWaferSteps("vdmos", 35, [start: 1,
+            photoresist: [2, 6, 10, 18, 22, 27],
+            ashed:       [4, 9, 13, 30]])
+        addItem(8142, "die.vdmos")
+        addItem(8143, "component.transistor.vdmos.bonded")
+        addItem(8144, "component.transistor.vdmos")
+
+        // Signal MOSFET (mask/die/package keep their fixed IDs)
+        registerWaferSteps("signal_mosfet", 30, [start: 1,
+            photoresist: [1, 6, 9, 12, 17, 21, 26],
+            ashed:       [8, 11, 14, 28]])
+        addItem(8196, "mask_set.signal_mosfet")
+        addItem(8197, "die.signal_mosfet")
+        addItem(8198, "die.signal_mosfet.bonded")
+        addItem(8199, "component.transistor.signal_mosfet")
+
+        // Planar transistor (mask/die/package keep their fixed IDs)
+        registerWaferSteps("transistor.planar", 24, [start: 1, mask: true, die: true,
+            photoresist: [1, 7, 13, 17],
+            bsg:         [4],
+            psg:         [10]])
 
         log.infoMC("adding " + toadd_list.size() + " wafer metaitems")
         def start = 8250
@@ -1062,13 +1137,26 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(10484, "spectral_filter.visible_bandpass")
         addItem(10485, "spectral_filter.near_uv_bandpass")
 
-        // Lunar Metaitems 10486 - 10600
+        // Lunar Metaitems 10486 - 10520
 
         addItem(10486, "lunar_r_glass_fibers")
         addItem(10487, "platinum_bushing")
         addItem(10488, "platinum_rhodium_bushing")
         addItem(10489, "stainless_steel_bushing")
         addItem(10490, "hardened_titanium_grinding_head")
+        addItem(10491, "simple_solar_panel.step_one")
+        addItem(10492, "simple_solar_panel.step_two")
+        addItem(10493, "simple_solar_panel.step_three")
+        addItem(10494, "simple_solar_panel.step_four")
+        addItem(10495, "simple_solar_panel.cell")
+        addItem(10496, "mask.simple_solar_panel")
+
+        // AE2 optical interconnect chain
+        addItem(10521, "optical_fiber_preform.initial")
+        addItem(10522, "optical_fiber_preform")
+        addItem(10523, "fiber.optical")
+        addItem(10524, "fiber.optical.coated")
+        addItem(10525, "cable.optical")
     }
 
     log.infoMC("Finished adding metaitems")

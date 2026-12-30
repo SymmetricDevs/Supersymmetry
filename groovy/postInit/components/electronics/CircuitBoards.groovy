@@ -11,9 +11,13 @@ mods.jei.ingredient.yeet(
     metaitem('board.plastic'),
     metaitem('board.epoxy'),
     metaitem('board.fiber_reinforced'),
+    metaitem('board.multilayer.fiber_reinforced'),
+    metaitem('board.wetware'),
     metaitem('circuit_board.plastic'),
     metaitem('circuit_board.advanced'),
-    metaitem('circuit_board.extreme')
+    metaitem('circuit_board.extreme'),
+    metaitem('circuit_board.elite'),
+    metaitem('circuit_board.wetware')
 )
 
 // LV circuit board
@@ -67,10 +71,9 @@ ASSEMBLER.recipeBuilder()
     .EUt(VA[MV])
     .buildAndRegister();
 
-ASSEMBLER.recipeBuilder()
+CHEMICAL_BATH.recipeBuilder()
     .inputs(metaitem('patterned.board.phenolic'))
-    .inputs(metaitem('foilCopper'))
-    .fluidInputs(fluid('glue') * 50)
+    .fluidInputs(fluid('soldering_alloy') * 144)
     .outputs(metaitem('circuit_board.good'))
     .duration(100)
     .EUt(VA[LV])
@@ -454,9 +457,9 @@ ELECTROLYTIC_CELL.recipeBuilder()
 
     // Drilling
 
-    LASER_ENGRAVING.recipeBuilder()
-        .inputs(metaitem('substrate.epoxy.etched'))
-        .outputs(metaitem('substrate.epoxy.drilled'))
+    ELECTRON_BEAM_LITHOGRAPHY.recipeBuilder()
+        .inputs(metaitem('substrate.fr4.etched'))
+        .outputs(metaitem('substrate.fr4.drilled'))
         .EUt(VA[MV])
         .duration(300)
         .cleanroom(CleanroomType.CLEANROOM)
@@ -558,10 +561,13 @@ ELECTROLYTIC_CELL.recipeBuilder()
         .cleanroom(CleanroomType.CLEANROOM)
         .buildAndRegister();
 
-    CUTTING_MACHINE.recipeBuilder()
+    CUTTER.recipeBuilder()
         .inputs(metaitem('substrate.fr4.array'))
         .outputs(metaitem('substrate.fr4.cut') * 36)
         .EUt(VA[MV])
         .duration(300)
         .cleanroom(CleanroomType.CLEANROOM)
         .buildAndRegister();
+
+// Wetware Lifesupport Circuit Board * 16
+mods.gregtech.circuit_assembler.removeByInput(30720, [metaitem('board.multilayer.fiber_reinforced') * 16, metaitem('petri_dish'), metaitem('electric.pump.luv'), metaitem('sensor.iv'), metaitem('circuit.mainframe'), metaitem('foilNiobiumTitanium') * 16], [fluid('sterilized_growth_medium') * 4000])

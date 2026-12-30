@@ -83,4 +83,32 @@ event_manager.listen { RecyclingManager.PreRecyclingEvent event ->
         ore('stickLongSteel') * 2,
         ore('ringSteel') * 2
     ])
+
+    RecyclingManager.addRecyclingGroovy(item('gregtech:wire_coil'), [
+        metaitem('wireGtDoubleCupronickel') * 8,
+        metaitem('foilBronze') * 8
+    ])
+
+    RecyclingManager.addRecyclingGroovy(metaitem('hull.ulv'), [
+        metaitem('cableGtSingleLead') * 2,
+        item('gregtech:machine_casing'),
+        metaitem('plateWroughtIron')
+    ])
+
+    RecyclingManager.addRecyclingGroovy(item('minecraft:redstone_lamp'), [
+        ore('dustRedstone'),
+        ore('dustTinyAsh') * 2
+    ])
+
+    RecyclingManager.addRecyclingGroovy(metaitem('gregtech:transformer.ulv'), [
+        ore('cableGtSingleLead') * 4,
+        ore('cableGtSingleTin'),
+        metaitem('gregtech:hull.ulv')
+    ])
+
+    RecyclingManager.addRecyclingGroovy(metaitem('gregtech:transformer.hi_amp.ulv'), [
+        ore('cableGtQuadrupleLead') * 4,
+        ore('cableGtQuadrupleTin'),
+        metaitem('gregtech:transformer.ulv')
+    ])
 }

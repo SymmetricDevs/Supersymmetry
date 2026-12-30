@@ -1,36 +1,49 @@
 {
-  "preRequisiteTypes:7": [
-    1,
-    0,
-    0,
-    0
-  ],
   "preRequisites:11": [
-    476,
-    1402916517,
-    409196029,
-    496
+    241
   ],
   "properties:10": {
     "betterquesting:10": {
       "desc:8": "susy.quest.db.478.desc",
-      "frame:8": "GATE",
       "icon:10": {
-        "Damage:2": 625,
-        "id:8": "gregtech:meta_item_1"
+        "Damage:2": 2807,
+        "id:8": "gregtech:meta_item_2"
       },
-      "ismain:1": 1,
       "name:8": "susy.quest.db.478.title"
     }
   },
   "questID:3": 478,
+  "rewards:9": {
+    "0:10": {
+      "rewardID:8": "bq_standard:item",
+      "rewards:9": {
+        "0:10": {
+          "Count:3": 1,
+          "id:8": "simple_trophies:trophy",
+          "tag:10": {
+            "TrophyColorBlue:3": 155,
+            "TrophyColorGreen:3": 255,
+            "TrophyColorRed:3": 255,
+            "TrophyItem:10": {
+              "Count:3": 1,
+              "Damage:2": 2807,
+              "id:8": "gregtech:meta_item_2"
+            },
+            "TrophyName:8": "High Higher, Yet Higher",
+            "TrophyShowsTooltip:1": 1,
+            "TrophyVariant:8": "classic"
+          }
+        }
+      }
+    }
+  },
   "tasks:9": {
     "0:10": {
       "requiredItems:9": {
         "0:10": {
           "Count:3": 1,
-          "Damage:2": 625,
-          "id:8": "gregtech:meta_item_1"
+          "Damage:2": 2807,
+          "id:8": "gregtech:meta_item_2"
         }
       },
       "taskID:8": "bq_standard:retrieval"

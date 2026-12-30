@@ -11,7 +11,6 @@ import gregtech.api.unification.material.properties.BlastProperty.GasTier
 import supersymmetry.api.unification.material.properties.SuSyPropertyKey
 import supersymmetry.api.unification.material.properties.SolidRocketFuelProperty
 
-
 import supersymmetry.api.util.SuSyUtility
 
 import static gregtech.api.unification.material.info.MaterialIconSet.*
@@ -1140,7 +1139,11 @@ class SecondDegreeMaterials {
                 .colorAverage()
                 .build()
 
-        // FREE ID: 13177
+        PhosphoricChromicAcidSolution = new Material.Builder(13177, SuSyUtility.susyId('phosphoric_chromic_acid_solution'))
+                .liquid(new FluidBuilder().acidic())
+                .components(ChromiumTrioxide, PhosphoricAcid * 4, Water * 35)
+                .colorAverage()
+                .build()
 
         YttriumAluminiumGarnetCerium = new Material.Builder(13178, SuSyUtility.susyId('yttrium_aluminium_garnet_cerium'))
                 .dust()
@@ -1308,7 +1311,7 @@ class SecondDegreeMaterials {
                 .flags(DISABLE_DECOMPOSITION)
                 .build();
 
-        AluminiumChlorideHexahydrate.setFormula("AlCl₃•6H₂O", false)
+        AluminiumChlorideHexahydrate.setFormula("AlCl3*(H2O)6", true)
 
         LunarRGlass = new Material.Builder(13204, SuSyUtility.susyId('lunar_r_glass'))
             .dust().liquid(new FluidBuilder().temperature(2300))
@@ -1336,7 +1339,8 @@ class SecondDegreeMaterials {
                 .flags(DISABLE_DECOMPOSITION)
                 .build()
         
-        ALICE.setProperty(SuSyPropertyKey.SOLID_ROCKET_FUEL, new SolidRocketFuelProperty(0.108, 0.075, 180))
+        ALICE.setProperty(SuSyPropertyKey.SOLID_ROCKET_FUEL, new SolidRocketFuelProperty(0.108, 100, 180))
+
 
         UltrapureHydrofluoricAcid = new Material.Builder(13207, SuSyUtility.susyId('ultrapure_hydrofluoric_acid'))
                 .liquid()
@@ -1344,7 +1348,7 @@ class SecondDegreeMaterials {
                 .color(0x0fc3d4)
                 .build()
 
-        UltrapureHydrofluoricAcid.setFormula("(HF)(H2O)")
+        UltrapureHydrofluoricAcid.setFormula("(HF)(H2O)", true)
 
         UltrapureIronIIIChlorideSolution = new Material.Builder(13208, SuSyUtility.susyId('ultrapure_iron_iii_chloride_solution'))
                 .liquid()
@@ -1410,5 +1414,37 @@ class SecondDegreeMaterials {
                 .components(HydrogenPeroxide * 1, Water * 1)
                 .color(0x89cff0)
                 .build()
+
+        SilicaSulfurMix = new Material.Builder(13217, SuSyUtility.susyId('silica_sulfur_mix'))
+            .dust().liquid(new FluidBuilder().temperature(388))
+            .components(SiliconDioxide * 7, Sulfur * 16)
+            .color(0xC1C462)
+            .iconSet(DULL)
+            .flags(DISABLE_DECOMPOSITION)
+            .build()
+
+        LunarConcrete = new Material.Builder(13218, SuSyUtility.susyId('lunar_concrete'))
+            .dust().liquid(new FluidBuilder().temperature(388))
+            .color(0x68684C)
+            .iconSet(ROUGH)
+            .flags(DISABLE_DECOMPOSITION)
+            .build()
+
+        // FREE ID: 13219
+
+        WetSupportedCalciumAluminateNickel = new Material.Builder(13220, SuSyUtility.susyId('wet_supported_calcium_aluminate_nickel'))
+                .dust()
+                .components(Alumina * 5, Quicklime * 1, NickelIINitrate * 9, Water * 1)
+                .colorAverage()
+                .iconSet(DULL)
+                .build()
+
+        SupportedCalciumAluminateNickel = new Material.Builder(13221, SuSyUtility.susyId('supported_calcium_aluminate_nickel'))
+                .dust()
+                .components(Alumina * 5, Quicklime * 1, NickelIINitrate * 9)
+                .colorAverage()
+                .iconSet(DULL)
+                .build()
+
     }
 }

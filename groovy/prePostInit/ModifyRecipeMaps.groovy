@@ -399,7 +399,7 @@ RecipeMaps.CENTRIFUGE_RECIPES
     .setSlotOverlay(false, true, false, GuiTextures.CENTRIFUGE_OVERLAY)
 
 RecipeMaps.MIXER_RECIPES
-    .modifyMaxFluidInputs(4)
+    .modifyMaxFluidInputs(5)
     .modifyMaxFluidOutputs(2)
 
 RecipeMaps.ARC_FURNACE_RECIPES
@@ -474,12 +474,6 @@ RecipeMaps.DISTILLERY_RECIPES
 
 RecipeMaps.COMPRESSOR_RECIPES
     .modifyMaxInputs(2)
-
-SuSyRecipeMaps.WIRE_BONDING
-    .setMaxInputs(3)
-
-SuSyRecipeMaps.SCREEN_PRINTER
-    .setMaxInputs(3)
 
 RecipeMaps.CUTTER_RECIPES
     .modifyMaxInputs(2)

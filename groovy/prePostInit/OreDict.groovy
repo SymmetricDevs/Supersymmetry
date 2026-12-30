@@ -9,47 +9,60 @@ import gregtech.common.blocks.StoneVariantBlock
 
 import net.minecraftforge.oredict.OreDictionary
 
-// Light oredict
+// Lights
 ore('gtLight').add(metaitem('incandescent_light'))
 ore('gtLight').add(metaitem('halogen_light'))
 ore('gtLight').add(metaitem('fluorescent_light'))
-ore('gtLight').add(metaitem('led_light'))
+//ore('gtLight').add(metaitem('led_light'))
 ore('gtLight').add(metaitem('lamp.mercury.hp'))
 
-// Circuit component oredict
-ore('componentCapacitorMedium').add(metaitem('component.capacitor.silver_mica'))
-ore('componentCapacitorMedium').add(metaitem('component.capacitor.film'))
-ore('componentSMDCapacitor').add(metaitem('component.pme_cap'))
-ore('componentSMDCapacitor').add(metaitem('component.bme_cap'))
-ore('componentSMDInductor').add(metaitem('component.smd.inductor'))
-ore('componentTransistor').add(metaitem('component.transistor.alloy_junction'))
+// Circuit components
+ore('componentResistor').add(metaitem('component.resistor.carbon_composite'))
+ore('componentResistor').add(metaitem('component.resistor.carbon_film'))
+
 ore('componentResistorMedium').add(metaitem('component.resistor.carbon_composite'))
 ore('componentResistorMedium').add(metaitem('component.resistor.carbon_film'))
-ore('componentResistorSmall').add(metaitem('component.smd.resistor'))
-ore('componentResistorSmall').add(metaitem('component.advanced_smd.resistor'))
-ore('componentOpAmp').add(metaitem('component.op_amp'))
+ore('componentResistorMedium').add(metaitem('component.resistor.metal_film'))
+
+ore('componentResistorSmall').add(metaitem('component.thick_film_resistor'))
+
+ore('componentCapacitorMedium').add(metaitem('component.capacitor.silver_mica'))
+ore('componentCapacitorMedium').add(metaitem('component.capacitor.film'))
+
+ore('componentCapacitorSmall').add(metaitem('component.pme_cap'))
+ore('componentCapacitorSmall').add(metaitem('component.bme_cap'))
+
+ore('componentTransistor').add(metaitem('component.transistor.alloy_junction'))
+ore('componentTransistor').add(metaitem('component.transistor.planar'))
+
+ore('componentTransistorSignal').add(metaitem('component.transistor.alloy_junction'))
+ore('componentTransistorSignal').add(metaitem('component.transistor.planar'))
+
+ore('componentInductorSmall').add(metaitem('component.smd.inductor'))
+
+ore('componentDiodeSignal').add(metaitem('component.diode'))
+ore('componentDiodeSignal').add(metaitem('component.diode.alloy_junction'))
+ore('componentDiodeSignal').add(metaitem('component.diode.planar'))
 
 // Carbon composite
-
 ore('resistorCarbon').add(metaitem('dustCarbon'))
 ore('resistorCarbon').add(metaitem('dustHighPurityCarbon'))
 ore('resistorCarbon').add(metaitem('dustGraphite'))
 
 // Plastic film capacitors
-
 ore('capacitorFilm').add(metaitem('mylar'))
 ore('capacitorFilm').add(metaitem('foilPolypropylene'))
 
-// Standard signal diodes
-
-ore('componentDiodeSignal').add(metaitem('component.diode.alloy_junction'))
-ore('componentDiodeSignal').add(metaitem('component.diode.planar'))
-
-// Circuit oredict
-
+// Circuits
 ore('circuitLv').add(metaitem('circuit.power.lv'))
 ore('circuitMv').add(metaitem('circuit.power.mv'))
 ore('circuitHv').add(metaitem('circuit.power.hv'))
+
+/*
+ore('circuitLv').remove(metaitem('circuit.basic_integrated')) //being EVIL
+ore('circuitMv').remove(metaitem('circuit.good_integrated'))
+ore('circuitHv').remove(metaitem('circuit.advanced_integrated'))
+*/
 
 ore('circuitZpm').add(metaitem('circuit.gooware_processor'))
 
@@ -300,7 +313,7 @@ for (type in StoneVariantBlock.StoneType.values()) {
 
 ore('defaultCobblestone').add(ore('cobblestone'))
 
-for (i in 0..11) {
+for (i in 0..12) {
     ore('defaultCobblestone').remove(item('susy:susy_stone_cobble', i))
 }
 

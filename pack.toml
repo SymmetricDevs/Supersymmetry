@@ -1,12 +1,12 @@
 name = "Supersymmetry"
 author = "SymmetricDevs"
-version = "0.1.16.16"
+version = "0.2.0.6-patch1"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "d30e340f6e9822b0ec82d1f090e34df1964c29d3cb102721e16a077892c5389a"
+hash = "0bcd5877ba0c66a2bbbb5e935ba947de02f3d8f202f45449d4b74b10ab5d332b"
 
 [versions]
 forge = "14.23.5.2860"

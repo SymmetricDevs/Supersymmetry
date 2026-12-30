@@ -13,7 +13,8 @@
           "FluidName:8": "p_five_zero_seven_extraction_mixture"
         }
       },
-      "name:8": "susy.quest.db.1923587932.title"
+      "name:8": "susy.quest.db.1923587932.title",
+      "tasklogic:8": "OR"
     }
   },
   "questID:3": 1923587932,

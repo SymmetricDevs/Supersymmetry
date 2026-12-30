@@ -173,3 +173,8 @@ Supersymmetry.iml
 groovy/sideOnlyGenerated.json
 .clawdea/REPO_STATE.md
 !resources/susy/texturestodo.txt
+
+# Venv Stuff
+.python-version
+pyproject.toml
+uv.lock

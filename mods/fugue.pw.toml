@@ -1,13 +1,13 @@
 name = "Fugue"
-filename = "+Fugue-0.24.3.jar"
+filename = "+Fugue-0.25.5.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "2f0935e476bc218dd4e1b8d9877ad2ae16a66b58"
+hash = "8c661236653a55279b5d195dc7f7b8aa003a2c3b"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 8629748
+file-id = 9216207
 project-id = 1005815

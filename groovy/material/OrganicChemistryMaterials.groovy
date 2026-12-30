@@ -3524,15 +3524,29 @@ class OrganicChemistryMaterials {
             .color(0x005FA8)
             .build()
 
-        // FREE ID: 15545
+        SodiumFormate = new Material.Builder(15545, SuSyUtility.susyId('sodium_formate'))
+                .dust()
+                .components(Sodium * 1, Carbon * 1, Oxygen * 2, Hydrogen * 1)
+                .iconSet(SHINY)
+                .color(0xDCDCDC)
+                .build()
 
-        EthylLactate = new Material.Builder(15546, SuSyUtility.susyId('ethyl_lactate'))
+        SodiumFormate.setFormula('HCOONa', true)
+
+        SodiumOxalate = new Material.Builder(15546, SuSyUtility.susyId('sodium_oxalate'))
+                .dust()
+                .components(Sodium * 2, Carbon * 2, Oxygen * 4)
+                .iconSet(SHINY)
+                .color(0xDCDC21)
+                .build()
+
+        EthylLactate = new Material.Builder(15547, SuSyUtility.susyId('ethyl_lactate'))
                 .liquid()
                 .components(Carbon * 5, Hydrogen * 10, Oxygen * 3)
                 .color(0x7a5670)
                 .build()
 
-        // FREE IDs: 15547-15548
+        // FREE IDs: 15548
 
         BisAzideCrosslinker = new Material.Builder(15549, SuSyUtility.susyId('bis_azide_crosslinker'))
                 .dust()
@@ -4453,7 +4467,7 @@ class OrganicChemistryMaterials {
                 .colorAverage()
                 .build()
         
-                Polyhydroxystyrene = new Material.Builder(15744, SuSyUtility.susyId('polyhydroxystyrene'))
+        Polyhydroxystyrene = new Material.Builder(15744, SuSyUtility.susyId('polyhydroxystyrene'))
                 .dust()
                 .components(Styrene, Oxygen)
                 .color(0xacc2a3)
@@ -4557,6 +4571,78 @@ class OrganicChemistryMaterials {
                 .components(Carbon * 6, Hydrogen * 12, Oxygen * 3)
                 .color(0x567a6e)
                 .build()
+        
+        Dihydrooxaphosphaphenanthreneoxide = new Material.Builder(15759, SuSyUtility.susyId('dihydrooxaphosphaphenanthreneoxide'))
+                .dust()
+                .components(Carbon * 12, Hydrogen * 9, Oxygen * 2, Phosphorus)
+                .colorAverage()
+                .build()
+        
+        TwoPhenylphenol = new Material.Builder(15760, SuSyUtility.susyId('two_phenylphenol'))
+                .dust()
+                .components(Carbon * 12, Hydrogen * 10, Oxygen)
+                .color(0x6d0840)
+                .build()
+
+        TwoPhenylphenol.setFormula('C6H5-C6H4OH', false)
+
+        TwoCyclohexenylCyclohexanone = new Material.Builder(15761, SuSyUtility.susyId('two_cyclohexenylcyclohexanone'))
+                .liquid()
+                .components(Carbon * 12, Hydrogen * 18, Oxygen)
+                .color(0x937993)
+                .build()
+
+        TwoCyclohexenylcyclohexanoneSolution = new Material.Builder(15762, SuSyUtility.susyId('two_cyclohexenylcyclohexanone_solution'))
+                .liquid()
+                .components(TwoCyclohexenylCyclohexanone, Water * 2)
+                .color(0x776077)
+                .build()
+
+        BenzalChloride = new Material.Builder(15763, SuSyUtility.susyId('benzal_chloride'))
+                .liquid()
+                .components(Carbon * 7, Hydrogen * 6, Chlorine * 2)
+                .color(0xdb7b21)
+                .build()
+        
+        SodiumMethylcyclopentadienide = new Material.Builder(15764, SuSyUtility.susyId('sodium_methylcyclopentadienide'))
+                .liquid()
+                .components(Sodium * 1, Carbon * 6, Hydrogen * 7)
+                .color(0xD6FF8C)
+                .build()
+
+        SodiumMethylcyclopentadienide.setFormula('Na(MeCp)', true)
+
+
+        BismethylcyclopentadienylBeryllium = new Material.Builder(15765, SuSyUtility.susyId('bismethylcyclopentadienyl_beryllium'))
+                .dust().gas(new FluidBuilder().temperature(506))
+                .components(Beryllium * 1, Carbon * 12, Hydrogen * 14)
+                .color(0xB9FF9E)
+                .build()
+
+        BismethylcyclopentadienylBeryllium.setFormula('Be(MeCp)2', true)
+
+        AbieticAcid = new Material.Builder(15767, SuSyUtility.susyId('abietic_acid'))
+            .dust()
+            .components(Carbon * 20, Hydrogen * 30, Oxygen * 2)
+            .color(0x874F3B)
+            .iconSet(WOOD)
+            .build()
+
+        DisproportionatedAbieticAcid = new Material.Builder(15768, SuSyUtility.susyId('disproportionated_abietic_acid'))
+            .dust()
+            .components(Carbon * 20, Hydrogen * 30, Oxygen * 2)
+            .color(0x843B22)
+            .iconSet(WOOD)
+            .build()
+
+        AbieticAcidEmulsifier = new Material.Builder(15769, SuSyUtility.susyId('abietic_acid_emulsifier'))
+            .liquid()
+            .components(Carbon * 20, Hydrogen * 29, Oxygen * 2, Sodium * 1, Water * 1)
+            .color(0x843B22)
+            .build()
+
+        AbieticAcidEmulsifier.setFormula('(C20H29O2Na)(H2O)', true)
+
 
     }
 }

@@ -9,8 +9,9 @@ class Deposition {
 
     // Thermal oxidation of silicon dioxide
 
-    static void generateSiliconDioxideGrowthRecipe(String input, String output, int duration, boolean wet) {
+    static void generateSiliconDioxideGrowthRecipe(String input, String output, int duration, boolean wet, int metacircuit = 1) {
         def growthRecipe = TUBE_FURNACE.recipeBuilder()
+            .circuitMeta(metacircuit)
             .inputs(metaitem(input))
             .fluidInputs(fluid('oxygen') * 100)
             .outputs(metaitem(output))
@@ -38,7 +39,7 @@ class Deposition {
         }
 
         def generateRecipe(String input, String product, int duration, boolean cleanroom) {
-            def evaporationRecipe = EVAPORATION.recipeBuilder()
+            def evaporationRecipe = EVAPORATION_DEPOSITION.recipeBuilder()
                 .inputs(metaitem(input))
                 .inputs(ore('nugget' + this.material.split('_').collect { it.capitalize() }.join('')))
                 .outputs(metaitem(product))
@@ -100,7 +101,7 @@ class Deposition {
         def generateRecipe(String input, String product, int duration) { // For standalone sputtering (no co-sputtering or sequential sputtering)
             def reuseChance = Math.max(1, (10000 - ((int) (consumptionRate * duration))))
 
-            SPUTTERER.recipeBuilder()
+            SPUTTERING.recipeBuilder()
                 .inputs(metaitem(input))
                 .inputs(metaitem('target.' + this.targetMaterial))
                 .outputs(metaitem(product))
@@ -150,10 +151,10 @@ class Deposition {
         new TargetName("palladium", "Palladium"),
         new TargetName("tungsten", "Tungsten"),
         new TargetName("antimony", "Antimony"),
-        new TargetName("silicon", "Silicon"),
+        new TargetName("silicon", "HighPuritySilicon"),
         new TargetName("platinum", "Platinum"),
         new TargetName("tantalum", "Tantalum"),
-        new TargetName("chromium", "Chromium"),
+        new TargetName("chromium", "Chrome"),
         new TargetName("tantalum_nitride", "TantalumNitride"),
         new TargetName("cobalt", "Cobalt")
     ]
@@ -165,17 +166,26 @@ class Deposition {
     ]
 
     static void generateSputteringTargetRecipes() {
-        for (gasses in inertGasesHIP){
-            for (target in targetNames){
+        for (target in targetNames) {
+            for (gasses in inertGasesHIP) {
                 HOT_ISOSTATIC_PRESS.recipeBuilder()
                     .notConsumable(metaitem('shape.mold.target'))
                     .inputs(ore("dust" + target.ore_name))
                     .fluidInputs(fluid(gasses.name) * gasses.amount_required)
                     .outputs(metaitem("target." + target.name))
-                    .duration(100 * gasses.duration)
-                    .EUt(VA[HV])
-                    .buildAndRegister()           
+                    .duration(20 * gasses.duration)
+                    .EUt(VA[MV])
+                    .buildAndRegister()
             }
+
+            FORMING_PRESS.recipeBuilder()
+                .notConsumable(metaitem('shape.mold.target'))
+                .inputs(ore("dust" + target.ore_name) * 2)
+                .notConsumable(ore('springEarly'))
+                .outputs(metaitem("target." + target.name))
+                .duration(800)
+                .EUt(VA[HV])
+                .buildAndRegister()
         }
     }
 
@@ -185,7 +195,7 @@ class Deposition {
         int totalDuration = 0
         int power = 0
 
-        def sputteringRecipe = SPUTTERER.recipeBuilder()
+        def sputteringRecipe = SPUTTERING.recipeBuilder()
             .inputs(metaitem(input))
             .outputs(metaitem(product))
             .cleanroom(CleanroomType.CLEANROOM)
@@ -228,8 +238,8 @@ class Deposition {
         int molar_volume
         double moles
 
-        cvdRecipe(Map in, Map out, int vt, int duration, int mv, double moles) {
-            this.inputs = in
+        cvdRecipe(Map in_, Map out, int vt, int duration, int mv, double moles) {
+            this.inputs = in_
             this.offgases = out
             this.voltageTier = vt
             this.duration = duration
@@ -248,7 +258,7 @@ class Deposition {
             }
 
             tmp.outputs(metaitem(product))
-                .duration((int) (duration * thickness * 20 / (this.molar_volume * this.moles)))
+                .duration((int) Math.min(Math.max((duration * thickness * 0.5 * (this.molar_volume * this.moles)), 1), 500))
                 .EUt(VA[this.voltageTier])
                 .buildAndRegister()
         }
@@ -264,11 +274,17 @@ class Deposition {
         "silicon_dioxide.silane": new cvdRecipe(['silane' : 5, 'oxygen' : 20], ['steam' : 10], HV, 15, 23, 0.005),  // LPCVD in O2 carrier gas via silane oxidation
         "fluorosilicate_glass": new cvdRecipe(['silane' : 15, 'silicon_tetrafluoride' : 5, 'oxygen' : 90], ['corrosive_gas' : 100], HV, 20, 23, 0.01), // PECVD in O2 carrier gas, SiF4 as fluorine source
         "phosphosilicate_glass": new cvdRecipe(['silane' : 18, 'phosphine' : 2, 'oxygen' : 80], ['steam' : 39], HV, 40, 23, 0.02), // PECVD in O2 carrier gas, PH3 as phosphorus source
-        "borophosphosilicate_glass": new cvdRecipe(['tetraethyl_orthosilicate': 20, 'triethyl_borate': 2, 'triethyl_phosphate': 2, 'ozone': 60], ['waste_gas' : 80], EV, 40, 23, 0.024), // PECVD in O3 carrier gas TEB/TEP with for boron and phosphorus doping
+        "borophosphosilicate_glass": new cvdRecipe(['tetraethyl_orthosilicate': 20, 'triethyl_borate': 2, 'triethyl_phosphate': 2, 'ozone': 60], ['waste_gas' : 80], HV, 40, 23, 0.024), // PECVD in O3 carrier gas TEB/TEP with for boron and phosphorus doping
         "tungsten": new cvdRecipe(['tungsten_hexafluoride' : 5, 'hydrogen' : 50], ['corrosive_gas' : 50], EV, 100, 10, 0.005), //  LPCVD via WF6 reduction in H2 carrier gas
         "titanium_nitride": new cvdRecipe(['titanium_tetrachloride' : 3, 'ammonia' : 4, 'nitrogen' : 48], ['corrosive_gas' : 60], HV, 80, 12, 0.003), // CVD via TiCl4 and NH3 reaction, with N2 carrier
         "silicon_oxycarbide_hydride": new cvdRecipe(['diethoxymethylsilane' : 5, 'alpha_terpinene' : 5, 'helium' : 50], ['corrosive_gas' : 50], EV, 30, 23, 0.005), // PECVD via DEMS decomposition in He carrier gas.
-        "silicon_oxynitride": new cvdRecipe(['silane': 5, 'ammonia': 10 , 'nitrous_oxide': 5, 'nitrogen': 60], ['waste_gas' : 300], EV, 30, 36, 0.0025) // PECVD via silane, ammonia, and nitrous oxide reaction.
+        "silicon_oxynitride": new cvdRecipe(['silane': 5, 'ammonia': 10 , 'nitrous_oxide': 5, 'nitrogen': 60], ['waste_gas' : 300], EV, 30, 36, 0.0025), // PECVD via silane, ammonia, and nitrous oxide reaction.
+        "germanium": new cvdRecipe(['germane' : 10, 'hydrogen' : 100], ['hydrogen' : 140], EV, 20, 14, 0.01),
+        "indium_gallium_phosphide": new cvdRecipe(['trimethyl_indium' : 10, 'trimethyl_gallium' : 10, 'phosphine' : 20, 'hydrogen' : 100], ['hydrogen' : 100, 'methane' : 60], HV, 40, 13, 0.04),
+        "indium_gallium_phosphide.be_doped": new cvdRecipe(['trimethyl_indium' : 50, 'trimethyl_gallium' : 50, 'phosphine' : 100, 'hydrogen' : 500, 'bismethylcyclopentadienyl_beryllium' : 1], ['hydrogen' : 500, 'methane' : 300], HV, 40, 13, 0.2),
+        "indium_aluminium_phosphide": new cvdRecipe(['trimethyl_indium' : 10, 'trimethylaluminium' : 10, 'phosphine' : 20, 'hydrogen' : 100], ['hydrogen' : 100, 'methane' : 60], HV, 40, 13, 0.04),
+        "gallium_arsenide": new cvdRecipe(['trimethyl_gallium' : 10, 'arsine' : 10, 'hydrogen' : 100], ['hydrogen' : 100, 'methane' : 30], HV, 25, 13, 0.02),
+        "gallium_arsenide.be_doped": new cvdRecipe(['trimethyl_gallium' : 50, 'arsine' : 50, 'hydrogen' : 500, 'bismethylcyclopentadienyl_beryllium' : 1], ['hydrogen' : 500, 'methane' : 150], HV, 25, 13, 0.1),
     ]
 
     static void generateChemicalVaporDepositionRecipe(String input, String product, double thickness, String recipe) {
@@ -283,8 +299,8 @@ class Deposition {
     public static class aldRecipe extends cvdRecipe {
         Map purgeGas
 
-        aldRecipe(Map in, Map out, Map purgeGas, int vt, int dur, int mv, double moles) {
-            super(in, out, vt, dur, mv, moles)
+        aldRecipe(Map in_, Map out, Map purgeGas, int vt, int dur, int mv, double moles) {
+            super(in_, out, vt, dur, mv, moles)
             this.purgeGas = purgeGas
         }
 
@@ -302,7 +318,7 @@ class Deposition {
             }
 
             tmp.outputs(metaitem(product))
-                .duration((int) (duration * thickness * 20 / (this.molar_volume * this.moles)))
+                .duration((int) Math.min(Math.max((duration * thickness * 0.4 * (this.molar_volume * this.moles)), 1), 500))
                 .EUt(VA[this.voltageTier])
                 .buildAndRegister()
         }

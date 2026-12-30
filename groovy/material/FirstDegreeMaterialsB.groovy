@@ -263,7 +263,7 @@ class FirstDegreeMaterialsB {
         ReactorSteel = new Material.Builder(8711, SuSyUtility.susyId('reactor_steel'))
                 .ingot().liquid(new FluidBuilder().temperature(1800))
                 .iconSet(SHINY)
-                .flags(GENERATE_DOUBLE_PLATE, GENERATE_ROD, GENERATE_FRAME, GENERATE_BOLT_SCREW, INDUCTION_MELT)
+                .flags(GENERATE_DOUBLE_PLATE, GENERATE_ROD, GENERATE_FRAME, GENERATE_BOLT_SCREW)
                 .components(Iron * 113, Manganese * 10, Molybdenum * 2, Nickel * 3)
                 .colorAverage()
                 .blastTemp(800, GasTier.MID, GTValues.VA[GTValues.EV])
@@ -680,7 +680,7 @@ class FirstDegreeMaterialsB {
         ManganeseSteel = new Material.Builder(8766, SuSyUtility.susyId('manganese_steel'))
                 .ingot().liquid(new FluidBuilder().temperature(1600))
                 .iconSet(SHINY)
-                .flags(GENERATE_PLATE, GENERATE_DOUBLE_PLATE, RESISTANCE_MELT, INDUCTION_MELT)
+                .flags(GENERATE_PLATE, GENERATE_DOUBLE_PLATE)
                 .components(Iron * 83, Manganese * 13, Carbon * 4)
                 .color(0xc2e6a3)
                 .blastTemp(800, GasTier.LOW, GTValues.VA[GTValues.MV], 200)
@@ -865,14 +865,8 @@ class FirstDegreeMaterialsB {
                 .blastTemp(2100, GasTier.MID, GTValues.VA[GTValues.EV])
                 .build()
 
-        /*VanadiumTrioxide = new Material.Builder(8789, SuSyUtility.susyId('vanadium_trioxide'))
-                .dust()
-                .components(Vanadium * 2, Oxygen * 3)
-                .colorAverage()
-                .build()*/
-        
         AluminiumAlloy2219 = new Material.Builder(8794, SuSyUtility.susyId('aluminium_alloy_2219'))
-                .ingot().liquid(new FluidBuilder().temperature(640))
+                .ingot().liquid(new FluidBuilder().temperature(933))
                 .colorAverage()
                 .flags(DISABLE_DECOMPOSITION, GENERATE_FINE_WIRE, GENERATE_ROD, GENERATE_LONG_ROD, GENERATE_PLATE, GENERATE_DOUBLE_PLATE)
                 .components(Aluminium * 1661, Copper * 60, Manganese * 18, Vanadium * 1, Zirconium * 2, Titanium * 1)
@@ -880,17 +874,17 @@ class FirstDegreeMaterialsB {
                 .build()
 
         AluminiumAlloy2195 = new Material.Builder(8795, SuSyUtility.susyId('aluminium_alloy_2195'))
-                .ingot().liquid(new FluidBuilder().temperature(660))
+                .ingot().liquid(new FluidBuilder().temperature(933))
                 .colorAverage()
-                .flags(DISABLE_DECOMPOSITION, GENERATE_FINE_WIRE)
+                .flags(DISABLE_DECOMPOSITION, GENERATE_FINE_WIRE, GENERATE_LONG_ROD, GENERATE_DOUBLE_PLATE)
                 .components(Aluminium * 2012, Copper * 36, Lithium * 90, Magnesium * 18, Silver * 3, Zirconium * 1)
                 .color(0xbfe0e0)
                 .build()
       
         ScandiumAlloy = new Material.Builder(8796, SuSyUtility.susyId('scandium_alloy'))
-                .ingot()
+                .ingot().liquid(new FluidBuilder().temperature(933))
                 .flags(GENERATE_GEAR, GENERATE_BOLT_SCREW, GENERATE_SPRING)
-                .components(Aluminium * 12, Scandium * 3, Erbium, Zirconium)
+                .components(Aluminium * 995, Scandium * 2, Zirconium * 2, Erbium)
                 .color(0xffbfbf)
                 .iconSet(SHINY)
                 .build()
@@ -1039,8 +1033,9 @@ class FirstDegreeMaterialsB {
 
         HardenedTitanium = new Material.Builder(8816, SuSyUtility.susyId('hardened_titanium'))
             .ingot()
+            .toolStats(16f, 7f, 3072, 4)
             .iconSet(METALLIC)
-            .flags(GENERATE_PLATE, NO_UNIFICATION)
+            .flags(GENERATE_PLATE, DISABLE_DECOMPOSITION, NO_SMASHING, NO_WORKING, NO_SMELTING)
             .color(0x68352E)
             .components(Titanium * 200, Carbon * 1)
             .build()
@@ -1108,7 +1103,19 @@ class FirstDegreeMaterialsB {
                 .iconSet(SHINY)
                 .build()
 
-        // FREE IDs: 8824-8829
+        Material Monel400 = supersymmetry.common.materials.SusyMaterials.Monel400
+
+        Monel400.addFlags(GENERATE_ROTOR)
+        // 8824: Monel 400 (registered in susycore)
+
+        HighPuritySilica = new Material.Builder(8825, SuSyUtility.susyId('high_purity_silica'))
+            .dust().liquid(new FluidBuilder().temperature(2500))
+            .components(SiliconDioxide)
+            .iconSet(GLASS)
+            .color(0xf4f7ff)
+            .build()
+
+        // FREE IDs: 8826-8829
 
         CarbonCompound = new Material.Builder(8830, SuSyUtility.susyId('carbon_compound'))
                 .dust()
@@ -1265,8 +1272,6 @@ class FirstDegreeMaterialsB {
                 .components(Sulfur, Fluorine * 6)
                 .color(0xccccff)
                 .build()
-
-
 
     }
 }

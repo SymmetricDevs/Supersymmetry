@@ -1,4 +1,5 @@
 import static prePostInit.Recipemaps.*
+import static prePostInit.TieredItems.*
 import globals.Globals
 import postInit.utils.RecyclingHelper
 import static gregtech.api.GTValues.*
@@ -48,136 +49,6 @@ for (i = 1; i <= 8; i++) {
         metaitem('world_accelerator.' + Globals.voltageTiers[i])
     )
 }
-
-def circuits = [ore('circuitUlv'), ore('circuitLv'), ore('circuitMv'),
-                ore('circuitHv'), ore('circuitEv'), ore('circuitIv'),
-                ore('circuitLuv'), ore('circuitZpm'), ore('circuitUv'),
-                ore('circuitUhv'), ore('circuitUev'), ore('circuitUiv'),
-                ore('circuitUxv'), ore('circuitOpv')];
-
-def conveyors = [null, metaitem('conveyor.module.lv'), metaitem('conveyor.module.mv'), metaitem('conveyor.module.hv'),
-                 metaitem('conveyor.module.ev'), metaitem('conveyor.module.iv'), metaitem('conveyor.module.luv'),
-                 metaitem('conveyor.module.zpm'), metaitem('conveyor.module.uv'), metaitem('conveyor.module.uhv'),
-                 metaitem('conveyor.module.uev'), metaitem('conveyor.module.uiv'), metaitem('conveyor.module.opv'),
-                 metaitem('conveyor.module.uxv')];
-
-def pumps = [null, metaitem('electric.pump.lv'), metaitem('electric.pump.mv'), metaitem('electric.pump.hv'),
-             metaitem('electric.pump.ev'), metaitem('electric.pump.iv'), metaitem('electric.pump.luv'),
-             metaitem('electric.pump.zpm'), metaitem('electric.pump.uv'), metaitem('electric.pump.uhv'),
-             metaitem('electric.pump.uev'), metaitem('electric.pump.uiv'), metaitem('electric.pump.uxv'),
-             metaitem('electric.pump.opv')];
-
-/*def regulators = [null, metaitem('fluid.regulator.lv'), metaitem('fluid.regulator.mv'), metaitem('fluid.regulator.hv'),
-         metaitem('fluid.regulator.ev'), metaitem('fluid.regulator.iv'), metaitem('fluid.regulator.luv'),
-         metaitem('fluid.regulator.zpm'), metaitem('fluid.regulator.uv'), metaitem('fluid.regulator.uhv'),
-         metaitem('fluid.regulator.uev'), metaitem('fluid.regulator.uiv'), metaitem('fluid.regulator.uxv'),
-         metaitem('fluid.regulator.opv')];*/
-
-def field_generators = [null, metaitem('field.generator.lv'), metaitem('field.generator.mv'), metaitem('field.generator.hv'),
-                        metaitem('field.generator.ev'), metaitem('field.generator.iv'), metaitem('field.generator.luv'),
-                        metaitem('field.generator.zpm'), metaitem('field.generator.uv'), metaitem('field.generator.uhv'),
-                        metaitem('field.generator.uev'), metaitem('field.generator.uiv'), metaitem('field.generator.uxv'),
-                        metaitem('field.generator.opv')];
-
-def emitters = [null, metaitem('emitter.lv'), metaitem('emitter.mv'), metaitem('emitter.hv'),
-                metaitem('emitter.ev'), metaitem('emitter.iv'), metaitem('emitter.luv'),
-                metaitem('emitter.zpm'), metaitem('emitter.uv'), metaitem('emitter.uhv'),
-                metaitem('emitter.uev'), metaitem('emitter.uiv'), metaitem('emitter.uxv'),
-                metaitem('emitter.opv')];
-
-def sensors = [null, metaitem('sensor.lv'), metaitem('sensor.mv'), metaitem('sensor.hv'),
-               metaitem('sensor.ev'), metaitem('sensor.iv'), metaitem('sensor.luv'),
-               metaitem('sensor.zpm'), metaitem('sensor.uv'), metaitem('sensor.uhv'),
-               metaitem('sensor.uev'), metaitem('sensor.uiv'), metaitem('sensor.uxv'),
-               metaitem('sensor.opv')];
-
-def motors = [null, metaitem('electric.motor.lv'), metaitem('electric.motor.mv'), metaitem('electric.motor.hv'),
-              metaitem('electric.motor.ev'), metaitem('electric.motor.iv'), metaitem('electric.motor.luv'),
-              metaitem('electric.motor.zpm'), metaitem('electric.motor.uv'), metaitem('electric.motor.uhv'),
-              metaitem('electric.motor.uev'), metaitem('electric.motor.uiv'), metaitem('electric.motor.uxv'),
-              metaitem('electric.motor.opv')];
-
-def pistons = [null, metaitem('electric.piston.lv'), metaitem('electric.piston.mv'), metaitem('electric.piston.hv'),
-               metaitem('electric.piston.ev'), metaitem('electric.piston.iv'), metaitem('electric.piston.luv'),
-               metaitem('electric.piston.zpm'), metaitem('electric.piston.uv'), metaitem('electric.piston.uhv'),
-               metaitem('electric.piston.uev'), metaitem('electric.piston.uiv'), metaitem('electric.piston.uxv'),
-               metaitem('electric.piston.opv')];
-
-def robotArms = [null, metaitem('robot.arm.lv'), metaitem('robot.arm.mv'), metaitem('robot.arm.hv'),
-                 metaitem('robot.arm.ev'), metaitem('robot.arm.iv'), metaitem('robot.arm.luv'),
-                 metaitem('robot.arm.zpm'), metaitem('robot.arm.uv'), metaitem('robot.arm.uhv'),
-                 metaitem('robot.arm.uev'), metaitem('robot.arm.uiv'), metaitem('robot.arm.uxv'),
-                 metaitem('robot.arm.opv')];
-
-def hulls = [metaitem('hull.ulv'), metaitem('hull.lv'), metaitem('hull.mv'), metaitem('hull.hv'),
-             metaitem('hull.ev'), metaitem('hull.iv'), metaitem('hull.luv'),
-             metaitem('hull.zpm'), metaitem('hull.uv'), metaitem('hull.uhv'),
-             metaitem('hull.uev'), metaitem('hull.uiv'), metaitem('hull.uxv'),
-             metaitem('hull.opv')];
-
-def tieredWires = [ore('wireGtQuadrupleLead'), ore('wireGtQuadrupleCopper'), ore('wireGtQuadrupleCupronickel'), ore('wireGtQuadrupleNichrome'),
-                   ore('wireGtQuadrupleKanthal'), ore('wireGtQuadrupleRtmAlloy'), ore('wireGtQuadrupleHssg'),
-                   ore('wireGtQuadrupleNaquadah'), ore('wireGtQuadrupleNaquadahAlloy')];
-
-def tieredPlates = [ore('plateWroughtIron'), ore('plateSteel'), ore('plateAluminium'), ore('plateStainlessSteel'),
-                    ore('plateTitanium'), ore('plateTungstenSteel'), ore('plateRhodiumPlatedPalladium'),
-                    ore('plateNaquadahAlloy'), ore('plateDarmstadtium')];
-
-def tieredSticks = [ore('stickWroughtIron'), ore('stickIron'), ore('stickSteel'), ore('stickSteel'),
-                    ore('stickNeodymiumAlloy'), ore('stickVanadiumGallium'), ore('stickVanadiumGallium'),
-                    ore('stickVanadiumGallium'), ore('stickVanadiumGallium')];
-
-def tieredGlass = [ore('blockGlass'), ore('blockGlass'), ore('blockGlass'), item('gregtech:transparent_casing:0'),
-                   item('gregtech:transparent_casing:0'), item('gregtech:transparent_casing:2'), item('gregtech:transparent_casing:2'),
-                   item('gregtech:transparent_casing:1'), item('gregtech:transparent_casing:1')];
-
-def tieredCables = [ore('cableGtSingleLead'), ore('cableGtSingleTin'), ore('cableGtSingleCopper'), ore('cableGtSingleGold'),
-                    ore('cableGtSingleAluminium'), ore('cableGtSinglePlatinum'), ore('cableGtSingleNiobiumTitanium'),
-                    ore('cableGtSingleVanadiumGallium'), ore('cableGtSingleYttriumBariumCuprate')]
-
-def tieredQuadCables = [ore('cableGtQuadrupleLead'), ore('cableGtQuadrupleTin'), ore('cableGtQuadrupleCopper'), ore('cableGtQuadrupleGold'),
-                        ore('cableGtQuadrupleAluminium'), ore('cableGtQuadruplePlatinum'), ore('cableGtQuadrupleNiobiumTitanium'),
-                        ore('cableGtQuadrupleVanadiumGallium'), ore('cableGtQuadrupleYttriumBariumCuprate')]
-
-def tieredOctCables = [ore('cableGtOctalLead'), ore('cableGtOctalTin'), ore('cableGtOctalCopper'), ore('cableGtOctalGold'),
-                       ore('cableGtOctalAluminium'), ore('cableGtOctalPlatinum'), ore('cableGtOctalNiobiumTitanium'),
-                       ore('cableGtOctalVanadiumGallium'), ore('cableGtOctalYttriumBariumCuprate')]
-
-def tieredHexCables = [ore('cableGtHexLead'), ore('cableGtHexTin'), ore('cableGtHexCopper'), ore('cableGtHexGold'),
-                        ore('cableGtHexAluminium'), ore('cableGtHexPlatinum'), ore('cableGtHexNiobiumTitanium'),
-                        ore('cableGtHexVanadiumGallium'), ore('cableGtHexYttriumBariumCuprate')]
-
-def tieredSprings = [metaitem('springIron'), metaitem('springCopper'), metaitem('springCupronickel'), metaitem('springNichrome'),
-                     metaitem('springKanthal'), metaitem('springRtmAlloy'), metaitem('springHssg'),
-                     metaitem('springNaquadah'), metaitem('springNaquadahAlloy')]
-
-def rotors = [
-    ore('rotorLead'),
-    ore('rotorTin'), 
-    ore('rotorBronze'), 
-    ore('rotorSteel'),
-    ore('rotorStainlessSteel'),
-    ore('rotorTungstenSteel'),
-    ore('rotorRhodiumPlatedPalladium'),
-    ore('rotorNaquadahAlloy'),
-    ore('rotorDarmstadtium')
-]
-
-def chemicalReactorParts = [ore('blockGlass'), ore('blockGlass'), ore('blockGlass'), metaitem('pipeNormalFluidPlastic'), metaitem('pipeLargeFluidPlastic'),
-                            metaitem('pipeHugeFluidPlastic'), metaitem('pipeNormalFluidPolytetrafluoroethylene'), metaitem('pipeLargeFluidPolytetrafluoroethylene'),
-                            metaitem('pipeHugeFluidPolytetrafluoroethylene')]
-
-def tieredPipes = [metaitem('pipeLargeFluidSteel'), metaitem('pipeLargeFluidSteel'), metaitem('pipeLargeFluidAluminium'), metaitem('pipeLargeFluidStainlessSteel'),
-                   metaitem('pipeLargeFluidTitanium'), metaitem('pipeLargeFluidTungstenSteel'), metaitem('pipeLargeFluidNiobiumTitanium'),
-                   metaitem('pipeLargeFluidNaquadah'), metaitem('pipeLargeFluidDuranium')]
-
-def tieredMagnets = [metaitem('stickIronMagnetic'), metaitem('stickSteelMagnetic'), metaitem('stickSteelMagnetic'), metaitem('stickAlnicoMagnetic'),
-                     metaitem('stickAlnicoMagnetic'), metaitem('stickNeodymiumAlloyMagnetic'), metaitem('stickSamariumAlloyMagnetic'),
-                     metaitem('stickSamariumAlloyMagnetic'), metaitem('stickSamariumAlloyMagnetic')];
-
-def refractories = [item('gregtech:metal_casing', 1), item('gregtech:metal_casing', 1), item('susy:susy_multiblock_casing', 11), item('susy:susy_multiblock_casing', 11),
-                    item('susy:susy_multiblock_casing', 9), item('susy:susy_multiblock_casing', 9), item('susy:susy_multiblock_casing', 9),
-                    item('susy:susy_multiblock_casing', 9), item('susy:susy_multiblock_casing', 9)]
 
 //Distillery
 RecyclingHelper.addShaped("gregtech:distiller.ulv", metaitem('susy:distiller.bronze'), [
@@ -435,7 +306,7 @@ RecyclingHelper.replaceShaped("gregtech:steam_compressor_steel", metaitem('gregt
         [ore('pipeSmallFluidIron'), ore('pipeSmallFluidIron'), ore('pipeSmallFluidIron')]
 ])
 
-RecyclingHelper.replaceShaped("gregtech:rock_breaker_steel", metaitem('steam_rock_breaker_steel'), [
+RecyclingHelper.replaceShaped("gregtech:steam_rock_breaker_steel", metaitem('steam_rock_breaker_steel'), [
         [metaitem('plateWroughtIron'), metaitem('plateSteel'), metaitem('plateWroughtIron')],
         [ore('pipeSmallFluidIron'), metaitem('steam_rock_breaker_bronze'),  ore('pipeSmallFluidIron')],
         [metaitem('plateWroughtIron'), metaitem('plateWroughtIron'), metaitem('plateWroughtIron')],
@@ -447,25 +318,25 @@ RecyclingHelper.replaceShaped("gregtech:steam_furnace_steel", metaitem('gregtech
         [ore('pipeSmallFluidIron'), ore('pipeSmallFluidIron'), ore('pipeSmallFluidIron')]
 ])
 
-RecyclingHelper.replaceShaped("gregtech:macerator_steel", metaitem('gregtech:steam_macerator_steel'), [
+RecyclingHelper.replaceShaped("gregtech:steam_macerator_steel", metaitem('gregtech:steam_macerator_steel'), [
         [metaitem('plateWroughtIron'), metaitem('plateSteel'), metaitem('plateWroughtIron')],
         [ore('pipeSmallFluidIron'), metaitem('gregtech:steam_macerator_bronze'), ore('pipeSmallFluidIron')],
         [metaitem('plateWroughtIron'), metaitem('plateWroughtIron'), metaitem('plateWroughtIron')],
 ])
 
-RecyclingHelper.replaceShaped("gregtech:alloy_smelter_steel", metaitem('gregtech:steam_alloy_smelter_steel'), [
+RecyclingHelper.replaceShaped("gregtech:steam_alloy_smelter_steel", metaitem('gregtech:steam_alloy_smelter_steel'), [
         [metaitem('plateWroughtIron'), metaitem('plateSteel'), metaitem('plateWroughtIron')],
         [metaitem('plateWroughtIron'), metaitem('gregtech:steam_alloy_smelter_bronze'), metaitem('plateWroughtIron')],
         [metaitem('plateWroughtIron'), ore('pipeSmallFluidIron'), metaitem('plateWroughtIron')],
 ])
 
-RecyclingHelper.replaceShaped("gregtech:extractor_steel", metaitem('gregtech:steam_extractor_steel'), [
+RecyclingHelper.replaceShaped("gregtech:steam_extractor_steel", metaitem('gregtech:steam_extractor_steel'), [
     	[ore('pipeSmallFluidIron'), metaitem('plateSteel'), ore('pipeSmallFluidIron')],
         [metaitem('plateWroughtIron'), metaitem('gregtech:steam_extractor_bronze'), metaitem('plateWroughtIron')],
         [ore('pipeSmallFluidIron'), ore('pipeSmallFluidIron'), ore('pipeSmallFluidIron')]
 ])
 
-RecyclingHelper.replaceShaped("gregtech:forge_hammer_steel", metaitem('gregtech:steam_hammer_steel'), [
+RecyclingHelper.replaceShaped("gregtech:steam_hammer_steel", metaitem('gregtech:steam_hammer_steel'), [
         [metaitem('plateWroughtIron'), metaitem('plateSteel'), metaitem('plateWroughtIron')],
         [ore('pipeSmallFluidIron'), metaitem('gregtech:steam_hammer_bronze'), ore('pipeSmallFluidIron')],
         [metaitem('plateWroughtIron'), metaitem('plateWroughtIron'), metaitem('plateWroughtIron')],
@@ -738,7 +609,7 @@ ASSEMBLER.recipeBuilder()
 ASSEMBLER.recipeBuilder()
     .inputs(metaitem('transformer.mv'))
     .inputs(metaitem('energy_hatch.output.mv'))
-    .inputs(metaitem('plate.ultra_low_power_integrated_circuit'))
+    .inputs(metaitem('circuit.power.mv'))
     .inputs(metaitem('voltage_coil.mv'))
     .inputs(ore('wireGtQuadrupleCopper') * 2)
     .outputs(metaitem('susy:energy_hatch.output_4a.mv'))
@@ -749,7 +620,7 @@ ASSEMBLER.recipeBuilder()
 ASSEMBLER.recipeBuilder()
     .inputs(metaitem('transformer.adjustable.mv'))
     .inputs(metaitem('susy:energy_hatch.output_4a.mv'))
-    .inputs(metaitem('plate.ultra_low_power_integrated_circuit') * 2)
+    .inputs(metaitem('circuit.power.mv') * 2)
     .inputs(metaitem('voltage_coil.mv'))
     .inputs(ore('wireGtOctalCopper') * 2)
     .outputs(metaitem('susy:energy_hatch.output_16a.mv'))
@@ -930,7 +801,7 @@ RecyclingHelper.addShaped("gregtech:ore_sorter", metaitem('susy:ore_sorter'), [
 
 RecyclingHelper.addShaped("gregtech:primitive_mud_pump", metaitem('susy:primitive_mud_pump'), [
     [metaitem('ringBronze'), metaitem('pipeNormalFluidTreatedWood'), metaitem('screwBronze')],
-    [metaitem('rotorBronze'), item('gregtech:steam_casing'), ore('craftingToolScrewdriver')],
+    [metaitem('susy:pump.steam'), item('gregtech:steam_casing'), ore('craftingToolScrewdriver')],
     [item('minecraft:stone_slab', 4), metaitem('pipeLargeFluidWood'), item('minecraft:stone_slab', 4)]
 ]);
 
@@ -1726,8 +1597,7 @@ EXTRUDER.recipeBuilder()
 
 ASSEMBLER.recipeBuilder()
     .circuitMeta(12)
-    .inputs(ore('frameGtSteel'))
-    .inputs(ore('plateSteel') * 6)
+    .inputs(item('gregtech:metal_casing', 4))
     .inputs(ore('plateManganeseSteel'))
     .inputs(ore('screwSteel') * 4)
     .outputs(item('susy:grinder_casing', 2))
@@ -1737,8 +1607,7 @@ ASSEMBLER.recipeBuilder()
 
 ASSEMBLER.recipeBuilder()
     .circuitMeta(12)
-    .inputs(ore('frameGtSteel'))
-    .inputs(ore('plateDoubleSteel') * 6)
+    .inputs(item('gregtech:metal_casing', 4))
     .inputs(ore('plateDoubleManganeseSteel'))
     .inputs(ore('screwSteel') * 4)
     .outputs(item('susy:grinder_casing', 3))
@@ -2065,8 +1934,8 @@ ASSEMBLER.recipeBuilder()
 
 ASSEMBLER.recipeBuilder()
         .circuitMeta(2)
-        .inputs(ore('plateDoubleAluminiumAlloy2219') * 6)
-        .inputs(ore('stickLongAluminiumAlloy2219') * 12)
+        .inputs(ore('plateDoubleAluminiumAlloy2195') * 6)
+        .inputs(ore('stickLongAluminiumAlloy2195') * 12)
         .outputs(item('susy:spacecraft_hull'))
         .EUt(VA[EV])
         .duration(20)
@@ -2203,29 +2072,11 @@ ASSEMBLER.recipeBuilder()
     .buildAndRegister();
 
 ASSEMBLER.recipeBuilder()
-    .circuitMeta(2)
-    .inputs(item('gregtech:steam_casing', 5))
-    .inputs(ore('ringLead') * 2)
-    .outputs(item('gregtech:machine', 1597))
-    .duration(100)
-    .EUt(VA[ULV])
-    .buildAndRegister();
-
-ASSEMBLER.recipeBuilder()
     .circuitMeta(1)
     .inputs(item('gregtech:metal_casing', 4))
     .inputs(ore('ringSteel'))
     .inputs(ore('rotorSteel'))
     .outputs(item('gregtech:machine', 1598))
-    .duration(200)
-    .EUt(VA[LV])
-    .buildAndRegister();
-
-ASSEMBLER.recipeBuilder()
-    .circuitMeta(2)
-    .inputs(item('gregtech:metal_casing', 4))
-    .inputs(ore('ringSteel') * 2)
-    .outputs(item('gregtech:machine', 1599))
     .duration(200)
     .EUt(VA[LV])
     .buildAndRegister();
@@ -2302,10 +2153,9 @@ RecyclingHelper.removeByOutput(item('gregtech:multiblock_casing', 3))
 RecyclingHelper.removeByOutput(item('gregtech:multiblock_casing', 4))
 
 // ULV hull change
-RecyclingHelper.removeByOutput(metaitem('gregtech:hull.ulv'))
 mods.gregtech.assembler.removeByInput(16, [item('gregtech:machine_casing'), metaitem('cableGtSingleRedAlloy') * 2], [fluid('plastic') * 288])
 
-RecyclingHelper.addShaped("gregtech:hull.ulv", metaitem("gregtech:hull.ulv"), [
+RecyclingHelper.replaceShaped("gregtech:gregtech.machine.hull.ulv", metaitem("gregtech:hull.ulv"), [
         [ore('plateWood'), ore('plateWroughtIron'), ore('plateWood')],
         [ore('cableGtSingleLead'), item('gregtech:machine_casing'), ore('cableGtSingleLead')]
 ])
@@ -2313,7 +2163,7 @@ RecyclingHelper.addShaped("gregtech:hull.ulv", metaitem("gregtech:hull.ulv"), [
 ASSEMBLER.recipeBuilder()
         .inputs(item('gregtech:machine_casing'))
         .inputs(ore('cableGtSingleLead') * 2)
-        .fluidInputs(fluid('plastic') * 72) // I don't see why it should be 2 dust
+        .fluidInputs(fluid('plastic') * 288)
         .outputs(metaitem('gregtech:hull.ulv'))
         .duration(25)
         .EUt(16)
@@ -2321,62 +2171,67 @@ ASSEMBLER.recipeBuilder()
 
 // Other red alloy uses
 
-for (i=0; i<=8; i++) {
-    RecyclingHelper.removeByOutput(metaitem("gregtech:energy_converter." + Globals.voltageTiers[i] + ".1"))
-    RecyclingHelper.removeByOutput(metaitem("gregtech:energy_converter." + Globals.voltageTiers[i] + ".4"))
-    RecyclingHelper.removeByOutput(metaitem("gregtech:energy_converter." + Globals.voltageTiers[i] + ".8"))
-    RecyclingHelper.removeByOutput(metaitem("gregtech:energy_converter." + Globals.voltageTiers[i] + ".16"))
+// ULV Energy Hatch * 1
+mods.gregtech.assembler.removeByInput(7, [metaitem('hull.ulv'), metaitem('cableGtSingleRedAlloy') * 2, metaitem('voltage_coil.ulv')], null)
 
-    RecyclingHelper.replaceShaped("gregtech:energy_converter." + Globals.voltageTiers[i] + ".1", metaitem('gregtech:energy_converter.' + Globals.voltageTiers[i] + '.1'), [
+RecyclingHelper.replaceShaped("gregtech:energy_hatch.ulv", metaitem('gregtech:energy_hatch.input.ulv'), [
+    [null, metaitem('gregtech:voltage_coil.ulv'), null],
+    [ore('cableGtSingleLead'), metaitem('gregtech:hull.ulv'), ore('cableGtSingleLead')],
+    [null, null, null]])
+
+ASSEMBLER.recipeBuilder()
+    .inputs(metaitem('gregtech:hull.ulv'))
+    .inputs(ore('cableGtSingleLead') * 2)
+    .inputs(metaitem('voltage_coil.ulv'))
+    .outputs(metaitem('energy_hatch.input.ulv'))
+    .duration(25)
+    .EUt(16)
+    .buildAndRegister();
+
+for (i=0; i<=9; i++) {
+    RecyclingHelper.replaceShaped("gregtech:gregtech.machine.energy_converter." + Globals.voltageTiers[i] + ".1", metaitem('gregtech:energy_converter.' + Globals.voltageTiers[i] + '.1'), [
             [null, tieredCables[i], tieredCables[i]],
             [tieredCables[0], hulls[i], circuits[i]],
             [null, tieredCables[i], tieredCables[i]]])
+}
 
-    RecyclingHelper.replaceShaped("gregtech:energy_converter." + Globals.voltageTiers[i] + ".4", metaitem('gregtech:energy_converter.' + Globals.voltageTiers[i] + '.4'), [
+for (i=0; i<=8; i++) {
+    RecyclingHelper.replaceShaped("gregtech:gregtech.machine.energy_converter." + Globals.voltageTiers[i] + ".4", metaitem('gregtech:energy_converter.' + Globals.voltageTiers[i] + '.4'), [
             [null, tieredQuadCables[i], tieredQuadCables[i]],
             [tieredQuadCables[0], hulls[i], circuits[i]],
             [null, tieredQuadCables[i], tieredQuadCables[i]]])
 
-    RecyclingHelper.replaceShaped("gregtech:energy_converter." + Globals.voltageTiers[i] + ".8", metaitem('gregtech:energy_converter.' + Globals.voltageTiers[i] + '.8'), [
+    RecyclingHelper.replaceShaped("gregtech:gregtech.machine.energy_converter." + Globals.voltageTiers[i] + ".8", metaitem('gregtech:energy_converter.' + Globals.voltageTiers[i] + '.8'), [
             [null, tieredOctCables[i], tieredOctCables[i]],
             [tieredOctCables[0], hulls[i], circuits[i]],
             [null, tieredOctCables[i], tieredOctCables[i]]])
 
-    RecyclingHelper.replaceShaped("gregtech:energy_converter." + Globals.voltageTiers[i] + ".16", metaitem('gregtech:energy_converter.' + Globals.voltageTiers[i] + '.16'), [
+    RecyclingHelper.replaceShaped("gregtech:gregtech.machine.energy_converter." + Globals.voltageTiers[i] + ".16", metaitem('gregtech:energy_converter.' + Globals.voltageTiers[i] + '.16'), [
             [null, tieredHexCables[i], tieredHexCables[i]],
             [tieredHexCables[0], hulls[i], circuits[i]],
             [null, tieredHexCables[i], tieredHexCables[i]]])
 }
 
-RecyclingHelper.removeByOutput(metaitem("gregtech:transformer.ulv"))
-RecyclingHelper.removeByOutput(metaitem("gregtech:transformer.hi_amp.ulv"))
-RecyclingHelper.removeByOutput(metaitem("gregtech:energy_hatch.input.ulv"))
-RecyclingHelper.removeByOutput(metaitem("gregtech:charger.ulv"))
-RecyclingHelper.removeByOutput(metaitem("gregtech:diode.ulv"))
-
-RecyclingHelper.replaceShaped("gregtech:transformer.ulv", metaitem('gregtech:transformer.ulv'), [
+RecyclingHelper.replaceShaped("gregtech:gregtech.machine.transformer.ulv", metaitem('gregtech:transformer.ulv'), [
         [null, ore('cableGtSingleLead'), ore('cableGtSingleLead')],
         [ore('cableGtSingleTin'), metaitem('gregtech:hull.ulv'), null],
         [null, ore('cableGtSingleLead'), ore('cableGtSingleLead')]])
 
-RecyclingHelper.replaceShaped("gregtech:transformer.hi_amp.ulv", metaitem('gregtech:transformer.hi_amp.ulv'), [
+RecyclingHelper.replaceShaped("gregtech:gregtech.machine.transformer.hi_amp.ulv", metaitem('gregtech:transformer.hi_amp.ulv'), [
         [null, ore('cableGtQuadrupleLead'), ore('cableGtQuadrupleLead')],
         [ore('cableGtQuadrupleTin'), metaitem('gregtech:transformer.ulv'), null],
         [null, ore('cableGtQuadrupleLead'), ore('cableGtQuadrupleLead')]])
 
-RecyclingHelper.replaceShaped("gregtech:energy_hatch.input.ulv", metaitem('gregtech:energy_hatch.input.ulv'), [
-        [null, metaitem('gregtech:voltage_coil.ulv'), null],
-        [ore('cableGtSingleLead'), metaitem('gregtech:hull.ulv'), ore('cableGtSingleLead')]])
-
-RecyclingHelper.replaceShaped("gregtech:charger.ulv", metaitem('gregtech:charger.ulv'), [
+RecyclingHelper.replaceShaped("gregtech:gregtech.machine.charger.ulv", metaitem('gregtech:charger.ulv'), [
         [ore('wireGtQuadrupleLead'), item('minecraft:chest'), ore('wireGtQuadrupleLead')],
         [ore('wireGtQuadrupleLead'), metaitem('gregtech:hull.ulv'), ore('wireGtQuadrupleLead')],
         [ore('cableGtSingleLead'), ore('circuitUlv'), ore('cableGtSingleLead')]])
 
-RecyclingHelper.replaceShaped("gregtech:diode.ulv", metaitem('gregtech:diode.ulv'), [
+RecyclingHelper.replaceShaped("gregtech:gregtech.machine.diode.ulv", metaitem('gregtech:diode.ulv'), [
         [ore('cableGtQuadrupleLead'), ore('componentDiode'), ore('cableGtQuadrupleLead')],
         [ore('componentDiode'), metaitem('gregtech:hull.ulv'), ore('componentDiode')],
         [ore('plateWroughtIron'), ore('componentDiode'), ore('plateWroughtIron')]])
+
 //Log Washer
 
 crafting.addShaped(metaitem('susy:log_washer'),
@@ -2413,3 +2268,173 @@ RecyclingHelper.addShaped("susy:fluid_samples_storage", metaitem('susy:fluid_sam
     [metaitem('large_fluid_cell.steel'), item('gregtech:boiler_casing', 1), metaitem('large_fluid_cell.steel')],
     [metaitem('large_fluid_cell.steel'), metaitem('large_fluid_cell.steel'), metaitem('large_fluid_cell.steel')]
 ])
+
+// ALD Unit
+for (i = 1; i <= 8; i++) {
+    RecyclingHelper.addShaped("gregtech:ald." + Globals.voltageTiers[i], metaitem('susy:ald.' + Globals.voltageTiers[i]), [
+        [pumps[i], hulls[i], pumps[i]],
+        [tieredCables[i], tieredPlates[i], tieredCables[i]],
+        [circuits[i], tieredSprings[i], circuits[i]]
+    ])
+}
+
+// Plasma Asher
+
+for (i = 1; i <= 8; i++) {
+    RecyclingHelper.addShaped("gregtech:plasma_asher." + Globals.voltageTiers[i], metaitem('susy:plasma_asher.' + Globals.voltageTiers[i]), [
+        [circuits[i], pumps[i], tieredElectrodes[i]],
+        [tieredCables[i], hulls[i], tieredCables[i]],
+        [tieredElectrodes[i], tieredPlates[i], circuits[i]]
+    ])
+}
+
+// Reactive Ion Etcher
+
+for (i = 1; i <= 8; i++) {
+    RecyclingHelper.addShaped("gregtech:reactive_ion_etcher." + Globals.voltageTiers[i], metaitem('susy:reactive_ion_etcher.' + Globals.voltageTiers[i]), [
+        [tieredElectrodes[i], pumps[i], circuits[i]],
+        [tieredCables[i], hulls[i], tieredCables[i]],
+        [circuits[i], tieredPlates[i], tieredElectrodes[i]]
+    ])
+}
+
+// Wire Bonder
+
+for (i = 1; i <= 8; i++) {
+    RecyclingHelper.addShaped("gregtech:wire_bonder." + Globals.voltageTiers[i], metaitem('susy:wire_bonder.' + Globals.voltageTiers[i]), [
+        [motors[i], robotArms[i], motors[i]],
+        [tieredCables[i], hulls[i], tieredCables[i]],
+        [circuits[i], tieredElectrodes[i], circuits[i]]
+    ])
+}
+
+// Resist Processor
+
+for (i = 1; i <= 8; i++) {
+    RecyclingHelper.addShaped("gregtech:resist_processor." + Globals.voltageTiers[i], metaitem('susy:resist_processor.' + Globals.voltageTiers[i]), [
+        [robotArms[i], pumps[i], tieredCables[i]],
+        [circuits[i], hulls[i], circuits[i]],
+        [motors[i], tieredWires[i], motors[i]]
+    ])
+}
+
+// Screen Printer
+
+for (i = 1; i <= 8; i++) {
+    RecyclingHelper.addShaped("gregtech:screen_printer." + Globals.voltageTiers[i], metaitem('susy:screen_printer.' + Globals.voltageTiers[i]), [
+        [robotArms[i], metaitem('mesh.stainless_steel'), pumps[i]],
+        [circuits[i], hulls[i], circuits[i]],
+        [tieredCables[i], conveyors[i], tieredCables[i]]
+    ])
+}
+
+// solar panels
+
+ASSEMBLER.recipeBuilder()
+    .inputs(metaitem('cell.monosilicon_photovoltaic') * 8)
+    .inputs(metaitem('plateGlass') * 4)
+    .inputs(metaitem('plateAluminium') * 2)
+    .inputs(metaitem('stickLongAluminium') * 4)
+    .inputs(metaitem('electric.motor.lv') * 2)
+    .inputs(metaitem('circuit.power.lv') * 1)
+    .outputs(metaitem('susy:solar_panel.lv'))
+    .duration(80)
+    .EUt(VA[MV])
+    .buildAndRegister()
+
+ASSEMBLER.recipeBuilder()
+    .inputs(metaitem('cell.multijunction_photovoltaic') * 8)
+    .inputs(metaitem('plateGlass') * 4)
+    .inputs(metaitem('plateAluminium') * 2)
+    .inputs(metaitem('stickLongAluminium') * 4)
+    .inputs(metaitem('electric.motor.lv') * 2)
+    .inputs(metaitem('circuit.power.lv') * 1)
+    .outputs(metaitem('susy:solar_panel.mv'))
+    .duration(90)
+    .EUt(VA[MV])
+    .buildAndRegister()
+
+ASSEMBLER.recipeBuilder()
+    .inputs(metaitem('simple_solar_panel.cell') * 24)
+    .inputs(metaitem('plateLunarRGlass') * 8)
+    .inputs(metaitem('plateAluminium') * 4)
+    .inputs(metaitem('stickLongAluminium') * 4)
+    .inputs(metaitem('electric.motor.lv') * 1)
+    .outputs(metaitem('susy:solar_panel.moon'))
+    .duration(120)
+    .EUt(VA[MV])
+    .buildAndRegister()
+
+crafting.removeByOutput(metaitem('cover.solar.panel'))
+crafting.removeByOutput(metaitem('cover.solar.panel.ulv'))
+crafting.removeByOutput(metaitem('cover.solar.panel.lv'))
+
+ASSEMBLER.recipeBuilder()
+    .circuitMeta(2)
+    .inputs(metaitem('hull.hv'))
+    .inputs(ore('circuitHv') * 4)
+    .inputs(metaitem('electric.pump.hv') * 4)
+    .inputs(metaitem('electric.motor.hv'))
+    .inputs(ore('stickLongStainlessSteel') * 2)
+    .inputs(ore('rotorStainlessSteel') * 4)
+    .inputs(ore('pipeLargeFluidStainlessSteel') * 4)
+    .outputs(metaitem('susy:large_batch_reactor'))
+    .duration(400)
+    .EUt(VA[HV])
+    .buildAndRegister()
+
+ASSEMBLER.recipeBuilder()
+        .circuitMeta(3)
+        .inputs(metaitem('hull.hv'))
+        .inputs(ore('circuitHv') * 4)
+        .inputs(metaitem('electric.pump.hv') * 4)
+        .inputs(metaitem('electric.motor.hv'))
+        .inputs(ore('stickLongStainlessSteel') * 2)
+        .inputs(ore('rotorStainlessSteel') * 4)
+        .inputs(ore('pipeLargeFluidStainlessSteel') * 4)
+        .outputs(metaitem('susy:large_bcr'))
+        .duration(400)
+        .EUt(VA[HV])
+        .buildAndRegister()
+
+ASSEMBLER.recipeBuilder()
+        .circuitMeta(4)
+        .inputs(metaitem('hull.hv'))
+        .inputs(ore('circuitHv') * 4)
+        .inputs(metaitem('electric.pump.hv') * 4)
+        .inputs(metaitem('electric.motor.hv'))
+        .inputs(ore('stickLongStainlessSteel') * 2)
+        .inputs(ore('rotorStainlessSteel') * 4)
+        .inputs(ore('pipeLargeFluidStainlessSteel') * 4)
+        .outputs(metaitem('susy:large_cstr'))
+        .duration(400)
+        .EUt(VA[HV])
+        .buildAndRegister()
+
+ASSEMBLER.recipeBuilder()
+        .circuitMeta(5)
+        .inputs(metaitem('hull.hv'))
+        .inputs(ore('circuitHv') * 4)
+        .inputs(metaitem('electric.pump.hv') * 4)
+        .inputs(metaitem('electric.motor.hv'))
+        .inputs(ore('stickLongStainlessSteel') * 2)
+        .inputs(ore('rotorStainlessSteel') * 4)
+        .inputs(ore('pipeLargeFluidStainlessSteel') * 4)
+        .outputs(metaitem('susy:large_fixed_bed_reactor'))
+        .duration(400)
+        .EUt(VA[HV])
+        .buildAndRegister()
+
+ASSEMBLER.recipeBuilder()
+        .circuitMeta(6)
+        .inputs(metaitem('hull.hv'))
+        .inputs(ore('circuitHv') * 4)
+        .inputs(metaitem('electric.pump.hv') * 4)
+        .inputs(metaitem('electric.motor.hv'))
+        .inputs(ore('stickLongStainlessSteel') * 2)
+        .inputs(ore('rotorStainlessSteel') * 4)
+        .inputs(ore('pipeLargeFluidStainlessSteel') * 4)
+        .outputs(metaitem('susy:large_trickle_bed_reactor'))
+        .duration(400)
+        .EUt(VA[HV])
+        .buildAndRegister()

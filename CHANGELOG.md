@@ -1,3 +1,216 @@
+# UPDATE 0.2.0.6-patch1
+## Changes
+### Fixes
+- Fixed certain Resist Processor recipes being EV that were intended to be HV. (#2137 by obihz6)
+# UPDATE 0.2.0.6
+## Mod Changes
+### Mod Updates
+- SusyCore 0.2.9 → 0.2.10
+- MixinBooter 11.17 → 12.7
+- Cleanroom Relauncher 1.1.4 → 1.3.0
+- Fugue 0.24.4 → 0.25.5
+- Retro Sophisticated Backpacks 1.1.4 → 1.1.7
+- MouseTweaks 3.1.5 → 3.2.1
+### Mod Additions
+- ArchitectureCraft: Renovated (Fork of current ArchitectureCraft mod)
+### Mod Removals
+- ArchitectureCraft - TridentMC Version
+## Changes
+### New Features
+- Added silicon based Planar Transistors as an HV unlocked upgrade to Alloy-Junction Transistors. (#2121 by obihz6)
+- Extended Chisel Maker now has HEI compatibility, along with improved searchability. (sc#776 by JorgeMIng)
+### Changed Features
+- Buffed recipe outputs for Metallized Capacitor Film and Alloy-Junction Transistor Die (Step One). (#2126/#2131 by WideMann)
+- Added alternative MV recipe for Inductors and Film Capacitors using Phenolic Novolacs Resin instead of Epoxy Molding Compound. (#2131 by WideMann)
+- Increased max parallels of Ball Mill to 64. (sc#781 by BensonDE)
+- Improved Multiblock Tank flexibility by allowing the controller to be (almost) anywhere. (sc#782 by TheFriedEgg618)
+### Fixes
+- Sputtering target recipes now work with either a Nichrome or Kanthal Spring, removing a progression block. (#2125 by Fiery36)
+- Fixed backpacks being loadable on rockets. (sc#777 by lanicerine)
+And thanks to @m4n02, @JorgeMing, @jethro3000, and @Fiery36 for helping maintain the pack.
+# UPDATE 0.2.0.6-rc1
+## Mod Changes
+### Mod Updates
+- SusyCore 0.2.9 → 0.2.10
+- MixinBooter 11.17 → 12.7
+- Cleanroom Relauncher 1.1.4 → 1.3.0 
+- Fugue 0.24.4 → 0.25.5
+- Retro Sophisticated Backpacks 1.1.4 → 1.1.7
+- MouseTweaks 3.1.5 → 3.2.1
+### Mod Additions
+- ArchitectureCraft: Renovated (Fork of current ArchitectureCraft mod)
+### Mod Removals
+- ArchitectureCraft - TridentMC Version
+## Changes
+### New Features
+- Added silicon based Planar Transistors as an HV unlocked upgrade to Alloy-Junction Transistors. (#2121 by obihz6)
+- Extended Chisel Maker now has HEI compatibility, along with improved searchability. (sc#776 by JorgeMIng)
+### Changed Features
+- Buffed recipe outputs for Metallized Capacitor Film and Alloy-Junction Transistor Die (Step One). (#2126/#2131 by WideMann)
+- Added alternative MV recipe for Inductors and Film Capacitors using Phenolic Novolacs Resin instead of Epoxy Molding Compound. (#2131 by WideMann)
+- Increased max parallels of Ball Mill to 64. (sc#781 by BensonDE)
+- Improved Multiblock Tank flexibility by allowing the controller to be (almost) anywhere. (sc#782 by TheFriedEgg618)
+### Fixes
+- Sputtering target recipes now work with either a Nichrome or Kanthal Spring, removing a progression block. (#2125 by Fiery36)
+- Fixed backpacks being loadable on rockets. (sc#777 by lanicerine)
+And thanks to @m4n02, @JorgeMing, and @Fiery36 for helping maintain the pack.
+# UPDATE 0.2.0.5
+## Mod Changes
+### Mod Updates
+- SusyCore 0.2.7 → 0.2.9
+- Had Enough Items 4.35.0 → 4.38.1
+- HBM Doors: Refreshed 1.0.26 → 1.0.51
+## Changes
+### New Features
+- You can now obtain Mineral-Rich Sand from a Quarry in the Nether. (#2115 by BensonDE)
+### Changed Features
+- HMTA solution recipe duration has been decreased from 2.5 to 0.25 seconds. (#2120 by WideMann)
+- Increased Smoke/Flare Stack max height to 16 and decreased Incinerator clearance requirement to 3. (sc#771/774 by BensonDE)
+- MV Cargo Drones no longer require Stainless Steel. (#2124 by lanicerine)
+### Fixes
+- Eccentric Roll Crusher should (fingers crossed) finally be able to reach 32 parallels. (sc#761 by PeterKlimk)
+- The Floppy Disk Controller is no longer unobtainable. (#2123 by Fiery36)
+And thanks to @WideMann, @PeterKlimk, @Fiery36, and @costajohnt for helping maintain the pack.
+# UPDATE 0.2.0.4-rc1
+## Mod Changes
+### Mod Updates
+- SusyCore 0.2.7 → 0.2.9
+- Had Enough Items 4.35.0 -> 4.38.1
+- HBM Doors: Refreshed 1.0.26 -> 1.0.51
+## Changes
+### New Features
+- You can now obtain Mineral-Rich Sand from a Quarry in the Nether. (#2115 by BensonDE)
+### Changed Features
+- HMTA solution recipe duration has been decreased from 2.5 to 0.25 seconds. (#2120 by WideMann)
+- Increased Smoke/Flare Stack max height to 16 and decreased Incinerator clearance requirement to 3. (sc#771/774 by BensonDE)
+- MV Cargo Drones no longer require Stainless Steel. (#2124 by lanicerine)
+### Fixes
+- Eccentric Roll Crusher should (fingers crossed) finally be able to reach 32 parallels. (sc#761 by PeterKlimk)
+- The Floppy Disk Controller is no longer unobtainable. (#2123 by Fiery36)
+  And thanks to @WideMann, @PeterKlimk, @Fiery36, and @costajohnt for helping maintain the pack.
+# UPDATE 0.2.0.3
+## Mod Changes
+### Mod Updates
+- SusyCore v0.2.6 → v0.2.7
+## Changes
+- **BREAKING** HV Energy Hatches can no longer use the HV Power Circuit in it's recipe. (#2106 by WideMan)
+- **BREAKING** The Calcium Carbide recipe now uses a circuit to allow for easier automation of different recipes within a single Arc Furnace. (#2110 by jethro-3000)
+- **BREAKING** Alnico has been moved to the Induction Furnace. (#2112 by Fiery36)
+- **BREAKING** Phosphorus Trichloride production has been slightly changed. (#2112 by Fiery36)
+### New Features
+- Load screen and tips now have RU translation with support for adding other languages. (#2108 by kanayaya)
+- 176 more BMRF blocks have been added, get building! (sc#756 by JorgeMIng) 
+### Changed Features
+- The Steam Age and LV chapters have been overhauled and more trophies have been added. (#2083 by The-ExZombie)
+- Disodium Phosphate can now be recycled via Bipolar Membrane Electrodialysis. (#2103 by jethro-3000)
+- Removed Stainless Steel from the Oil Rig and Nether Lab structures (#2109 by oliwier509)
+- Monel 400 can now be obtained in LV (#2112 by Fiery36)
+### Fixes
+- Fixed toolbelt upgrading causing a crash on servers (#2105 by trainvoi)
+- Carbon film resistors are now actually obtainable in MV as opposed to EV. (#2106 by WideMann)
+And thanks to @trainvoi, @oliwier509, @jethro-3000, and @Fiery36 for helping maintain the pack.
+# UPDATE 0.2.0.2
+## Mod Changes
+### Mod Updates
+- SusyCore v0.2.5 → v0.2.6
+
+## Changes
+## Breaking Changes
+- Brushless motor recipes now require power circuits specifically. (#2092 by Fiery36)
+- Alloy Smelter recipes for Lead-Free Solder have been removed. (#2092 by Fiery36)
+
+### Changed Features
+- The Eccentric Roll Crusher now has parallels. (sc#747 by trainvoi)
+- The Train Radio-control Card range is now effectively unlimited. (#2094 by lanicerine)
+- The Tool Belt can now be upgraded via Crafting Table. (#2086 by trainvoi)
+
+### Fixes
+- Fixed a LittleTiles crash. (sc#755 by oliwier509)
+- AE2 Storage Bus is re-enabled (does not have a recipe). (#2096 by jethro-3000)
+- Various light sources from ProjectRed Illumination and other mods have recipes again. (#2088 by NeoRussia)
+And thanks to @superintendent2521, @Crindigo, @jethro-3000, and @Fiery36 for helping maintain the pack.
+# UPDATE 0.2.0.1-patch2
+## Mod Changes
+### Mod Updates
+- SusyCore v0.2.4 → v0.2.5
+## Changes
+### Changed Features
+- XNet controller now only shows connectors matching the search instead of just highlighting them on the list. (sc#746 by @1290418240891)
+### Fixes
+- Steel Multiblock Tank can now handle bases. (sc#745 by @1290418240891)
+- Gave Sputtering Deposition enough item outputs to run all recipes. (sc#753 by @Fiery36)
+# UPDATE 0.2.0.1-patch1
+## Changes
+### Fixes
+- Gold-Antimony Alloy now has an LV recipe to prevent progression block. (#2084 by @jethro-3000)
+- Nichrome induction furnace recipe fix. (#2089 by @Fiery36)
+- Gave Vacuum Distillation Tower two item output to allow High Purity Gallium and Selenium recipes. (#2089 by @Fiery36)
+# UPDATE 0.2.0.1
+## Mod Changes
+### Mod Updates
+- SusyCore v0.2.1 → v0.2.4
+- SussyPatches v1.11.10 → v1.11.11
+## Changes
+### Changed Features
+- Added the Skywatch Chip. It will tell you when a raid happens and where. (#741 by @oliwier509)
+- HATE rebalancing and AI improvement. Teams should no longer be spawncamped by endless helicopters. (by @oliwier509)
+- Xnet is now compatable with multiblock tanks and cleanroom passthrough hatches. (#742 by @1290418240891)
+- More RU translation (#2075 by @kanayaya)
+### Fixes
+- Induction furnaces will now store outputs instead of voiding it when the hatches are full of coolant (#735 by @zestehl)
+- Supported Palladium Catalyst Bed is now tiered at MV to allow for H2O2 production (#2074 by @1290418240891)
+- Triarylsulfonium Hexafluoroantimonate & Fused Quartz are now obtainable (#2078 by @jethro-3000)
+- Ghost items when transferring from containers are gone (by @MCTian-mi)
+  Additionally thanks to @lanicerine, @Fiery36, @superintendent2521 for more bugfixes and changes.
+# UPDATE 0.2.0.0.2
+## Mod Changes
+## Changes
+### Changed Features
+- balance change: commando armor now uses fiber epoxy instead of UHMWPE (#2064 by @oliwier509)
+- Alt phthalic anhydride recipe for MV (#2067 by @jethro-3000)
+### Fixes
+- remove molten steel from quenching.groovy + stuff (#2063 by @jethro-3000)
+- LV motor assembler recipe fix (#2066 by @1290418240891)
+# UPDATE 0.2.0.0.1
+## Mod Changes
+### Mod Updates
+- SusyCore v0.2.0 → v0.2.1
+## Changes
+### Changed Features
+- Circuit boards are named better! (#2051 by @Fiery36)
+- Hazmat suits are now LV. (#2052 by @oliwier509)
+- The plasma asher is no longer immediately available. (#2057 by @jethro-3000)
+### Fixes
+- Sieges can no longer destroy themselves with drop pod explosions. Also, a crash was fixed. (#2055 by @oliwier509)
+- AE2 now doesn't immediately run out of power. (#2060 by @Crindigo)
+- SRP no longer spawns on the moon (#2054 by @oliwier509)
+We've also got Fiery Fixes 18 and Jethro Jixes 5 this time. Thanks additionally to @lanicerine and @planetme for fixing some recipes.
+# UPDATE 0.2.0
+## Mod Changes 
+### Mod Updates
+- Chibi 5.33 → 5.34
+- Fugue 0.24.3 → 0.24.4
+- SusyCore v0.1.121 → 0.2.0
+- Had Enough Items 4.31.2 → 4.35.0
+- MixinBooter 11.15 → 11.17
+- StellarCore 1.6.0 → 1.6.3
+- SussyPatches 1.6.0 → 1.6.3
+- UniversalTweaks 1.20.1 → 1.21.0
+- VintageFix 0.7.0 → 0.7.2
+## Changes
+- **BREAKING**: AE2 now requires 512x more power, so clear your system before updating!
+- **Breaking**: All circuits have been gregified beyond where anyone has gone before, so prepare to change a lot.
+### New Features
+- You can now use space to jump!
+- You can now launch customizable rockets! Build components in the Aerospace Cleanroom, test your rocket with the Flight Simulator, and construct the Transporter/Erector with a Large Railroad Engineering Station. (This is not an exhaustive list.)
+- The moon is now accessible for regolith extraction! There are plenty of other things to explore there too...
+- Late-game invasions now use advanced mob AI that can avoid traps and go through your doors.
+- Armor and chemical gas progression has been brought in line with player progression.
+- AE2 autocrafting components can be obtained from orbital scrap harvesting missions.
+### Changed Features
+- Induction furnaces now can accept more crucible types.
+- Mineral sand can now be processed in HV for zircon.
+Thanks to our new contributors @Wheatley, @1290418240891, and @Henrytorybot!
 # UPDATE 0.1.16.16
 ## Mod Changes
 ### Mod Updates
