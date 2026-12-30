@@ -120,6 +120,7 @@ class Deposition {
         'nickel': new SputteringTarget("nickel", HV, 0.008),
         'silver': new SputteringTarget("silver", HV, 0.0375),
         'gold': new SputteringTarget("gold", MV, 0.0375),
+        'gold_germanium': new SputteringTarget("gold_germanium", MV, 0.0375),
         'palladium': new SputteringTarget("palladium", EV, 0.0375),
         'tungsten': new SputteringTarget("tungsten", EV, 0.00375),
         'antimony': new SputteringTarget("antimony", MV, 0.025),
@@ -148,6 +149,7 @@ class Deposition {
         new TargetName("nickel", "Nickel"),
         new TargetName("silver", "Silver"),
         new TargetName("gold", "Gold"),
+        new TargetName("gold_germanium", "GoldGermanium"),
         new TargetName("palladium", "Palladium"),
         new TargetName("tungsten", "Tungsten"),
         new TargetName("antimony", "Antimony"),
@@ -248,44 +250,83 @@ class Deposition {
         }
 
         def generateRecipe(String input, String product, double thickness) {
+            // Clamp low consumption recipes to base value
+            moles = Math.max(this.moles * thickness / this.molar_volume, 0.1)
+
             def tmp = CVD.recipeBuilder()
                 .inputs(metaitem(input));
             for (gas in this.inputs) {
-                tmp.fluidInputs(fluid(gas.key) * (int) (Math.max(gas.value * thickness / this.molar_volume, 1)))
+                tmp.fluidInputs(fluid(gas.key) * (int) (gas.value * moles/this.moles))
             }
             for (offgas in this.offgases) {
-                tmp.fluidOutputs(fluid(offgas.key) * (int) (Math.max(offgas.value * thickness / this.molar_volume, 1)))
+                tmp.fluidOutputs(fluid(offgas.key) * (int) (Math.max(offgas.value * moles/this.moles, 1)))
             }
 
             tmp.outputs(metaitem(product))
-                .duration((int) Math.min(Math.max((duration * thickness * 0.5 * (this.molar_volume * this.moles)), 1), 500))
+                .duration((int) Math.min(Math.max((duration * thickness * 0.5 * (this.molar_volume * this.moles)), 100), 1200)) // Clamp duration to 100-1200 ticks
                 .EUt(VA[this.voltageTier])
                 .buildAndRegister()
         }
     }
 
     public static final cvdRecipes = [
-        "silicon": new cvdRecipe(['silane' : 5, 'hydrogen' : 50], ['hydrogen' : 70], HV, 10, 12, 0.005), // LPCVD in H2 carrier gas
-        "n_doped_silicon": new cvdRecipe(['silane' : 49, 'phosphine' : 1, 'hydrogen' : 501], ['hydrogen' : 700], HV, 100, 12, 0.05), // LPCVD in H2 carrier gas with 2% PH3 for n-type doping
-        "p_doped_silicon": new cvdRecipe(['silane' : 99, 'diborane' : 1, 'hydrogen' : 998], ['hydrogen' : 1400], HV, 100, 12, 0.1), // LPCVD in H2 carrier gas with 2% B2H6 for p-type doping
-        "silicon_germanium": new cvdRecipe(['germane' : 5, 'silane' : 5, 'hydrogen' : 100], ['hydrogen' : 140], EV, 20, 13, 0.01), // SiGe LPCVD in H2 carrier gas
-        "silicon_nitride.silane": new cvdRecipe(['silane' : 15, 'ammonia' : 20, 'hydrogen' : 350], ['hydrogen' : 470], HV, 50, 44, 0.005), // Silane LPCVD in H2 carrier gas with NH3
-        "silicon_dioxide.teos": new cvdRecipe(['tetraethyl_orthosilicate' : 5], ['diethyl_ether' : 10], EV, 5, 23, 0.005), // LPCVD via TEOS decomposition
-        "silicon_dioxide.silane": new cvdRecipe(['silane' : 5, 'oxygen' : 20], ['steam' : 10], HV, 15, 23, 0.005),  // LPCVD in O2 carrier gas via silane oxidation
-        "fluorosilicate_glass": new cvdRecipe(['silane' : 15, 'silicon_tetrafluoride' : 5, 'oxygen' : 90], ['corrosive_gas' : 100], HV, 20, 23, 0.01), // PECVD in O2 carrier gas, SiF4 as fluorine source
-        "phosphosilicate_glass": new cvdRecipe(['silane' : 18, 'phosphine' : 2, 'oxygen' : 80], ['steam' : 39], HV, 40, 23, 0.02), // PECVD in O2 carrier gas, PH3 as phosphorus source
-        "borophosphosilicate_glass": new cvdRecipe(['tetraethyl_orthosilicate': 20, 'triethyl_borate': 2, 'triethyl_phosphate': 2, 'ozone': 60], ['waste_gas' : 80], HV, 40, 23, 0.024), // PECVD in O3 carrier gas TEB/TEP with for boron and phosphorus doping
+        // ---- IV semiconductors ----
+        // Dopant concentrations measured as molar ratio to moles of solid deposited.
+
+        // Silicon
+        "silicon": new cvdRecipe(['silane' : 10, 'hydrogen' : 100], ['flammable_gas' : 100], HV, 10, 12, 0.01), // LPCVD in H2 carrier gas
+        "n_doped_silicon": new cvdRecipe(['silane' : 100, 'diluted_phosphine' : 2, 'hydrogen' : 998], ['flammable_gas' : 1000], HV, 100, 12, 0.1), // LPCVD in H2 carrier gas with 2 ppm PH3 for n-type doping (~10^16 sites/cm^3)
+        "p_doped_silicon": new cvdRecipe(['silane' : 100, 'diluted_diborane' : 1, 'hydrogen' : 999], ['flammable_gas' : 1000], HV, 100, 12, 0.1), // LPCVD in H2 carrier gas with 1 ppm B2H6 for p-type doping (~10^16 sites/cm^3)
+        
+        // Germanium
+        "silicon_germanium": new cvdRecipe(['germane' : 5, 'silane' : 5, 'hydrogen' : 100], ['flammable_gas' : 100], EV, 20, 13, 0.01), // SiGe LPCVD in H2 carrier gas
+        "germanium": new cvdRecipe(['germane' : 10, 'hydrogen' : 100], ['flammable_gas' : 100], EV, 20, 14, 0.01), // Ge LPCVD in H2 carrier gas
+        "heavily_n_doped_germanium": new cvdRecipe(['germane' : 100, 'diluted_phosphine' : 200, 'hydrogen' : 300], ['flammable_gas' : 500], EV, 200, 14, 0.1), // LPCVD in H2 carrier gas with 200 ppm PH3 for n+ doping (~10^18 sites/cm^3)
+        
+        // ---- III-V semiconductors ----
+
+        // Gallium arsenide
+        "gallium_arsenide": new cvdRecipe(['trimethylgallium' : 10, 'arsine' : 10, 'hydrogen' : 100], ['corrosive_gas' : 100], HV, 25, 27, 0.01), // MOCVD in H2 carrier gas
+        "n_doped_gallium_arsenide": new cvdRecipe(['trimethylgallium' : 100, 'arsine' : 100, 'diluted_silane' : 5, 'hydrogen' : 995], ['corrosive_gas' : 1000], HV, 250, 27, 0.1), // MOCVD in H2 carrier gas with 50 ppm SiH4 for n-type doping (~10^17 sites/cm^3)
+        "ultra_heavily_n_doped_gallium_arsenide": new cvdRecipe(['trimethylgallium' : 100, 'arsine' : 100, 'diluted_diethyltelluride' : 5, 'hydrogen' : 995], ['corrosive_gas' : 1000], HV, 250, 27, 0.1), // MOCVD in H2 carrier gas with 500 ppm DETe for n++ doping (~10^18 sites/cm^3)
+        "p_doped_gallium_arsenide": new cvdRecipe(['trimethylgallium' : 100, 'arsine' : 100, 'diluted_diethylzinc' : 5, 'hydrogen' : 995], ['corrosive_gas' : 1000], HV, 250, 27, 0.1), // MOCVD in H2 carrier gas with 5 ppm DEZn for p-type doping (~10^17 sites/cm^3)
+        "ultra_heavily_p_doped_gallium_arsenide": new cvdRecipe(['trimethylgallium' : 100, 'arsine' : 100, 'diluted_carbon_tetrabromide' : 5, 'hydrogen' : 995], ['corrosive_gas' : 1000], HV, 250, 27, 0.1), // MOCVD in H2 carrier gas with 5000 ppm CBr for p++ doping (~10^19 sites/cm^3)
+        
+        // Aluminium gallium arsenide
+        "ultra_heavily_p_doped_aluminium_gallium_arsenide": new cvdRecipe(['trimethylaluminium' : 30, 'trimethylgallium' : 70, 'arsine' : 100, 'diluted_carbon_tetrabromide' : 5, 'hydrogen' : 995], ['corrosive_gas' : 1000], HV, 25, 27, 0.1), // MOCVD in H2 carrier gas with 5000 ppm CBr for p++ doping (~10^19 sites/cm^3)
+
+        // Indium gallium phosphide
+        "indium_gallium_phosphide": new cvdRecipe(['trimethylindium' : 5, 'trimethylgallium' : 5, 'phosphine' : 10, 'hydrogen' : 100], ['corrosive_gas' * 100], HV, 25, 27, 0.01),
+        "n_doped_indium_gallium_phosphide": new cvdRecipe(['trimethylindium' : 50, 'trimethylgallium' : 50, 'phosphine' : 100, 'diluted_silane' : 5, 'hydrogen' : 995], ['corrosive_gas' : 1000], HV, 250, 27, 0.1), // MOCVD in H2 carrier gas in 50 ppm SiH4 for n-type doping (~10^17 sites/cm^3)
+        "heavily_n_doped_indium_gallium_phosphide": new cvdRecipe(['trimethylindium' : 50, 'trimethylgallium' : 50, 'phosphine' : 100, 'diluted_silane' : 50, 'hydrogen' : 950], ['corrosive_gas' : 1000], HV, 250, 27, 0.1), // MOCVD in H2 carrier gas in 500 ppm SiH4 for n++ doping (~10^18 sites/cm^3)
+        "ultra_heavily_n_doped_indium_gallium_phosphide": new cvdRecipe(['trimethylindium' : 50, 'trimethylgallium' : 50, 'phosphine' : 100, 'diluted_diethyltelluride' : 5, 'hydrogen' : 995], ['corrosive_gas' : 1000], HV, 250, 27, 0.1), // MOCVD in H2 carrier gas in 500 ppm DETe for n++ doping (~10^19 sites/cm^3)
+        "p_doped_indium_gallium_phosphide": new cvdRecipe(['trimethylindium' : 50, 'trimethylgallium' : 50, 'phosphine' : 100, 'diluted_diethylzinc' : 5, 'hydrogen' : 995], ['corrosive_gas' : 1000], HV, 250, 27, 0.1), // MOCVD in H2 carrier gas in 5 ppm DEZn for p-type doping (~10^17 sites/cm^3)
+        "heavily_p_doped_indium_gallium_phosphide": new cvdRecipe(['trimethylindium' : 50, 'trimethylgallium' : 50, 'phosphine' : 100, 'diluted_diethylzinc' : 50, 'hydrogen' : 950], ['corrosive_gas' : 1000], HV, 250, 27, 0.1), // MOCVD in H2 carrier gas in 50 ppm DEZn for p+ doping (~10^18 sites/cm^3)
+
+        // Indium aluminium phosphide
+        "indium_aluminium_phosphide": new cvdRecipe(['trimethylindium' : 5, 'trimethylaluminium' : 5, 'phosphine' : 10, 'hydrogen' : 100], ['corrosive_gas' : 100], HV, 25, 27, 0.1),
+        "heavily_n_doped_aluminium_indium_phosphide": new cvdRecipe(['trimethylaluminium' : 50, 'trimethylindium' : 50, 'phosphine' : 100, 'diluted_silane' : 50, 'hydrogen' : 950], ['corrosive_gas' : 1000], HV, 250, 27, 0.1), // MOCVD in H2 carrier gas in 500 ppm for n+ doping (~10^18 sites/cm^3)
+        "heavily_p_doped_aluminium_indium_phosphide": new cvdRecipe(['trimethylaluminium' : 50, 'trimethylindium' : 50, 'phosphine' : 100, 'diluted_diethylzinc' : 50, 'hydrogen' : 950], ['corrosive_gas' : 1000], HV, 250, 27, 0.1), // MOCVD in H2 carrier gas in 50 ppm for p+ doping (~10^18 sites/cm^3)
+    
+        // ---- Transition metal elements and compounds ----
+
         "tungsten": new cvdRecipe(['tungsten_hexafluoride' : 5, 'hydrogen' : 50], ['corrosive_gas' : 50], EV, 100, 10, 0.005), //  LPCVD via WF6 reduction in H2 carrier gas
-        "titanium_nitride": new cvdRecipe(['titanium_tetrachloride' : 3, 'ammonia' : 4, 'nitrogen' : 48], ['corrosive_gas' : 60], HV, 80, 12, 0.003), // CVD via TiCl4 and NH3 reaction, with N2 carrier
-        "silicon_oxycarbide_hydride": new cvdRecipe(['diethoxymethylsilane' : 5, 'alpha_terpinene' : 5, 'helium' : 50], ['corrosive_gas' : 50], EV, 30, 23, 0.005), // PECVD via DEMS decomposition in He carrier gas.
-        "silicon_oxynitride": new cvdRecipe(['silane': 5, 'ammonia': 10 , 'nitrous_oxide': 5, 'nitrogen': 60], ['waste_gas' : 300], EV, 30, 36, 0.0025), // PECVD via silane, ammonia, and nitrous oxide reaction.
-        "germanium": new cvdRecipe(['germane' : 10, 'hydrogen' : 100], ['hydrogen' : 140], EV, 20, 14, 0.01),
-        "n_doped_germanium": new cvdRecipe(['germane' : 49, 'phosphine' : 1, 'hydrogen' : 501], ['hydrogen' : 700], EV, 200, 14, 0.05),
-        "indium_gallium_phosphide": new cvdRecipe(['trimethyl_indium' : 10, 'trimethyl_gallium' : 10, 'phosphine' : 20, 'hydrogen' : 100], ['hydrogen' : 100, 'methane' : 60], HV, 40, 13, 0.04),
-        "indium_gallium_phosphide.be_doped": new cvdRecipe(['trimethyl_indium' : 50, 'trimethyl_gallium' : 50, 'phosphine' : 100, 'hydrogen' : 500, 'bismethylcyclopentadienyl_beryllium' : 1], ['hydrogen' : 500, 'methane' : 300], HV, 40, 13, 0.2),
-        "indium_aluminium_phosphide": new cvdRecipe(['trimethyl_indium' : 10, 'trimethylaluminium' : 10, 'phosphine' : 20, 'hydrogen' : 100], ['hydrogen' : 100, 'methane' : 60], HV, 40, 13, 0.04),
-        "gallium_arsenide": new cvdRecipe(['trimethyl_gallium' : 10, 'arsine' : 10, 'hydrogen' : 100], ['hydrogen' : 100, 'methane' : 30], HV, 25, 13, 0.02),
-        "gallium_arsenide.be_doped": new cvdRecipe(['trimethyl_gallium' : 50, 'arsine' : 50, 'hydrogen' : 500, 'bismethylcyclopentadienyl_beryllium' : 1], ['hydrogen' : 500, 'methane' : 150], HV, 25, 13, 0.1),
+        "titanium_nitride": new cvdRecipe(['titanium_tetrachloride' : 3, 'ammonia' : 4, 'nitrogen' : 50], ['corrosive_gas' : 50], HV, 80, 12, 0.003), // CVD via TiCl4 and NH3 reaction, with N2 carrier
+        
+        // ---- Silicon compounds ----
+
+        // Silicate glasses
+        "silicon_dioxide.teos": new cvdRecipe(['tetraethyl_orthosilicate' : 5], ['flammable_gas' : 10], EV, 5, 23, 0.005), // LPCVD via TEOS decomposition
+        "silicon_dioxide.silane": new cvdRecipe(['silane' : 5, 'oxygen' : 20], ['waste_gas' : 20], HV, 15, 23, 0.005),  // LPCVD in O2 carrier gas via silane oxidation
+        "fluorosilicate_glass": new cvdRecipe(['silane' : 15, 'silicon_tetrafluoride' : 5, 'oxygen' : 90], ['corrosive_gas' : 90], HV, 20, 23, 0.01), // PECVD in O2 carrier gas, SiF4 as fluorine source
+        "phosphosilicate_glass": new cvdRecipe(['silane' : 18, 'phosphine' : 2, 'oxygen' : 80], ['flammable_gas' : 80], HV, 40, 23, 0.02), // PECVD in O2 carrier gas, PH3 as phosphorus source
+        "borophosphosilicate_glass": new cvdRecipe(['tetraethyl_orthosilicate': 20, 'triethyl_borate': 2, 'triethyl_phosphate': 2, 'ozone': 60], ['flammable_gas' : 60], HV, 40, 23, 0.024), // PECVD in O3 carrier gas TEB/TEP with for boron and phosphorus doping
+        
+        // Other silicon compounds
+        "silicon_oxycarbide_hydride": new cvdRecipe(['diethoxymethylsilane' : 5, 'alpha_terpinene' : 5, 'helium' : 50], ['flammable_gas' : 50], EV, 30, 23, 0.005), // PECVD via DEMS decomposition in He carrier gas.
+        "silicon_oxynitride": new cvdRecipe(['silane': 5, 'ammonia': 10 , 'nitrous_oxide': 5, 'nitrogen': 60], ['corrosive_gas' : 60], EV, 30, 36, 0.0025), // PECVD via silane, ammonia, and nitrous oxide reaction.
+        "silicon_nitride.silane": new cvdRecipe(['silane' : 15, 'ammonia' : 20, 'hydrogen' : 350], ['flammable_gas' : 350], HV, 50, 44, 0.005), // Silane LPCVD in H2 carrier gas with NH3
+        
     ]
 
     static void generateChemicalVaporDepositionRecipe(String input, String product, double thickness, String recipe) {
@@ -306,20 +347,23 @@ class Deposition {
         }
 
         def generateRecipe(String input, String product, double thickness) {
+            // Clamp low consumption recipes to base value
+            moles = Math.max(this.moles * thickness / this.molar_volume, 0.1)
+
             def tmp = ALD.recipeBuilder()
                 .inputs(metaitem(input));
             for (gas in this.inputs) {
-                tmp.fluidInputs(fluid(gas.key) * (int) (Math.max(gas.value * thickness / this.molar_volume, 1)))
+                tmp.fluidInputs(fluid(gas.key) * (int) (Math.max(gas.value * moles/this.moles, 1)))
             }
             for (purge in this.purgeGas) {
-                    tmp.fluidInputs(fluid(purge.key) * (int) (Math.max(purge.value * thickness / this.molar_volume, 1)))
+                    tmp.fluidInputs(fluid(purge.key) * (int) (Math.max(purge.value * moles/this.moles, 1)))
             }
             for (offgas in this.offgases) {
-                tmp.fluidOutputs(fluid(offgas.key) * (int) (Math.max(offgas.value * thickness / this.molar_volume, 1)))
+                tmp.fluidOutputs(fluid(offgas.key) * (int) (Math.max(offgas.value * moles/this.moles, 1)))
             }
 
             tmp.outputs(metaitem(product))
-                .duration((int) Math.min(Math.max((duration * thickness * 0.4 * (this.molar_volume * this.moles)), 1), 500))
+                .duration((int) Math.min(Math.max((duration * thickness * 0.5 * (this.molar_volume * this.moles)), 100), 1200))
                 .EUt(VA[this.voltageTier])
                 .buildAndRegister()
         }
@@ -341,3 +385,5 @@ class Deposition {
         }
     }
 }
+
+

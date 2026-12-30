@@ -976,21 +976,21 @@ class ThirdDegreeMaterials {
                 .flags(DISABLE_DECOMPOSITION)
                 .build()
 
-        TrimethylGalliumSolution = new Material.Builder(24152, SuSyUtility.susyId('trimethyl_gallium_solution'))
+        TrimethylgalliumSolution = new Material.Builder(24152, SuSyUtility.susyId('trimethylgallium_solution'))
                 .liquid()
-                .components(TrimethylGallium, Toluene)
+                .components(Trimethylgallium, Toluene)
                 .color(0x424242)
                 .build()
 
-        TrimethylGalliumSolution.setFormula('Ga(CH3)33(C6H5CH3)', true)
+        TrimethylgalliumSolution.setFormula('Ga(CH3)33(C6H5CH3)', true)
 
-        TrimethylIndiumSolution = new Material.Builder(24153, SuSyUtility.susyId('trimethyl_indium_solution'))
+        TrimethylindiumSolution = new Material.Builder(24153, SuSyUtility.susyId('trimethylindium_solution'))
                 .liquid()
-                .components(TrimethylIndium, Toluene)
+                .components(Trimethylindium, Toluene)
                 .color(0x3b2f61)
                 .build()
 
-        TrimethylIndiumSolution.setFormula('In(CH3)3(C6H5CH3)', true)
+        TrimethylindiumSolution.setFormula('In(CH3)3(C6H5CH3)', true)
 
         DiallyldimethylammoniumChlorideSolution = new Material.Builder(24154, SuSyUtility.susyId('diallyldimethylammonium_chloride_solution'))
                 .liquid()

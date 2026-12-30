@@ -3299,21 +3299,21 @@ class OrganicChemistryMaterials {
 
         // FREE IDs: 15512-15513
 
-        TrimethylGallium = new Material.Builder(15514, SuSyUtility.susyId('trimethyl_gallium'))
+        Trimethylgallium = new Material.Builder(15514, SuSyUtility.susyId('trimethylgallium'))
                 .liquid()
                 .components(Gallium * 1, Carbon * 3, Hydrogen * 9)
                 .color(0xb3bab7)
                 .build()
 
-        TrimethylGallium.setFormula('Ga(CH3)3', true)
+        Trimethylgallium.setFormula('Ga(CH3)3', true)
 
-        TrimethylIndium = new Material.Builder(15515, SuSyUtility.susyId('trimethyl_indium'))
+        Trimethylindium = new Material.Builder(15515, SuSyUtility.susyId('trimethylindium'))
                 .liquid()
                 .components(Indium * 1, Carbon * 3, Hydrogen * 9)
                 .color(0x7c60d6)
                 .build()
 
-        TrimethylIndium.setFormula('In(CH3)3', true)
+        Trimethylindium.setFormula('In(CH3)3', true)
 
         OneTetralone = new Material.Builder(15516, SuSyUtility.susyId('one_tetralone'))
                 .liquid()
@@ -4382,7 +4382,7 @@ class OrganicChemistryMaterials {
         Triethylaluminium.setFormula("Al2(C2H5)6", true)
                 
         CarbonTetrabromide = new Material.Builder(8217, SuSyUtility.susyId('carbon_tetrabromide'))
-                .dust()
+                .dust().liquid(new FluidBuilder().temperature(368))
                 .components(Carbon, Bromine * 4)
                 .colorAverage()
                 .build()

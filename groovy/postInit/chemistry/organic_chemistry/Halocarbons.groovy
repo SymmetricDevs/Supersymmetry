@@ -1,6 +1,8 @@
 import static prePostInit.Recipemaps.*
 import static gregtech.api.GTValues.*
 
+// ---- Fluorinated hydrocarbons ----
+
 // Tetrafluoroethylene
 
 BCR.recipeBuilder()
@@ -308,3 +310,29 @@ BCR.recipeBuilder()
         .duration(10)
         .EUt(VA[MV])
         .buildAndRegister()
+
+// ----Chlorinated hydrocarbons ----
+
+// Chloroethane
+
+FBR.recipeBuilder()
+    .notConsumable(ore('catalystBedSupportedAluminiumChloride'))
+    .fluidInputs(fluid('hydrogen_chloride') * 50)
+    .fluidInputs(fluid('ethylene') * 50)
+    .fluidOutputs(fluid('chloroethane') * 50)
+    .duration(5)
+    .EUt(VA[MV])
+    .buildAndRegister()
+
+// ----Brominated hydrocarbons ----
+
+// Bromoethane
+
+CSTR.recipeBuilder()
+    .fluidInputs(fluid('ethanol') * 50)
+    .fluidInputs(fluid('hydrobromic_acid') * 50)
+    .fluidOutputs(fluid('bromoethane') * 50)
+    .fluidOutputs(fluid('wastewater') * 100)
+    .duration(10)
+    .EUt(VA[MV])
+    .buildAndRegister()

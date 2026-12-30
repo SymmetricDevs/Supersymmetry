@@ -84,3 +84,18 @@ ZONE_REFINER.recipeBuilder()
     .duration(120)
     .EUt(VA[LV])
     .buildAndRegister()
+
+// Diethyltelluride
+
+LCR.recipeBuiilder()
+    .inputs(ore('dustSodiumBorohydride') * 12)
+    .inputs(ore('dustHighPurityTellurium'))
+    .fluidInputs(fluid('sodium_hydroxide_solution') * 2000)
+    .fluidInputs(fluid('distilled_water') * 6000)
+    .fluidInputs(fluid('bromoethane') * 2000)
+    .fluidOutputs(fluid('diethyltelluride') * 1000)
+    .fluidOutputs(fluid('hydrogen') * 14000)
+    .fluidOutputs(fluid('wastewater') * 2000)
+    .duration(120)
+    .EUt(VA[HV])
+    .buildAndRegister()

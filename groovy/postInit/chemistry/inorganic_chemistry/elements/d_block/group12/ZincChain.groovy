@@ -376,3 +376,23 @@ ROASTER.recipeBuilder()
     .duration(160)
     .EUt(VA[LV])
     .buildAndRegister()
+
+// Diethylzinc
+
+BR.recipeBuilder()
+    .inputs(ore('dustZincChloride') * 9)
+    .fluidInputs(fluid('triethylaluminium') * 2000)
+    .fluidInputs(fluid('argon') * 3000)
+    .outputs(metaitem('dustAluminiumChloride') * 8)
+    .fluidOutputs(fluid('crude_diethylzinc') * 6000)
+    .duration(200)
+    .EUt(VA[MV])
+    .buildAndRegister();
+    
+VACUUM_DT.recipeBuilder()
+    .fluidInputs(fluid('crude_diethylzinc') * 2000)
+    .fluidOutputs(fluid('argon') * 1000)
+    .fluidOutputs(fluid('diethylzinc') * 1000)
+    .EUt(VA[MV])
+    .duration(150)
+    .buildAndRegister();

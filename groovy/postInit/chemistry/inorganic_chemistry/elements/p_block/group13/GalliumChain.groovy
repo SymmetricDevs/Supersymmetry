@@ -64,3 +64,24 @@ VACUUM_DT.recipeBuilder()
     .duration(500)
     .EUt(VHA[HV])
     .buildAndRegister()
+
+// Trimethylgallium
+
+BR.recipeBuilder()
+    .notConsumable(fluid('argon') * 1000)
+    .fluidInputs(fluid('trimethylaluminium') * 1000)
+    .fluidInputs(fluid('gallium_trichloride') * 1000)
+    .fluidInputs(fluid('toluene') * 1000)
+    .outputs(metaitem('dustAluminiumChloride') * 4)
+    .fluidOutputs(fluid('trimethylgallium_solution') * 2000)
+    .duration(200)
+    .EUt(VA[MV])
+    .buildAndRegister();
+    
+VACUUM_DT.recipeBuilder()
+    .fluidInputs(fluid('trimethylgallium_solution') * 2000)
+    .fluidOutputs(fluid('trimethylgallium') * 1000)
+    .fluidOutputs(fluid('toluene') * 1000)
+    .EUt(VA[MV])
+    .duration(1000)
+    .buildAndRegister();

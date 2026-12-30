@@ -662,8 +662,7 @@ eventManager.listen { PostMaterialEvent event ->
             'mask_set.bcd_lpic',
             'mask_set.bcd_pic',
             'mask_set.bcd_hpic',
-            'mask.substrate_ev',
-            'mask.multijunction_photovoltaic'
+            'mask.substrate_ev'
         ]
 
         def stages = ['exposed', 'developed', 'etched']
@@ -946,7 +945,7 @@ eventManager.listen { PostMaterialEvent event ->
         toadd_list.add("cell.monosilicon_photovoltaic")
 
         // Multijunction photovoltaic cells
-        registerWaferSteps("multijunction_photovoltaic", 25, [start: 1, photoresist: [21]])
+        registerWaferSteps("multijunction_photovoltaic", 22, [mask: true, start: 1, photoresist: [15, 18], liftoff: [15, 18]])
         toadd_list.add("mask.multijunction_photovoltaic")
         toadd_list.add("cell.multijunction_photovoltaic")
 
