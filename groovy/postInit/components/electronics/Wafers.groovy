@@ -18,7 +18,6 @@ mods.jei.ingredient.yeet(
     metaitem('patterned_led_wafer'),
     metaitem('etched_led_wafer'),
     metaitem('metallized_led_wafer'),
-    metaitem('wafer.silicon'),
     metaitem('wafer.phosphorus'),
     metaitem('wafer.naquadah'),
     metaitem('wafer.neutronium'),
@@ -52,11 +51,6 @@ mods.jei.ingredient.yeet(
     metaitem('plate.highly_advanced_system_on_chip'),
     metaitem('plate.nand_memory_chip'),
     metaitem('plate.nor_memory_chip'),
-    item('gregtech:meta_item_2', 2759),
-    item('gregtech:meta_item_2', 2760),
-    item('gregtech:meta_item_2', 2761),
-    item('gregtech:meta_item_2', 2762),
-    item('gregtech:meta_item_2', 2763)
 )
 
 def cutterRemovals = [

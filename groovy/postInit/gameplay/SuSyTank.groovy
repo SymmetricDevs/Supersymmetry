@@ -14,7 +14,7 @@ ASSEMBLER.recipeBuilder()
     .outputs(item('susy:susy_multiblock_casing2', 1) * 2)
     .EUt(VA[LV])
     .circuitMeta(6)
-    .duration(100)
+    .duration(50)
     .buildAndRegister()
 
 RecyclingHelper.addShaped("susy:monel_400_casing", item('susy:susy_multiblock_casing2', 1) * 2, [
