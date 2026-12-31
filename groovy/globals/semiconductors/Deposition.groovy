@@ -293,6 +293,7 @@ class Deposition {
 
         // Silicon
         "silicon": new lpcvdRecipe(['silane' : 100], ['hydrogen' : 100], ['flammable_gas' : 100], HV, 50), // LPCVD in H2 carrier gas
+        "lightly_n_doped_silicon": new lpcvdRecipe(['silane' : 100, 'diluted_phosphine' : 0.2], ['hydrogen' : 100], ['flammable_gas' : 100], HV, 50), // LPCVD in H2 carrier gas with 0.2 ppm PH3 for n- drift doping (~10^16 sites/cm^3) | WARNING: DO NOT USE FOR THIN LAYERS < 3000 nm, PHOSPHINE ROUNDS TO ZERO.
         "n_doped_silicon": new lpcvdRecipe(['silane' : 100, 'diluted_phosphine' : 2], ['hydrogen' : 100], ['flammable_gas' : 100], HV, 50), // LPCVD in H2 carrier gas with 2 ppm PH3 for n-type doping (~10^16 sites/cm^3)
         "ultra_heavily_n_doped_silicon": new lpcvdRecipe(['silane' : 100, 'diluted_phosphine' : 200], ['hydrogen' : 100], ['flammable_gas' : 100], HV, 50), // LPCVD in H2 carrier gas with 200 ppm PH3 for n++ doping (~10^18 sites/cm^3)
         "p_doped_silicon": new lpcvdRecipe(['silane' : 100, 'diluted_diborane' : 1], ['hydrogen' : 100], ['flammable_gas' : 100], HV, 50), // LPCVD in H2 carrier gas with 1 ppm B2H6 for p-type doping (~10^16 sites/cm^3)
