@@ -4606,7 +4606,6 @@ class OrganicChemistryMaterials {
                 .build()
         
         SodiumMethylcyclopentadienide = new Material.Builder(15764, SuSyUtility.susyId('sodium_methylcyclopentadienide'))
-                .liquid()
                 .components(Sodium * 1, Carbon * 6, Hydrogen * 7)
                 .color(0xD6FF8C)
                 .build()
