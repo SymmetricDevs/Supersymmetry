@@ -123,7 +123,7 @@ Etching.generateWetEtchingRecipe('wafer.signal_mosfet.step_two', 'wafer.signal_m
 // Gate oxide formation and gate polysilicon deposition
 Lithography.generateResistStrippingRecipes('wafer.signal_mosfet.step_three', 'wafer.signal_mosfet.step_four', 1, false, true)
 Deposition.generateSiliconDioxideGrowthRecipe('wafer.signal_mosfet.step_four', 'wafer.signal_mosfet.step_five', 400, false)
-Deposition.generateChemicalVaporDepositionRecipe('wafer.signal_mosfet.step_five', 'wafer.signal_mosfet.step_six', 400, 'n_doped_silicon')
+Deposition.generateChemicalVaporDepositionRecipe('wafer.signal_mosfet.step_five', 'wafer.signal_mosfet.step_six', 400, 'ultra_heavily_n_doped_silicon')
 Lithography.generatePhotolithographyRecipes('wafer.signal_mosfet.step_six', 'wafer.signal_mosfet.step_seven', 'novolac_resist', 'mask_set.signal_mosfet', true)
 Etching.generateWetEtchingRecipe('wafer.signal_mosfet.step_seven', 'wafer.signal_mosfet.step_eight', 'silicon', 450, false)
 Lithography.generateResistStrippingRecipes('wafer.signal_mosfet.step_eight', 'wafer.signal_mosfet.step_nine', 1, true)
@@ -204,7 +204,7 @@ Lithography.generateResistStrippingRecipes('wafer.vdmos.step_thirteen', 'wafer.v
 
 // Grow gate oxide and deposit gate polysilicon
 Deposition.generateSiliconDioxideGrowthRecipe('wafer.vdmos.step_fourteen', 'wafer.vdmos.step_fifteen', 400, true)
-Deposition.generateChemicalVaporDepositionRecipe('wafer.vdmos.step_fifteen', 'wafer.vdmos.step_sixteen', 500, 'n_doped_silicon', true)
+Deposition.generateChemicalVaporDepositionRecipe('wafer.vdmos.step_fifteen', 'wafer.vdmos.step_sixteen', 500, 'ultra_heavily_n_doped_silicon', true)
 Etching.generateReactiveIonEtchingRecipe('wafer.vdmos.step_sixteen', 'wafer.vdmos.step_seventeen', 'silicon', 550)
 Deposition.generateSiliconDioxideGrowthRecipe('wafer.vdmos.step_seventeen', 'wafer.vdmos.step_eighteen', 400, false)
 
