@@ -293,6 +293,7 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(1003, "electrolyte_paper")
         addItem(1004, "hot_steel_plate")
         addItem(1005, "hot_steel_rod")
+        addItem(1006, "bowl.potash")
 
         addItem(1100, "steam.piston")
         addItem(1101, "steam.motor")
