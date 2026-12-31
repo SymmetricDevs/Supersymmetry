@@ -4605,12 +4605,7 @@ class OrganicChemistryMaterials {
                 .color(0xdb7b21)
                 .build()
         
-        SodiumMethylcyclopentadienide = new Material.Builder(15764, SuSyUtility.susyId('sodium_methylcyclopentadienide'))
-                .components(Sodium * 1, Carbon * 6, Hydrogen * 7)
-                .color(0xD6FF8C)
-                .build()
-
-        SodiumMethylcyclopentadienide.setFormula('Na(MeCp)', true)
+        // FREE ID: 15764
 
         BismethylcyclopentadienylBeryllium = new Material.Builder(15765, SuSyUtility.susyId('bismethylcyclopentadienyl_beryllium'))
                 .dust().gas(new FluidBuilder().temperature(506))
