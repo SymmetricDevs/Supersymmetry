@@ -662,7 +662,8 @@ eventManager.listen { PostMaterialEvent event ->
             'mask_set.bcd_lpic',
             'mask_set.bcd_pic',
             'mask_set.bcd_hpic',
-            'mask.substrate_ev'
+            'mask.substrate_ev',
+            'mask.multijunction_photovoltaic'
         ]
 
         def stages = ['exposed', 'developed', 'etched']
@@ -945,7 +946,12 @@ eventManager.listen { PostMaterialEvent event ->
         toadd_list.add("cell.monosilicon_photovoltaic")
 
         // Multijunction photovoltaic cells
-        registerWaferSteps("multijunction_photovoltaic", 22, [mask: true, start: 1, photoresist: [15, 18], liftoff: [15, 18]])
+        // Registered by hand to keep every later wafer ID stable: the old 25-step chain took 27 slots here.
+        // The 22 steps plus five resist variants fill them; step_eighteen.deposited is appended at the end of toadd_list.
+        registerWaferSteps("multijunction_photovoltaic", 22, [start: 1])
+        ['fifteen.coated', 'fifteen.exposed', 'fifteen.deposited', 'eighteen.coated', 'eighteen.exposed'].each {
+            toadd_list.add("wafer.multijunction_photovoltaic.step_" + it)
+        }
         toadd_list.add("mask.multijunction_photovoltaic")
         toadd_list.add("cell.multijunction_photovoltaic")
 
@@ -989,6 +995,9 @@ eventManager.listen { PostMaterialEvent event ->
             bsg:         [4],
             psg:         [10]])
 
+        // Overflow from the multijunction photovoltaic chain; appended here so earlier IDs do not shift
+        toadd_list.add("wafer.multijunction_photovoltaic.step_eighteen.deposited")
+
         log.infoMC("adding " + toadd_list.size() + " wafer metaitems")
         def start = 8250
         for (name in toadd_list) {
@@ -1013,6 +1022,7 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(8987, "target.chromium")
         addItem(8988, "target.tantalum_nitride")
         addItem(8989, "target.cobalt")
+        addItem(8990, "target.gold_germanium")
 
         //Crops 9000-10000
 
