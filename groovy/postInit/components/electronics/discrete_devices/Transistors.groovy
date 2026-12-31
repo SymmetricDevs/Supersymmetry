@@ -179,7 +179,7 @@ ASSEMBLER.recipeBuilder()
 // Power SMD Si-MOSFET (Trench VDMOS)
 
 // N-doped epi layer (drift region) on top of p-doped substrate/drain
-Deposition.generateChemicalVaporDepositionRecipe('wafer.small.silicon.heavily_n_doped', 'wafer.vdmos.step_one', 80, 'n_doped_silicon')
+Deposition.generateChemicalVaporDepositionRecipe('wafer.small.silicon.heavily_n_doped', 'wafer.vdmos.step_one', 80, 'n_doped_silicon', true)
 
 // P-base formation and patterning
 Deposition.generateSiliconDioxideGrowthRecipe('wafer.vdmos.step_one', 'wafer.vdmos.step_two', 400, false)
@@ -204,7 +204,7 @@ Lithography.generateResistStrippingRecipes('wafer.vdmos.step_thirteen', 'wafer.v
 
 // Grow gate oxide and deposit gate polysilicon
 Deposition.generateSiliconDioxideGrowthRecipe('wafer.vdmos.step_fourteen', 'wafer.vdmos.step_fifteen', 400, true)
-Deposition.generateChemicalVaporDepositionRecipe('wafer.vdmos.step_fifteen', 'wafer.vdmos.step_sixteen', 120, 'n_doped_silicon')
+Deposition.generateChemicalVaporDepositionRecipe('wafer.vdmos.step_fifteen', 'wafer.vdmos.step_sixteen', 120, 'n_doped_silicon', true)
 Etching.generateReactiveIonEtchingRecipe('wafer.vdmos.step_sixteen', 'wafer.vdmos.step_seventeen', 'silicon', 100)
 Deposition.generateSiliconDioxideGrowthRecipe('wafer.vdmos.step_seventeen', 'wafer.vdmos.step_eighteen', 400, false)
 
@@ -218,8 +218,8 @@ Etching.generateWetEtchingRecipe('wafer.vdmos.step_twenty_three', 'wafer.vdmos.s
 Lithography.generateResistStrippingRecipes('wafer.vdmos.step_twenty_four', 'wafer.vdmos.step_twenty_five', 1, false, true)
 
 // Passivation layer deposition
-Deposition.generateChemicalVaporDepositionRecipe('wafer.vdmos.step_twenty_five', 'wafer.vdmos.step_twenty_six', 40, 'borophosphosilicate_glass')
-Deposition.generateChemicalVaporDepositionRecipe('wafer.vdmos.step_twenty_six', 'wafer.vdmos.step_twenty_seven', 40, 'silicon_nitride.silane')
+Deposition.generateChemicalVaporDepositionRecipe('wafer.vdmos.step_twenty_five', 'wafer.vdmos.step_twenty_six', 40, 'borophosphosilicate_glass', true)
+Deposition.generateChemicalVaporDepositionRecipe('wafer.vdmos.step_twenty_six', 'wafer.vdmos.step_twenty_seven', 40, 'silicon_nitride.silane', true)
 Lithography.generatePhotolithographyRecipes('wafer.vdmos.step_twenty_seven', 'wafer.vdmos.step_twenty_eight', 'novolac_resist', 'mask_set.vdmos', true)
 Etching.generateReactiveIonEtchingRecipe('wafer.vdmos.step_twenty_eight', 'wafer.vdmos.step_twenty_nine', 'silicon_nitride', 100)
 Etching.generateReactiveIonEtchingRecipe('wafer.vdmos.step_twenty_nine', 'wafer.vdmos.step_thirty', 'silicon_dioxide', 100)
