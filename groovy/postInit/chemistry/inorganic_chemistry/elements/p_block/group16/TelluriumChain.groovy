@@ -87,7 +87,7 @@ ZONE_REFINER.recipeBuilder()
 
 // Diethyltelluride
 
-LCR.recipeBuiilder()
+LCR.recipeBuilder()
     .inputs(ore('dustSodiumBorohydride') * 12)
     .inputs(ore('dustHighPurityTellurium'))
     .fluidInputs(fluid('sodium_hydroxide_solution') * 2000)

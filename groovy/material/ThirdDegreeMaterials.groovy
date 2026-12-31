@@ -1566,6 +1566,47 @@ class ThirdDegreeMaterials {
                 .components(Diethyltelluride, Hydrogen * 99)
                 .color(0xa1d6a9)
                 .build()
+
+        DilutedSilane = new Material.Builder(24271, SuSyUtility.susyId('diluted_silane'))
+                .gas()
+                .components(Silane, Hydrogen * 999)
+                .color(0x7b8f83)
+                .build()
+
+        DilutedPhosphine = new Material.Builder(24272, SuSyUtility.susyId('diluted_phosphine'))
+                .gas()
+                .components(Phosphine, Hydrogen * 9999)
+                .color(0x728ba8)
+                .build()
+
+        DilutedDiborane = new Material.Builder(24273, SuSyUtility.susyId('diluted_diborane'))
+                .gas()
+                .components(Diborane, Hydrogen * 9999)
+                .color(0x83a699)
+                .build()
+
+        DilutedCarbonTetrabromide = new Material.Builder(24274, SuSyUtility.susyId('diluted_carbon_tetrabromide'))
+                .gas(new FluidBuilder().temperature(368))
+                .components(CarbonTetrabromide, Hydrogen * 9)
+                .colorAverage()
+                .build()
+
+        DilutedBismethylcyclopentadienylBeryllium = new Material.Builder(24275, SuSyUtility.susyId('diluted_bismethylcyclopentadienyl_beryllium'))
+                .gas(new FluidBuilder().temperature(506))
+                .components(BismethylcyclopentadienylBeryllium, Hydrogen * 999)
+                .color(0x9fd68c)
+                .build()
+
+        SodiumMethylcyclopentadienideSolution = new Material.Builder(24276, SuSyUtility.susyId('sodium_methylcyclopentadienide_solution'))
+                .liquid()
+                .components(SodiumMethylcyclopentadienide, DiethylEther)
+                .colorAverage()
+                .build()
+
+        BismethylcyclopentadienylBerylliumSolution = new Material.Builder(24277, SuSyUtility.susyId('bismethylcyclopentadienyl_beryllium_solution'))
+                .liquid()
+                .components(BismethylcyclopentadienylBeryllium, DiethylEther * 2)
+                .colorAverage()
+                .build()
     }
 }
-11
