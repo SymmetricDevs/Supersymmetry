@@ -1,13 +1,13 @@
 name = "ArchitectureCraft: Renovated"
-filename = "architecturecraft-renovated.3.108-0.9.1.jar"
+filename = "architecturecraft-renovated.3.108-0.9.2.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "127e3a843d3efa40344646fcd0213bca84709d5d"
+hash = "3b53383357959607e80ad06498d8837744cd8f11"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9838639
+file-id = 10516255
 project-id = 1801666
