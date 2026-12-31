@@ -663,7 +663,7 @@ eventManager.listen { PostMaterialEvent event ->
             'mask_set.bcd_pic',
             'mask_set.bcd_hpic',
             'mask.substrate_ev',
-            'mask.multijunction_photovoltaic'
+            'mask_set.multijunction_photovoltaic'
         ]
 
         def stages = ['exposed', 'developed', 'etched']
@@ -952,7 +952,7 @@ eventManager.listen { PostMaterialEvent event ->
         ['fifteen.coated', 'fifteen.exposed', 'fifteen.deposited', 'eighteen.coated', 'eighteen.exposed'].each {
             toadd_list.add("wafer.multijunction_photovoltaic.step_" + it)
         }
-        toadd_list.add("mask.multijunction_photovoltaic")
+        toadd_list.add("mask_set.multijunction_photovoltaic") // listed by hand (not mask: true) to keep its original slot
         toadd_list.add("cell.multijunction_photovoltaic")
 
         // Photodiodes

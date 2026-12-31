@@ -69,11 +69,11 @@ Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovolta
 Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_twelve', 'wafer.multijunction_photovoltaic.step_thirteen', 150, 'n_doped_indium_gallium_phosphide', true) // n-doped InGaP emitter layer
 Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_thirteen', 'wafer.multijunction_photovoltaic.step_fourteen', 30, 'heavily_n_doped_aluminium_indium_phosphide', true) // n+ AlInP window layer
 Deposition.generateChemicalVaporDepositionRecipe('wafer.multijunction_photovoltaic.step_fourteen', 'wafer.multijunction_photovoltaic.step_fifteen', 350, 'ultra_heavily_n_doped_gallium_arsenide', true) // n++ GaAs sacrificial cap layer
-Lithography.generatePhotolithographyRecipes('wafer.multijunction_photovoltaic.step_fifteen', 'wafer.multijunction_photovoltaic.step_sixteen', 'novolac_liftoff_resist', 'mask.multijunction_photovoltaic', true) // Liftoff resist for metal contact patterning
+Lithography.generatePhotolithographyRecipes('wafer.multijunction_photovoltaic.step_fifteen', 'wafer.multijunction_photovoltaic.step_sixteen', 'novolac_liftoff_resist', 'mask_set.multijunction_photovoltaic', true) // Liftoff resist for metal contact patterning
 Deposition.generateSputteringRecipe('wafer.multijunction_photovoltaic.step_fifteen.exposed', 'wafer.multijunction_photovoltaic.step_fifteen.deposited', ['gold_germanium' : 50, 'nickel' : 10, 'gold' : 100]) // Sputter metal contact layer
 Lithography.generateResistStrippingRecipes('wafer.multijunction_photovoltaic.step_sixteen', 'wafer.multijunction_photovoltaic.step_seventeen', 1, false, true)
 Etching.generateWetEtchingRecipe('wafer.multijunction_photovoltaic.step_seventeen', 'wafer.multijunction_photovoltaic.step_eighteen', 'gallium_arsenide', 350, false) // Re-expose InGaP subcell for ARC deposition
-Lithography.generatePhotolithographyRecipes('wafer.multijunction_photovoltaic.step_eighteen', 'wafer.multijunction_photovoltaic.step_nineteen', 'novolac_liftoff_resist', 'mask.multijunction_photovoltaic', true) // Liftoff resist for metal contact patterning
+Lithography.generatePhotolithographyRecipes('wafer.multijunction_photovoltaic.step_eighteen', 'wafer.multijunction_photovoltaic.step_nineteen', 'novolac_liftoff_resist', 'mask_set.multijunction_photovoltaic', true) // Liftoff resist for metal contact patterning
 
 EVAPORATION_DEPOSITION.recipeBuilder() // SiO2/TiO2 ARC
     .notConsumable(metaitem('electron_gun'))
