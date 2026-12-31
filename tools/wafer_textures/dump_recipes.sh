@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs the pack's semiconductor recipe scripts against stubbed GregTech/GroovyScript APIs and dumps
-# every recipe they register (plus the helper call that produced it) to JSON for generate.py.
+# every recipe they register (plus the helper call that produced it) to JSON for generate.py and
+# tools/semiconductor_costs/chain_costs.py.
 #
 # Usage: tools/wafer_textures/dump_recipes.sh [out.json]
 # Needs java and a Groovy 4 jar (records are used in the helpers); set GROOVY_JAR / GROOVY_JSON_JAR
