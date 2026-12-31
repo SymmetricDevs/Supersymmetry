@@ -145,6 +145,7 @@ class OrganicChemistryMaterials {
                 .components(Carbon * 6, Hydrogen * 9, Oxygen * 5, Sodium * 1)
                 .color(0x7d6547)
                 .build()
+
         AlkaliCellulose.setFormula('[C6H7O2(OH)2ONa]n', true)
 
         SodiumCelluloseXanthate = new Material.Builder(15016, SuSyUtility.susyId('sodium_cellulose_xanthate'))
@@ -3298,21 +3299,21 @@ class OrganicChemistryMaterials {
 
         // FREE IDs: 15512-15513
 
-        TrimethylGallium = new Material.Builder(15514, SuSyUtility.susyId('trimethyl_gallium'))
+        Trimethylgallium = new Material.Builder(15514, SuSyUtility.susyId('trimethylgallium'))
                 .liquid()
                 .components(Gallium * 1, Carbon * 3, Hydrogen * 9)
                 .color(0xb3bab7)
                 .build()
 
-        TrimethylGallium.setFormula('Ga(CH3)3', true)
+        Trimethylgallium.setFormula('Ga(CH3)3', true)
 
-        TrimethylIndium = new Material.Builder(15515, SuSyUtility.susyId('trimethyl_indium'))
+        Trimethylindium = new Material.Builder(15515, SuSyUtility.susyId('trimethylindium'))
                 .liquid()
                 .components(Indium * 1, Carbon * 3, Hydrogen * 9)
                 .color(0x7c60d6)
                 .build()
 
-        TrimethylIndium.setFormula('In(CH3)3', true)
+        Trimethylindium.setFormula('In(CH3)3', true)
 
         OneTetralone = new Material.Builder(15516, SuSyUtility.susyId('one_tetralone'))
                 .liquid()
@@ -4381,7 +4382,7 @@ class OrganicChemistryMaterials {
         Triethylaluminium.setFormula("Al2(C2H5)6", true)
                 
         CarbonTetrabromide = new Material.Builder(8217, SuSyUtility.susyId('carbon_tetrabromide'))
-                .dust()
+                .dust().liquid(new FluidBuilder().temperature(368))
                 .components(Carbon, Bromine * 4)
                 .colorAverage()
                 .build()
@@ -4605,13 +4606,11 @@ class OrganicChemistryMaterials {
                 .build()
         
         SodiumMethylcyclopentadienide = new Material.Builder(15764, SuSyUtility.susyId('sodium_methylcyclopentadienide'))
-                .liquid()
                 .components(Sodium * 1, Carbon * 6, Hydrogen * 7)
                 .color(0xD6FF8C)
                 .build()
 
         SodiumMethylcyclopentadienide.setFormula('Na(MeCp)', true)
-
 
         BismethylcyclopentadienylBeryllium = new Material.Builder(15765, SuSyUtility.susyId('bismethylcyclopentadienyl_beryllium'))
                 .dust().gas(new FluidBuilder().temperature(506))
@@ -4643,7 +4642,79 @@ class OrganicChemistryMaterials {
 
         AbieticAcidEmulsifier.setFormula('(C20H29O2Na)(H2O)', true)
 
-        TetrakisDimethylamidoZirconium = new Material.Builder(15770, SuSyUtility.susyId('tetrakis_dimethylamido_zirconium'))
+        DodecylamineAcetate = new Material.Builder(15770, SuSyUtility.susyId('dodecylamine_acetate'))
+            .dust()
+            .components(Carbon * 14, Hydrogen * 31, Nitrogen * 1, Oxygen * 2)
+            .color(0xf0ecd8)
+            .build()
+
+        DodecylamineAcetate.setFormula('(C12H25NH3)(CH3COO)', true)
+
+        Lauronitrile = new Material.Builder(15771, SuSyUtility.susyId('lauronitrile'))
+            .liquid()
+            .components(Carbon * 12, Hydrogen * 23, Nitrogen * 1)
+            .color(0xd8d4a0)
+            .build()
+
+        Lauronitrile.setFormula('CH3(CH2)10CN', true)
+
+        Dodecylamine = new Material.Builder(15772, SuSyUtility.susyId('dodecylamine'))
+            .liquid(new FluidBuilder().basic())
+            .components(Carbon * 12, Hydrogen * 27, Nitrogen * 1)
+            .color(0xe6e2c8)
+            .build()
+
+        Dodecylamine.setFormula('CH3(CH2)11NH2', true)
+
+        EthylCellulose = new Material.Builder(15773, SuSyUtility.susyId('ethyl_cellulose'))
+                .dust()
+                .components(Carbon * 12, Hydrogen * 22, Oxygen * 5)
+                .color(0xede7c0)
+                .build()
+                
+        EthylCellulose.setFormula('[C6H7O2(OC2H6)3]n', true)
+
+        EthyleneBisStearamide = new Material.Builder(15774, SuSyUtility.susyId('ethylene_bis_stearamide'))
+                .dust()
+                .components(Carbon * 38, Hydrogen * 76, Nitrogen * 2, Oxygen * 2)
+                .color(0xcdb2d4)
+                .build()
+
+        TerpinHydrate = new Material.Builder(15775, SuSyUtility.susyId('terpin_hydrate'))
+                .dust()
+                .components(Carbon * 10, Hydrogen * 20, Oxygen * 2, Water)
+                .color(0x9b83cc)
+                .build()
+
+        TerpinHydrate.setFormula('(C10H18O2)(H2O)', true)
+
+        Terpineol = new Material.Builder(15776, SuSyUtility.susyId('terpineol'))
+                .liquid()
+                .components(Carbon * 10, Hydrogen * 18, Oxygen)
+                .color(0x7f6aa1)
+                .build()
+
+        Diethylzinc = new Material.Builder(15777, SuSyUtility.susyId('diethylzinc'))
+                .liquid()
+                .components(Carbon * 4, Hydrogen * 10, Zinc)
+                .color(0xa5a6d9)
+                .build()
+                
+        Diethyltelluride = new Material.Builder(15778, SuSyUtility.susyId('diethyltelluride'))
+                .liquid()
+                .components(Carbon * 4, Hydrogen * 10, Tellurium)
+                .color(0xa9b36d)
+                .build()
+
+        Bromoethane = new Material.Builder(15779, SuSyUtility.susyId('bromoethane'))
+                .liquid()
+                .components(Carbon * 2, Hydrogen * 5, Bromine)
+                .color(0xc9a27a)
+                .build()
+
+        Bromoethane.setFormula('C2H5Br', true)
+
+        TetrakisDimethylamidoZirconium = new Material.Builder(15780, SuSyUtility.susyId('tetrakis_dimethylamido_zirconium'))
                 .liquid(new FluidBuilder().temperature(333))
                 .components(Zirconium, Nitrogen * 4, Carbon * 8, Hydrogen * 24)
                 .color(0xc9d47a)
@@ -4651,14 +4722,13 @@ class OrganicChemistryMaterials {
 
         TetrakisDimethylamidoZirconium.setFormula('Zr(N(CH3)2)4', true)
 
-        BisDiethylaminoSilane = new Material.Builder(15771, SuSyUtility.susyId('bis_diethylamino_silane'))
+        BisDiethylaminoSilane = new Material.Builder(15781, SuSyUtility.susyId('bis_diethylamino_silane'))
                 .liquid()
                 .components(Silicon, Nitrogen * 2, Carbon * 8, Hydrogen * 22)
                 .color(0xd9b98c)
                 .build()
 
         BisDiethylaminoSilane.setFormula('SiH2(N(C2H5)2)2', true)
-
 
     }
 }

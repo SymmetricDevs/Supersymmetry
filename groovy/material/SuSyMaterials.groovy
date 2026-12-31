@@ -533,8 +533,8 @@ class SuSyMaterials {
     public static Material TelluriumSlag
     public static Material CoconutOil
     public static Material CoconutAcid
-    public static Material CocoAmine
-    public static Material CocoAmineAcetate
+    public static Material Cocoamine
+    public static Material CocoamineAcetate
     public static Material PolluciteLeach
     public static Material CaesiumRubidiumAlumMixture
     public static Material HydratedTriethyleneGlycol
@@ -876,6 +876,15 @@ class SuSyMaterials {
     public static Material WeaklyMagneticHeavyMineralTailing
     public static Material NonMagneticHeavyMineralTailing
     public static Material ZirconMonaziteConcentrate
+    public static Material Feldspar
+    public static Material GraniteSlurry
+    public static Material GraniticQuartzFeldsparSlurry
+    public static Material PegmatiteSlurry
+    public static Material PegmatiteQuartzFeldsparSlurry
+    public static Material MicaSlurry
+    public static Material QuartzSlurry
+    public static Material FeldsparSlurry
+    public static Material Coconitrile
     public static Material CalciumAluminateConcrete
     public static Material AnorthositicRegolith
     public static Material BasalticRegolith
@@ -930,7 +939,8 @@ class SuSyMaterials {
     public static Material LunarWeaklyMagnetic
     public static Material Ink
     public static Material RWGSCatalyst
-
+    public static Material BurnedGas
+    public static Material FlammableGas
 
     // Petrochem Materials
 
@@ -2103,6 +2113,7 @@ class SuSyMaterials {
     public static Material EnameledGrapheneCoatedGold
     public static Material GrapheneCoatedGold
     public static Material GoldAntimony
+    public static Material GoldGermanium
     public static Material MetalHydrideMixAnode
     public static Material SupportedVanadiumPentoxide
     public static Material RawInvestmentCastingMixture
@@ -2128,6 +2139,12 @@ class SuSyMaterials {
     public static Material AluminiumChlorideHexahydrate
     public static Material LunarRGlass
     public static Material SGlass
+    public static Material SGlassBlend
+    public static Material EGlassBlend
+    public static Material SodaLimeGlass
+    public static Material SodaLimeGlassBlend
+    public static Material PotashLimeGlassBlend
+    public static Material TelluriteGlass
     public static Material ALICE
     public static Material SilicaSulfurMix
     public static Material LunarConcrete
@@ -2792,8 +2809,8 @@ class SuSyMaterials {
     public static Material Norbornene
     public static Material PetroleumResin
     public static Material HydrogenatedPetroleumResin
-    public static Material TrimethylGallium
-    public static Material TrimethylIndium
+    public static Material Trimethylgallium
+    public static Material Trimethylindium
     public static Material DiallyldimethylammoniumChloride
     public static Material Bromobenzene
     public static Material Triethylaluminium
@@ -2833,6 +2850,16 @@ class SuSyMaterials {
     public static Material AbieticAcidEmulsifier
     public static Material TetrakisDimethylamidoZirconium
     public static Material BisDiethylaminoSilane
+    public static Material DodecylamineAcetate
+    public static Material Lauronitrile
+    public static Material Dodecylamine
+    public static Material EthylCellulose
+    public static Material EthyleneBisStearamide
+    public static Material TerpinHydrate
+    public static Material Terpineol
+    public static Material Diethylzinc
+    public static Material Diethyltelluride
+    public static Material Bromoethane
 
     // Third Degree Materials
 
@@ -3067,8 +3094,8 @@ class SuSyMaterials {
     public static Material IsopreneSolution
     public static Material DiethylammoniumChlorideSolution
     public static Material PetroleumResinSolution
-    public static Material TrimethylGalliumSolution
-    public static Material TrimethylIndiumSolution
+    public static Material TrimethylgalliumSolution
+    public static Material TrimethylindiumSolution
     public static Material DiallyldimethylammoniumChlorideSolution
     public static Material PolydiallyldimethylammoniumChlorideSolution
     public static Material NafionDispersion
@@ -3091,6 +3118,20 @@ class SuSyMaterials {
     public static Material MoSiSlurry
     public static Material MoSiPrecursor
     public static Material ImpureOxalicAcidSolution
+    public static Material CrudeTerpineol
+    public static Material EthylCelluloseSuspension
+    public static Material EthylCelluloseWaste
+    public static Material NeutralizedEthylCelluloseSuspension
+    public static Material CrudeDiethylzinc
+    public static Material DilutedDiethylzinc
+    public static Material DilutedDiethyltelluride
+    public static Material DilutedSilane
+    public static Material DilutedPhosphine
+    public static Material DilutedDiborane
+    public static Material DilutedCarbonTetrabromide
+    public static Material DilutedBismethylcyclopentadienylBeryllium
+    public static Material SodiumMethylcyclopentadienideSolution
+    public static Material BismethylcyclopentadienylBerylliumSolution
 
     // Thermodynamics Materials
 

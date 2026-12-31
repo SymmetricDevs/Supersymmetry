@@ -150,7 +150,7 @@ def generateCMOSFabrication(String componentName) {
     // Dummy gate formation
     Etching.generateWetEtchingRecipe('wafer.' + componentName + '.step_eighteen', 'wafer.' + componentName + '.step_nineteen', 'silicon_dioxide', 400, false) // Remove protective oxide layer to expose silicon surface for gate formation
     Deposition.generateSiliconDioxideGrowthRecipe('wafer.' + componentName + '.step_nineteen', 'wafer.' + componentName + '.step_twenty', 400, false) // Grow SiO2 interfacial layer for HfO2
-    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_twenty', 'wafer.' + componentName + '.step_twenty_one', 0.1, 'hafnium_dioxide') // Gate oxide deposition
+    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_twenty', 'wafer.' + componentName + '.step_twenty_one', 2, 'hafnium_dioxide') // Gate oxide deposition
     Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_twenty_one', 'wafer.' + componentName + '.step_twenty_two', 120, 'silicon') // Grow dummy gate
     Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_twenty_two', 'wafer.' + componentName + '.step_twenty_three', 40, 'silicon_nitride.silane') // Hard mask layer for dummy gate
     Lithography.generatePhotolithographyRecipes('wafer.' + componentName + '.step_twenty_three', 'wafer.' + componentName + '.step_twenty_four', 'methacrylate_resist_trilayer', 'mask_set.' + componentName, true) // Define gate pattern
@@ -202,22 +202,22 @@ def generateCMOSFabrication(String componentName) {
     Mechanicals.generateChemicalMechanicalPolishingRecipe('wafer.' + componentName + '.step_fifty_five', 'wafer.' + componentName + '.step_fifty_six', 'basic_cmp_slurry', 400, HV) // CMP to planarize down to dummy gate hardmask
     Etching.generateWetEtchingRecipe('wafer.' + componentName + '.step_fifty_six', 'wafer.' + componentName + '.step_fifty_seven', 'silicon_nitride', 400, false) // Etch hardmask
     Etching.generateWetEtchingRecipe('wafer.' + componentName + '.step_fifty_seven', 'wafer.' + componentName + '.step_fifty_eight', 'silicon', 400, true) // TMAH etch of dummy gate
-    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_fifty_eight', 'wafer.' + componentName + '.step_fifty_nine', 0.1, 'titanium_nitride') // Deposit PMOS workfunction metal
+    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_fifty_eight', 'wafer.' + componentName + '.step_fifty_nine', 2, 'titanium_nitride') // Deposit PMOS workfunction metal
     Lithography.generatePhotolithographyRecipes('wafer.' + componentName + '.step_fifty_nine', 'wafer.' + componentName + '.step_sixty', 'methacrylate_resist_trilayer', 'mask_set.' + componentName, true) // Mask PMOS areas to implant NMOS workfunction metal
     Etching.generateWetEtchingRecipe('wafer.' + componentName + '.step_sixty', 'wafer.' + componentName + '.step_sixty_one', 'titanium_nitride', 400, false) // Etch titanium nitride from PMOS areas
     Lithography.generateSOCStrippingRecipes('wafer.' + componentName + '.step_sixty_one', 'wafer.' + componentName + '.step_sixty_two', 1, true)
-    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_sixty_two', 'wafer.' + componentName + '.step_sixty_three', 0.1, 'titanium_aluminide') // Deposit PMOS/NMOS workfunction metal
+    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_sixty_two', 'wafer.' + componentName + '.step_sixty_three', 4, 'titanium_aluminide') // Deposit PMOS/NMOS workfunction metal
     Deposition.generateSputteringRecipe('wafer.' + componentName + '.step_sixty_three', 'wafer.' + componentName + '.step_sixty_four', 400, 'aluminium') // Deposit aluminium gate fill
     Mechanicals.generateChemicalMechanicalPolishingRecipe('wafer.' + componentName + '.step_sixty_four', 'wafer.' + componentName + '.step_sixty_five', 'basic_cmp_slurry', 400, HV) // CMP to planarize down to gate level
     
     // ILD0/Plug formation
     Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_sixty_five', 'wafer.' + componentName + '.step_sixty_six', 80, 'silicon_nitride.silane') // Deposit etch stop layer
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_sixty_six', 'wafer.' + componentName + '.step_sixty_seven', 80, 'borophosphosilicate_glass') // Deposit interlayer dielectric
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_sixty_six', 'wafer.' + componentName + '.step_sixty_seven', 500, 'borophosphosilicate_glass') // Deposit interlayer dielectric
     Lithography.generatePhotolithographyRecipes('wafer.' + componentName + '.step_sixty_seven', 'wafer.' + componentName + '.step_sixty_eight', 'methacrylate_resist_trilayer', 'mask_set.' + componentName, true) // Define plug pattern
-    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_sixty_eight', 'wafer.' + componentName + '.step_sixty_nine', 'borophosphosilicate_glass', 400) // CH3F
+    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_sixty_eight', 'wafer.' + componentName + '.step_sixty_nine', 'borophosphosilicate_glass', 550) // CH3F
     Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_sixty_nine', 'wafer.' + componentName + '.step_seventy', 'silicon_nitride', 400) // CH3F
     Lithography.generateSOCStrippingRecipes('wafer.' + componentName + '.step_seventy', 'wafer.' + componentName + '.step_seventy_one', 1, false)
-    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_seventy_one', 'wafer.' + componentName + '.step_seventy_two', 0.1, 'titanium_nitride') // Barrier layer deposition for tungsten plugs
+    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_seventy_one', 'wafer.' + componentName + '.step_seventy_two', 5, 'titanium_nitride') // Barrier layer deposition for tungsten plugs
     Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_seventy_two', 'wafer.' + componentName + '.step_seventy_three', 160, 'tungsten') // Tungsten hexafluoride plug fill
     Mechanicals.generateChemicalMechanicalPolishingRecipe('wafer.' + componentName + '.step_seventy_three', 'wafer.' + componentName + '.step_seventy_four', 'oxidative_cmp_slurry', 400, HV) // CMP to planarize down to ILD level
 
@@ -239,7 +239,7 @@ generateCMOSFabrication('cmos_phy')
 
 // N+ buried layer (NBL) plus epitaxial P- layer for isolation of high voltage devices
 Doping.generateIonImplantationRecipes('wafer.silicon.p_doped', 'wafer.bcd_base.step_one', 400, 'purified_antimony_trioxide')
-Deposition.generateChemicalVaporDepositionRecipe('wafer.bcd_base.step_one', 'wafer.bcd_base.step_two', 40, 'p_doped_silicon')
+Deposition.generateChemicalVaporDepositionRecipe('wafer.bcd_base.step_one', 'wafer.bcd_base.step_two', 3000, 'p_doped_silicon')
 
 // FEOL
 
@@ -307,7 +307,7 @@ Etching.generateWetEtchingRecipe('wafer.bcd_base.step_forty_four', 'wafer.bcd_ba
 Lithography.generateResistStrippingRecipes('wafer.bcd_base.step_forty_five', 'wafer.bcd_base.step_forty_six', 1, false)
 
 // Polysilicon gate formation
-Deposition.generateChemicalVaporDepositionRecipe('wafer.bcd_base.step_forty_six', 'wafer.bcd_base.step_forty_seven', 120, 'silicon') // Polysilicon gate deposition
+Deposition.generateChemicalVaporDepositionRecipe('wafer.bcd_base.step_forty_six', 'wafer.bcd_base.step_forty_seven', 200, 'silicon') // Polysilicon gate deposition
 Lithography.generatePhotolithographyRecipes('wafer.bcd_base.step_forty_seven', 'wafer.bcd_base.step_forty_eight', 'polyhydroxystyrene_resist', 'mask_set.bcd_base', true) // Define gate pattern for all devices
 Etching.generateReactiveIonEtchingRecipe('wafer.bcd_base.step_forty_eight', 'wafer.bcd_base.step_forty_nine', 'silicon', 400) // Etch polysilicon gates
 Lithography.generateResistStrippingRecipes('wafer.bcd_base.step_forty_nine', 'wafer.bcd_base.step_fifty', 1, true)
@@ -339,7 +339,7 @@ Etching.generateWetEtchingRecipe('wafer.bcd_base.step_sixty_six', 'wafer.bcd_bas
 Deposition.generateSinteringRecipe('wafer.bcd_base.step_sixty_seven', 'wafer.bcd_base.step_sixty_eight', 400, HV) // High temperature anneal to transform Co2Si/CoSi into low resistivity CoSi2
 
 // Polysilicon resistor formation
-Deposition.generateChemicalVaporDepositionRecipe('wafer.bcd_base.step_sixty_eight', 'wafer.bcd_base.step_sixty_nine', 12, 'silicon') // Polysilicon resistor deposition
+Deposition.generateChemicalVaporDepositionRecipe('wafer.bcd_base.step_sixty_eight', 'wafer.bcd_base.step_sixty_nine', 100, 'silicon') // Polysilicon resistor deposition
 Doping.generateIonImplantationRecipes('wafer.bcd_base.step_sixty_nine', 'wafer.bcd_base.step_seventy', 100, 'phosphine') // Lightly n-dope polysilicon resistor for low resistance
 Lithography.generatePhotolithographyRecipes('wafer.bcd_base.step_seventy', 'wafer.bcd_base.step_seventy_one', 'polyhydroxystyrene_resist', 'mask_set.bcd_base', true) // Define polysilicon resistor pattern
 Etching.generateReactiveIonEtchingRecipe('wafer.bcd_base.step_seventy_one', 'wafer.bcd_base.step_seventy_two', 'silicon', 400) // Etch polysilicon resistors
@@ -347,12 +347,12 @@ Lithography.generateResistStrippingRecipes('wafer.bcd_base.step_seventy_two', 'w
 
 // ILD0/Plug formation
 Deposition.generateChemicalVaporDepositionRecipe('wafer.bcd_base.step_seventy_three', 'wafer.bcd_base.step_seventy_four', 80, 'silicon_nitride.silane') // Deposit etch stop layer
-Deposition.generateChemicalVaporDepositionRecipe('wafer.bcd_base.step_seventy_four', 'wafer.bcd_base.step_seventy_five', 80, 'borophosphosilicate_glass') // Deposit interlayer dielectric
+Deposition.generateChemicalVaporDepositionRecipe('wafer.bcd_base.step_seventy_four', 'wafer.bcd_base.step_seventy_five', 500, 'borophosphosilicate_glass') // Deposit interlayer dielectric
 Lithography.generatePhotolithographyRecipes('wafer.bcd_base.step_seventy_five', 'wafer.bcd_base.step_seventy_six', 'polyhydroxystyrene_resist', 'mask_set.bcd_base', true) // Define plug pattern
-Etching.generateReactiveIonEtchingRecipe('wafer.bcd_base.step_seventy_six', 'wafer.bcd_base.step_seventy_seven', 'borophosphosilicate_glass', 400) // CH3F
+Etching.generateReactiveIonEtchingRecipe('wafer.bcd_base.step_seventy_six', 'wafer.bcd_base.step_seventy_seven', 'borophosphosilicate_glass', 550) // CH3F
 Etching.generateReactiveIonEtchingRecipe('wafer.bcd_base.step_seventy_seven', 'wafer.bcd_base.step_seventy_eight', 'silicon_nitride', 400) // CH3F
 Lithography.generateResistStrippingRecipes('wafer.bcd_base.step_seventy_eight', 'wafer.bcd_base.step_seventy_nine', 1, true)
-Deposition.generateAtomicLayerDepositionRecipe('wafer.bcd_base.step_seventy_nine', 'wafer.bcd_base.step_eighty', 0.1, 'titanium_nitride') // Barrier layer deposition for tungsten plugs
+Deposition.generateAtomicLayerDepositionRecipe('wafer.bcd_base.step_seventy_nine', 'wafer.bcd_base.step_eighty', 5, 'titanium_nitride') // Barrier layer deposition for tungsten plugs
 Deposition.generateChemicalVaporDepositionRecipe('wafer.bcd_base.step_eighty', 'wafer.bcd_base.step_eighty_one', 160, 'tungsten') // Tungsten hexafluoride plug fill
 Mechanicals.generateChemicalMechanicalPolishingRecipe('wafer.bcd_base.step_eighty_one', 'wafer.bcd_base.step_eighty_two', 'oxidative_cmp_slurry', 400, HV) // CMP to planarize down to ILD level
 
