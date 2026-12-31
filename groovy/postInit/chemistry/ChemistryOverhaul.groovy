@@ -385,12 +385,6 @@ CENTRIFUGE.recipeBuilder()
     .duration(60)
     .buildAndRegister()
 
-CENTRIFUGE.recipeBuilder()
-    .inputs(ore('dustQuartzSand'))
-    .outputs(metaitem('dustSiliconDioxide') * 3)
-    .duration(60)
-    .buildAndRegister()
-
 // Antimony trifluoride
 
 BR.recipeBuilder()
