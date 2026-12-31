@@ -24,9 +24,9 @@ MIXER.recipeBuilder()
 
 UV_LIGHT_BOX.recipeBuilder()
     .inputs(metaitem('mesh.stainless_steel'))
-    .notConsumable(metaitem('stencil.solar_panel'))
+    .notConsumable(metaitem('stencil.monosilicon_photovoltaic'))
     .fluidInputs(fluid('acrylate_resist_mixture') * 50)
-    .outputs(metaitem('screen_printing.pattern.solar_panel'))
+    .outputs(metaitem('screen_printing.pattern.monosilicon_photovoltaic'))
     .duration(200)
     .EUt(VA[HV])
     .buildAndRegister()
@@ -38,7 +38,7 @@ Doping.generateDriveInRecipe('wafer.monosilicon_photovoltaic.step_two', 'wafer.m
 Deposition.generateChemicalVaporDepositionRecipe('wafer.monosilicon_photovoltaic.step_three', 'wafer.monosilicon_photovoltaic.step_four', 80, 'silicon_nitride.silane')
 
 SCREEN_PRINTING.recipeBuilder()
-    .notConsumable(metaitem('screen_printing.pattern.solar_panel'))
+    .notConsumable(metaitem('screen_printing.pattern.monosilicon_photovoltaic'))
     .inputs(metaitem('wafer.monosilicon_photovoltaic.step_four'))
     .fluidInputs(fluid('fire_through_dielectric_paste') * 10)
     .outputs(metaitem('wafer.monosilicon_photovoltaic.step_five'))
@@ -48,8 +48,8 @@ SCREEN_PRINTING.recipeBuilder()
     .buildAndRegister()
 
 Deposition.generateSinteringRecipe('wafer.monosilicon_photovoltaic.step_five', 'wafer.monosilicon_photovoltaic.step_six', 200, MV)
-Deposition.generateSputteringRecipe('wafer.monosilicon_photovoltaic.step_six', 'wafer.nmos_dram.step_seven', [ 'aluminium' : 396, 'silicon' : 4 ])
-Deposition.generateSinteringRecipe('wafer.nmos_dram.step_seven', 'wafer.monosilicon_photovoltaic.step_eight', 100, MV)
+Deposition.generateSputteringRecipe('wafer.monosilicon_photovoltaic.step_six', 'wafer.monosilicon_photovoltaic.step_seven', [ 'aluminium' : 396, 'silicon' : 4 ])
+Deposition.generateSinteringRecipe('wafer.monosilicon_photovoltaic.step_seven', 'wafer.monosilicon_photovoltaic.step_eight', 100, MV)
 Packaging.generateDicingRecipe('wafer.monosilicon_photovoltaic.step_eight', 'cell.monosilicon_photovoltaic', 1, 80, MV)
 
 // Multijunction Ge/GaAs/InGaP, n on p subcells.

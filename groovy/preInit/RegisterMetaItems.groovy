@@ -478,6 +478,8 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(2876, "component.resistor.metal_film")
         addItem(2877, "component.photodiode")
 
+        addItem(2878, "screen_printing.pattern.monosilicon_photovoltaic")
+
         // circuit overhaul dies 2950 - 3000
         addItem(2954, "die.diode.alloy")
         addItem(2955, "die.diode.planar")
@@ -622,9 +624,6 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(5017, "stencil.bjt_ulpic")
         addItem(5018, "stencil.bjt_lpic")
         addItem(5019, "stencil.bjt_pic")
-
-
-
         addItem(5020, "mask.blank")
         addItem(5021, "stencil.photodiode")
         addItem(5022, "stencil.diode.planar")
@@ -856,6 +855,7 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(7516, "boule.germanium.n_doped")
         addItem(7517, "boule.gallium_arsenide.n_doped")
         addItem(7518, "boule.indium_phosphide")
+        addItem(7519, "boule.germanium.p_doped")
 
         //Wafers 8000-9000
         /*
@@ -906,6 +906,9 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(8040, "wafer.gallium_arsenide.n_doped")
         addItem(8041, "wafer.gallium_arsenide.n_doped.polished")
         addItem(8042, "wafer.gallium_arsenide.n_doped.raw")
+        addItem(8043, "wafer.germanium.p_doped")
+        addItem(8044, "wafer.germanium.p_doped.polished")
+        addItem(8045, "wafer.germanium.p_doped.raw")
 
         addItem(8043, "wafer.nmos.step_one") // the suffering begins
         // its cmos time baby
