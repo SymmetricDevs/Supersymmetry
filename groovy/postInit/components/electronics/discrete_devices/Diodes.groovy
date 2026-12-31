@@ -130,28 +130,30 @@ ASSEMBLER.recipeBuilder()
     .cleanroom(CleanroomType.CLEANROOM)
     .buildAndRegister();
 
-// Planar power diodes (mesa diodes w/ drift layer)
+// Mesa power diodes (p+/n-/n+ PiN). The float-zone n- wafer itself is the drift region.
 
-// Deposit drift layer and dope p-side
-Deposition.generateChemicalVaporDepositionRecipe('wafer.small.silicon.n_doped', 'wafer.diode.drift.step_one', 40, 'phosphosilicate_glass', true)
+// Backside n+ cathode (shared by power + Schottky diodes)
+Doping.generateIonImplantationRecipes('wafer.small.silicon.n_doped', 'wafer.diode.drift.step_one', 400, 'phosphine')
+
+// Front p+ anode, then co-drive both implants before any metal goes on
 Doping.generateIonImplantationRecipes('wafer.diode.drift.step_one', 'wafer.diode.power.step_two', 1200, 'boron_trifluoride')
+Doping.generateDriveInRecipe('wafer.diode.power.step_two', 'wafer.diode.power.step_three', 400)
 
-// Mask mesa/contact and etch
-Deposition.generateChemicalVaporDepositionRecipe('wafer.diode.power.step_two', 'wafer.diode.power.step_three', 100, 'silicon_nitride.silane', true)
-Lithography.generatePhotolithographyRecipes('wafer.diode.power.step_three', 'wafer.diode.power.step_four', 'novolac_resist', 'mask_set.diode.power', true)
-Etching.generateWetEtchingRecipe('wafer.diode.power.step_four', 'wafer.diode.power.step_five', 'silicon_nitride', 400, false)
-Lithography.generateResistStrippingRecipes('wafer.diode.power.step_five', 'wafer.diode.power.step_six', 1, false, true)
-Etching.generateWetEtchingRecipe('wafer.diode.power.step_six', 'wafer.diode.power.step_seven', 'silicon', 400, false)
+// Mask mesa/contact and etch through the p+/n- junction
+Deposition.generateChemicalVaporDepositionRecipe('wafer.diode.power.step_three', 'wafer.diode.power.step_four', 100, 'silicon_nitride.silane', true)
+Lithography.generatePhotolithographyRecipes('wafer.diode.power.step_four', 'wafer.diode.power.step_five', 'novolac_resist', 'mask_set.diode.power', true)
+Etching.generateWetEtchingRecipe('wafer.diode.power.step_five', 'wafer.diode.power.step_six', 'silicon_nitride', 400, false)
+Lithography.generateResistStrippingRecipes('wafer.diode.power.step_six', 'wafer.diode.power.step_seven', 1, false, true)
+Etching.generateWetEtchingRecipe('wafer.diode.power.step_seven', 'wafer.diode.power.step_eight', 'silicon', 3000, false)
 
-// Grow passivation oxide
-Deposition.generateSiliconDioxideGrowthRecipe('wafer.diode.power.step_seven', 'wafer.diode.power.step_eight', 400, true)
+// Grow passivation oxide on the mesa sidewalls
+Deposition.generateSiliconDioxideGrowthRecipe('wafer.diode.power.step_eight', 'wafer.diode.power.step_nine', 400, true)
 
-// Metallization
-Etching.generateWetEtchingRecipe('wafer.diode.power.step_eight', 'wafer.diode.power.step_nine', 'silicon_nitride', 400, false)
-Lithography.generatePhotolithographyRecipes('wafer.diode.power.step_nine', 'wafer.diode.power.step_ten', 'novolac_liftoff_resist', 'mask_set.diode.power', true)
-Deposition.generateSputteringRecipe('wafer.diode.power.step_nine.exposed', 'wafer.diode.power.step_nine.deposited', [ 'titanium' : 200, 'nickel' : 400, 'silver' : 200 ])
-Lithography.generateResistStrippingRecipes('wafer.diode.power.step_ten', 'wafer.diode.power.step_eleven', 1, false, true)
-Mechanicals.generateBackgrindingRecipe('wafer.diode.power.step_eleven', 'wafer.diode.power.step_twelve', 400, HV)
+// Metallization (no backgrind: it would remove the n+ cathode)
+Etching.generateWetEtchingRecipe('wafer.diode.power.step_nine', 'wafer.diode.power.step_ten', 'silicon_nitride', 400, false)
+Lithography.generatePhotolithographyRecipes('wafer.diode.power.step_ten', 'wafer.diode.power.step_eleven', 'novolac_liftoff_resist', 'mask_set.diode.power', true)
+Deposition.generateSputteringRecipe('wafer.diode.power.step_ten.exposed', 'wafer.diode.power.step_ten.deposited', [ 'titanium' : 200, 'nickel' : 400, 'silver' : 200 ])
+Lithography.generateResistStrippingRecipes('wafer.diode.power.step_eleven', 'wafer.diode.power.step_twelve', 1, false, true)
 Deposition.generateSputteringRecipe('wafer.diode.power.step_twelve', 'wafer.diode.power.step_thirteen', [ 'titanium' : 200, 'nickel' : 400, 'silver' : 200 ])
 Deposition.generateSinteringRecipe('wafer.diode.power.step_thirteen', 'wafer.diode.power.step_fourteen', 400, HV)
 Packaging.generateDicingRecipe('wafer.diode.power.step_fourteen', 'die.diode.power', 4, 400, HV)
@@ -167,26 +169,26 @@ ASSEMBLER.recipeBuilder()
     .cleanroom(CleanroomType.CLEANROOM)
     .buildAndRegister();
 
-// Schottky diodes (HV)
+// Schottky diodes (HV), on the float-zone n- drift wafer with backside n+ cathode
 
-// n- epi layer, p+ guard ring
+// p+ guard ring, then drive in (also activates the backside n+)
 Lithography.generatePhotolithographyRecipes('wafer.diode.drift.step_one', 'wafer.diode.schottky.step_two', 'novolac_resist', 'mask_set.diode.schottky', true)
 Doping.generateIonImplantationRecipes('wafer.diode.schottky.step_two', 'wafer.diode.schottky.step_three', 100, 'boron_trifluoride')
 Lithography.generateResistStrippingRecipes('wafer.diode.schottky.step_three', 'wafer.diode.schottky.step_four', 1, false, true)
+Doping.generateDriveInRecipe('wafer.diode.schottky.step_four', 'wafer.diode.schottky.step_five', 400)
 
-// Deposit passivation oxide
-Deposition.generateChemicalVaporDepositionRecipe('wafer.diode.schottky.step_four', 'wafer.diode.schottky.step_five', 500, 'silicon_dioxide.silane', true)
-Lithography.generatePhotolithographyRecipes('wafer.diode.schottky.step_five', 'wafer.diode.schottky.step_six', 'novolac_resist', 'mask_set.diode.schottky', true)
-Etching.generateWetEtchingRecipe('wafer.diode.schottky.step_six', 'wafer.diode.schottky.step_seven', 'silicon_dioxide', 550, false)
-Lithography.generateResistStrippingRecipes('wafer.diode.schottky.step_seven', 'wafer.diode.schottky.step_eight', 1, false, true)
+// Deposit passivation oxide and open the contact window
+Deposition.generateChemicalVaporDepositionRecipe('wafer.diode.schottky.step_five', 'wafer.diode.schottky.step_six', 500, 'silicon_dioxide.silane', true)
+Lithography.generatePhotolithographyRecipes('wafer.diode.schottky.step_six', 'wafer.diode.schottky.step_seven', 'novolac_resist', 'mask_set.diode.schottky', true)
+Etching.generateWetEtchingRecipe('wafer.diode.schottky.step_seven', 'wafer.diode.schottky.step_eight', 'silicon_dioxide', 550, false)
+Lithography.generateResistStrippingRecipes('wafer.diode.schottky.step_eight', 'wafer.diode.schottky.step_nine', 1, false, true)
 
 // Anode metallization with titanium for Schottky barrier
-Lithography.generatePhotolithographyRecipes('wafer.diode.schottky.step_eight', 'wafer.diode.schottky.step_nine', 'novolac_liftoff_resist', 'mask_set.diode.schottky', false)
-Deposition.generateSputteringRecipe('wafer.diode.schottky.step_eight.exposed', 'wafer.diode.schottky.step_eight.deposited', ['titanium': 200, 'nickel' : 400, 'silver' : 200])
-Lithography.generateResistStrippingRecipes('wafer.diode.schottky.step_nine', 'wafer.diode.schottky.step_ten', 1, false, true)
+Lithography.generatePhotolithographyRecipes('wafer.diode.schottky.step_nine', 'wafer.diode.schottky.step_ten', 'novolac_liftoff_resist', 'mask_set.diode.schottky', false)
+Deposition.generateSputteringRecipe('wafer.diode.schottky.step_nine.exposed', 'wafer.diode.schottky.step_nine.deposited', ['titanium': 200, 'nickel' : 400, 'silver' : 200])
+Lithography.generateResistStrippingRecipes('wafer.diode.schottky.step_ten', 'wafer.diode.schottky.step_eleven', 1, false, true)
 
-// Cathode metallization
-Mechanicals.generateBackgrindingRecipe('wafer.diode.schottky.step_ten', 'wafer.diode.schottky.step_eleven', 400, HV)
+// Cathode metallization (no backgrind: it would remove the n+ cathode)
 Deposition.generateSputteringRecipe('wafer.diode.schottky.step_eleven', 'wafer.diode.schottky.step_twelve', [ 'titanium' : 200, 'nickel' : 400, 'silver' : 200 ])
 Deposition.generateSinteringRecipe('wafer.diode.schottky.step_twelve', 'wafer.diode.schottky.step_thirteen', 400, HV)
 Packaging.generateDicingRecipe('wafer.diode.schottky.step_thirteen', 'die.diode.schottky', 32, 400, HV)
