@@ -1599,9 +1599,11 @@ class ThirdDegreeMaterials {
 
         SodiumMethylcyclopentadienideSolution = new Material.Builder(24276, SuSyUtility.susyId('sodium_methylcyclopentadienide_solution'))
                 .liquid()
-                .components(SodiumMethylcyclopentadienide, DiethylEther)
+                .components(Sodium * 1, Carbon * 6, Hydrogen * 7, DiethylEther)
                 .colorAverage()
                 .build()
+
+        SodiumMethylcyclopentadienideSolution.setFormula('(C6H7Na)(C4H10O)', true)
 
         BismethylcyclopentadienylBerylliumSolution = new Material.Builder(24277, SuSyUtility.susyId('bismethylcyclopentadienyl_beryllium_solution'))
                 .liquid()

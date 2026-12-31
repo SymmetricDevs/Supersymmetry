@@ -3994,9 +3994,8 @@ class UnknownCompositionMaterials {
                 .build()
 
         BurnedGas = new Material.Builder(4835, SuSyUtility.susyId('burned_gas'))
-                .gas()
+                .gas(new FluidBuilder().acidic())
                 .color(0x8b4513)
-                .flags(ACIDIC)
                 .build()
 
         FlammableGas = new Material.Builder(4836, SuSyUtility.susyId('flammable_gas'))
