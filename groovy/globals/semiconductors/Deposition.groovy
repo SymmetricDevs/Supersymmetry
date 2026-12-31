@@ -393,10 +393,10 @@ class Deposition {
     public static final aldRecipes = [
         "titanium_nitride": new aldRecipe(['titanium_tetrachloride' : 3, 'ammonia' : 4], ['nitrogen' : 60], ['corrosive_gas' : 60], EV, 10), // ALD via TiCl4 and NH3 reaction
         "titanium_aluminide": new aldRecipe(['titanium_tetrachloride' : 5, 'trimethylaluminium' : 5], ['nitrogen' : 50], ['corrosive_gas' : 50], EV, 10), // ALD via TiCl4 and TMA reaction
-        "hafnium_dioxide" : new aldRecipe(['tetrakis_dimethylamido_hafnium' : 5, 'water' : 10], ['nitrogen' : 50], ['corrosive_gas' : 50], EV, 10) // ALD via Hf(NMe2)4 and H2O reaction
-        "silicon_nitride": new aldRecipe(['bis_diethylamino_silane' : 3, 'ammonia' : 4], ['diethylamine' : 6, 'hydrogen' : 6], ['nitrogen' : 48], EV, 200, 12, 0.003), // ALD via H2Si(NEt2)2 and NH3 reaction
-        "zirconia": new aldRecipe(['tetrakis_dimethylamido_zirconium' : 5, 'ozone' : 20], ['waste_gas' : 60], ['nitrogen' : 50], EV, 200, 12, 0.003), // ALD via Zr(NMe2)4 and O3 reaction
-        "alumina": new aldRecipe(['trimethylaluminium' : 10, 'ozone' : 15], ['waste_gas' : 40], ['nitrogen' : 50], EV, 200, 12, 0.003) // ALD via TMA and O3 reaction
+        "hafnium_dioxide" : new aldRecipe(['tetrakis_dimethylamido_hafnium' : 5, 'water' : 10], ['nitrogen' : 50], ['corrosive_gas' : 50], EV, 10), // ALD via Hf(NMe2)4 and H2O reaction
+        "silicon_nitride": new aldRecipe(['bis_diethylamino_silane' : 3, 'ammonia' : 4], ['nitrogen' : 50], ['flammable_gas' : 50], EV, 10), // ALD via H2Si(NEt2)2 and NH3 reaction
+        "zirconia": new aldRecipe(['tetrakis_dimethylamido_zirconium' : 5, 'ozone' : 20], ['nitrogen' : 50], ['corrosive_gas' : 50], EV, 10), // ALD via Zr(NMe2)4 and O3 reaction
+        "alumina": new aldRecipe(['trimethylaluminium' : 10, 'ozone' : 15], ['nitrogen' : 50], ['corrosive_gas' : 50], EV, 10) // ALD via TMA and O3 reaction
     ]
 
     // ALD
