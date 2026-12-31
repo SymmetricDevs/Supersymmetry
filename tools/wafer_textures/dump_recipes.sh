@@ -26,10 +26,10 @@ CP="$GROOVY_JAR:$GROOVY_JSON_JAR"
 rm -rf "$BUILD/src" "$BUILD/classes"
 mkdir -p "$BUILD/src/globals/semiconductors" "$BUILD/src/prePostInit" "$BUILD/classes"
 cp -r "$HERE/harness/src/." "$BUILD/src/"
-cp "$REPO/groovy/prePostInit/Recipemaps.groovy" "$BUILD/src/prePostInit/"
+cp "$REPO/groovy/prePostInit/Recipemaps.groovy" "$REPO/groovy/prePostInit/TieredItems.groovy" "$BUILD/src/prePostInit/"
 cp "$REPO"/groovy/globals/semiconductors/*.groovy "$BUILD/src/globals/semiconductors/"
 # Route metaitem()/fluid()/recipemap()/log through the recording stubs
-for f in "$BUILD/src/prePostInit/Recipemaps.groovy" "$BUILD"/src/globals/semiconductors/*.groovy; do
+for f in "$BUILD"/src/prePostInit/*.groovy "$BUILD"/src/globals/semiconductors/*.groovy; do
     sed -i '0,/^package .*/s//&\nimport static Stubs.*/' "$f"
     sed -i '/^import globals.Globals/d' "$f"
 done
@@ -46,10 +46,8 @@ SCRIPTS=(
     components/electronics/discrete_devices/Diodes.groovy
     components/electronics/discrete_devices/DiscreteDevices.groovy
     components/electronics/discrete_devices/Resistors.groovy
-    components/electronics/discrete_devices/SMTComponents.groovy
     components/electronics/discrete_devices/Transistors.groovy
     components/electronics/discrete_devices/Capacitors.groovy
-    chemistry/electronic_chemicals/EtchablesChain.groovy
     chemistry/inorganic_chemistry/GemChain.groovy
 )
 mkdir -p "$(dirname "$OUT")"
