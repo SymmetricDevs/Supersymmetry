@@ -1494,27 +1494,9 @@ class SecondDegreeMaterials {
                 .iconSet(DULL)
                 .build()
 
-        DilutedSilane = New Material.Builder(132, SuSyUtility.susyId('diluted_'))
-                .gas()
-                .components(Silane, Hydrogen * 999)
-                .color(0x7b8f83)
-                .build()
-
-        DilutedPhosphine = New Material.Builder(132, SuSyUtility.susyId('diluted_'))
-                .gas()
-                .components(Phosphine, Hydrogen * 9999)
-                .color(0x728ba8)
-                .build()
-
-        DilutedDiborane = New Material.Builder(132, SuSyUtility.susyId('diluted_'))
-                .gas()
-                .components(Diborane, Hydrogen * 9999)
-                .color(0x83a699)
-                .build()
-
-        DilutedCarbonTetrabromide = New Material.Builder(132, SuSyUtility.susyId('diluted_'))
-                .gas(new FluidBuilder().temperature(368))
-                .components(CarbonTetrabromide, Hydrogen * 9)
+        GoldGermanium = new Material.Builder(13229, SuSyUtility.susyId('gold_germanium'))
+                .ingot().liquid(new FluidBuilder().temperature(700))
+                .components(Gold * 11, Germanium * 4)
                 .colorAverage()
                 .build()
     }

@@ -418,7 +418,7 @@ BR.recipeBuilder()
     .buildAndRegister()
 
 BR.recipeBuilder()
-    .inputs(ore('dustPurifieddBerylliumChloride') * 3)
+    .inputs(ore('dustPurifiedBerylliumChloride') * 3)
     .fluidInputs(fluid('sodium_methylcyclopentadienide_solution') * 2000)
     .outputs(metaitem('dustSalt') * 4)
     .fluidOutputs(fluid('bismethylcyclopentadienyl_beryllium_solution') * 2000)

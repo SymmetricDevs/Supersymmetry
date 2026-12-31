@@ -2113,6 +2113,7 @@ class SuSyMaterials {
     public static Material EnameledGrapheneCoatedGold
     public static Material GrapheneCoatedGold
     public static Material GoldAntimony
+    public static Material GoldGermanium
     public static Material MetalHydrideMixAnode
     public static Material SupportedVanadiumPentoxide
     public static Material RawInvestmentCastingMixture
@@ -2150,10 +2151,6 @@ class SuSyMaterials {
     public static Material WetSupportedCalciumAluminateNickel
     public static Material SupportedCalciumAluminateNickel
     public static Material PhosphoricChromicAcidSolution
-    public static Material DilutedSilane
-    public static Material DilutedPhosphine
-    public static Material DilutedDiborane
-    public static Material DilutedCarbonTetrabromide
 
     // Organic Chemistry Materials
 
@@ -2860,6 +2857,7 @@ class SuSyMaterials {
     public static Material Terpineol
     public static Material Diethylzinc
     public static Material Diethyltelluride
+    public static Material Bromoethane
 
     // Third Degree Materials
 
@@ -3124,6 +3122,13 @@ class SuSyMaterials {
     public static Material CrudeDiethylzinc
     public static Material DilutedDiethylzinc
     public static Material DilutedDiethyltelluride
+    public static Material DilutedSilane
+    public static Material DilutedPhosphine
+    public static Material DilutedDiborane
+    public static Material DilutedCarbonTetrabromide
+    public static Material DilutedBismethylcyclopentadienylBeryllium
+    public static Material SodiumMethylcyclopentadienideSolution
+    public static Material BismethylcyclopentadienylBerylliumSolution
 
     // Thermodynamics Materials
 

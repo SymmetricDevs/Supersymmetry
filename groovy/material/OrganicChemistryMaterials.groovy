@@ -4706,5 +4706,13 @@ class OrganicChemistryMaterials {
                 .components(Carbon * 4, Hydrogen * 10, Tellurium)
                 .color(0xa9b36d)
                 .build()
+
+        Bromoethane = new Material.Builder(15779, SuSyUtility.susyId('bromoethane'))
+                .liquid()
+                .components(Carbon * 2, Hydrogen * 5, Bromine)
+                .color(0xc9a27a)
+                .build()
+
+        Bromoethane.setFormula('C2H5Br', true)
     }
 }
