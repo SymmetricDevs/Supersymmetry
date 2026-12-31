@@ -461,56 +461,56 @@ def generateDRAMFabrication(String componentName) {
         .EUt(VA[EV])
         .buildAndRegister()
 
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_nineteen', 'wafer.' + componentName + '.step_twenty', 10, "silicon_oxynitride") // Adhesion layer for Si mandrel
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_nineteen', 'wafer.' + componentName + '.step_twenty', 60, "silicon_oxynitride") // Adhesion layer for Si mandrel
 
     // Self-Aligned Double Patterning route
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_twenty', 'wafer.' + componentName + '.step_twenty_one', 80, 'silicon') // Si Mandrel deposition
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_twenty', 'wafer.' + componentName + '.step_twenty_one', 100, 'silicon') // Si Mandrel deposition
     Lithography.generatePhotolithographyRecipes('wafer.' + componentName + '.step_twenty_one', 'wafer.' + componentName + '.step_twenty_two', 'methacrylate_resist', 'mask_set.' + componentName, true) // BWL Mask (Parallel Horizontal): Patterning Si mandrel
-    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_twenty_two', 'wafer.' + componentName + '.step_twenty_three', 'silicon', 400) // Etch Si mandrel pattern
+    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_twenty_two', 'wafer.' + componentName + '.step_twenty_three', 'silicon', 120) // Etch Si mandrel pattern
     Lithography.generateResistStrippingRecipes('wafer.' + componentName + '.step_twenty_three', 'wafer.' + componentName + '.step_twenty_four', 1, true) // Remove resist for spacer
     Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_twenty_four', 'wafer.' + componentName + '.step_twenty_five', 23, 'silicon_nitride') // ALD SiN Spacer
     Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_twenty_five', 'wafer.' + componentName + '.step_twenty_six', 'silicon_nitride', 25) // Under-etch SiN to form 0.5f spacer
-    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_twenty_six', 'wafer.' + componentName + '.step_twenty_seven', 'silicon', 400) // Etch remaining Si mandrel
-    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_twenty_seven', 'wafer.' + componentName + '.step_twenty_eight', 'silicon_oxynitride', 25) // Punch through SiNO ibarc
+    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_twenty_six', 'wafer.' + componentName + '.step_twenty_seven', 'silicon', 120) // Etch remaining Si mandrel
+    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_twenty_seven', 'wafer.' + componentName + '.step_twenty_eight', 'silicon_oxynitride', 70) // Punch through SiNO ibarc
     Lithography.generateResistStrippingRecipes('wafer.' + componentName + '.step_twenty_eight', 'wafer.' + componentName + '.step_twenty_nine', 1, false) // O2 Ashing SOC
 
     // Buried Transistor Trenching
     Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_twenty_nine', 'wafer.' + componentName + '.step_thirty', 'silicon_nitride_silica_coetch', 800) // SiN SiO2 co-etching
-    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_thirty', 'wafer.' + componentName + '.step_thirty_one', 'silicon_silica_coetch', 240) // SiN SiO2 co-etching (300nm)
-    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_thirty_one', 'wafer.' + componentName + '.step_thirty_two', 'silicon_dioxide', 50) // Saddle-fin formation (60nm)
+    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_thirty', 'wafer.' + componentName + '.step_thirty_one', 'silicon_silica_coetch', 300) // SiN SiO2 co-etching (300nm)
+    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_thirty_one', 'wafer.' + componentName + '.step_thirty_two', 'silicon_dioxide', 60) // Saddle-fin formation (60nm)
     Lithography.generateResistStrippingRecipes('wafer.' + componentName + '.step_thirty_two', 'wafer.' + componentName + '.step_thirty_three', 1, false) // O2 Ashing Exposed SOC
     Deposition.generateSiliconDioxideGrowthRecipe('wafer.' + componentName + '.step_thirty_three', 'wafer.' + componentName + '.step_thirty_four', 400, false) // Protective oxide growth after trench etching to repair etch damage
     Etching.generateWetEtchingRecipe('wafer.' + componentName + '.step_thirty_four', 'wafer.' + componentName + '.step_thirty_five', 'silicon_dioxide', 400, false) // Clean and Remove protective oxide layer to expose silicon surface for wordline formation
 
     // Wordline Formation
-    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_thirty_five', 'wafer.' + componentName + '.step_thirty_six', 0.1, 'hafnium_dioxide') // HfO2 liner deposition
-    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_thirty_six', 'wafer.' + componentName + '.step_thirty_seven', 0.1, 'titanium_nitride') // Barrier layer deposition for tungsten wordline
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_thirty_seven', 'wafer.' + componentName + '.step_thirty_eight', 80, 'tungsten') // Tungsten hexafluoride wordline fill
+    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_thirty_five', 'wafer.' + componentName + '.step_thirty_six', 4, 'hafnium_dioxide') // HfO2 liner deposition
+    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_thirty_six', 'wafer.' + componentName + '.step_thirty_seven', 5, 'titanium_nitride') // Barrier layer deposition for tungsten wordline
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_thirty_seven', 'wafer.' + componentName + '.step_thirty_eight', 100, 'tungsten') // Tungsten hexafluoride wordline fill
     Mechanicals.generateChemicalMechanicalPolishingRecipe('wafer.' + componentName + '.step_thirty_eight', 'wafer.' + componentName + '.step_thirty_nine', 'oxidative_cmp_slurry', 400, HV) // Tungsten CMP
     Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_thirty_nine', 'wafer.' + componentName + '.step_forty', 'tungsten', 50) // Tungsten Etchback
     Etching.generateWetEtchingRecipe('wafer.' + componentName + '.step_forty', 'wafer.' + componentName + '.step_forty_one', 'titanium_nitride', 400, false) // Remove exposed barrier layer for SiO2 cap
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_forty_one', 'wafer.' + componentName + '.step_forty_two', 40, 'silicon_dioxide.teos') // SiO2 cap layer and sacrificial layer
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_forty_one', 'wafer.' + componentName + '.step_forty_two', 150, 'silicon_dioxide.teos') // SiO2 cap layer and sacrificial layer
     Mechanicals.generateChemicalMechanicalPolishingRecipe('wafer.' + componentName + '.step_forty_two', 'wafer.' + componentName + '.step_forty_three', 'basic_cmp_slurry', 400, HV) // Sacrificial layer CMP
 
     // M0: BLC and SNC Plug Formation (1fx1f, Self-Aligned Contact for tight BLC-SNC spacing)
     // BLC Plug opening
     Lithography.generatePhotolithographyRecipes('wafer.' + componentName + '.step_forty_three', 'wafer.' + componentName + '.step_forty_four', 'methacrylate_resist', 'mask_set.' + componentName, true) // BLC Mask (Checkerboard)
-    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_forty_four', 'wafer.' + componentName + '.step_forty_five', 'silicon_dioxide', 200) // BLC (100nm)
+    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_forty_four', 'wafer.' + componentName + '.step_forty_five', 'silicon_dioxide', 120) // BLC (100nm)
     Lithography.generateResistStrippingRecipes('wafer.' + componentName + '.step_forty_five', 'wafer.' + componentName + '.step_forty_six', 1, false)
 
     // BLC Plug and Bitline deposition
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_forty_six', 'wafer.' + componentName + '.step_forty_seven', 80, 'silicon') // Poly-Si deposition, NOTE: mentioned as gate electrode and the stack of BL, assume span from BLC to BL? 
-    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_forty_seven', 'wafer.' + componentName + '.step_forty_eight', 0.1, 'titanium_nitride') // Barrier layer deposition for tungsten plugs
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_forty_eight', 'wafer.' + componentName + '.step_forty_nine', 8, 'tungsten') // Tungsten fill, NOTE: assume it is BL? CMP is not mentioned?
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_forty_nine', 'wafer.' + componentName + '.step_fifty', 4, 'silicon_nitride.silane') // SiN cap layer
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_forty_six', 'wafer.' + componentName + '.step_forty_seven', 40, 'ultra_heavily_n_doped_silicon') // Poly-Si deposition, NOTE: mentioned as gate electrode and the stack of BL, assume span from BLC to BL? 
+    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_forty_seven', 'wafer.' + componentName + '.step_forty_eight', 5, 'titanium_nitride') // Barrier layer deposition for tungsten plugs
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_forty_eight', 'wafer.' + componentName + '.step_forty_nine', 50, 'tungsten') // Tungsten fill, NOTE: assume it is BL? CMP is not mentioned?
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_forty_nine', 'wafer.' + componentName + '.step_fifty', 50, 'silicon_nitride.silane') // SiN cap layer
 
     // M0 Etch
     Lithography.generatePhotolithographyRecipes('wafer.' + componentName + '.step_fifty', 'wafer.' + componentName + '.step_fifty_one', 'methacrylate_resist', 'mask_set.' + componentName, true) // BL Mask (Vertical Parallel) NOTE: Overlay problem, cannot inspect BLC and align, not mention how to solve but SAC might be the solution?
-    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_fifty_one', 'wafer.' + componentName + '.step_fifty_two', 'silicon_nitride', 50) // Etch SiN cap
-    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_fifty_two', 'wafer.' + componentName + '.step_fifty_three', 'tungsten', 100) // Etch Tungsten
+    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_fifty_one', 'wafer.' + componentName + '.step_fifty_two', 'silicon_nitride', 60) // Etch SiN cap
+    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_fifty_two', 'wafer.' + componentName + '.step_fifty_three', 'tungsten', 60) // Etch Tungsten
     Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_fifty_three', 'wafer.' + componentName + '.step_fifty_four', 'titanium_nitride', 50) // Etch barrier layer, NOTE: RIE?
-    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_fifty_four', 'wafer.' + componentName + '.step_fifty_five', 'silicon', 400) // Etch Poly-Si
-    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_fifty_five', 'wafer.' + componentName + '.step_fifty_six', 'silicon_dioxide', 200) // Etch Sacrificial layer, NOTE: BWL SiO2 cap is unprotected?
+    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_fifty_four', 'wafer.' + componentName + '.step_fifty_five', 'silicon', 60) // Etch Poly-Si
+    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_fifty_five', 'wafer.' + componentName + '.step_fifty_six', 'silicon_dioxide', 120) // Etch Sacrificial layer, NOTE: BWL SiO2 cap is unprotected?
     Lithography.generateResistStrippingRecipes('wafer.' + componentName + '.step_fifty_six', 'wafer.' + componentName + '.step_fifty_seven', 1, false)
     Deposition.generateSiliconDioxideGrowthRecipe('wafer.' + componentName + '.step_fifty_seven', 'wafer.' + componentName + '.step_fifty_eight', 400, false) // Re-oxidation to repair etch-induced gate oxide damage and help to reduce gate leakage, NOTE: doesn't make sense in terms of thermal budget?
 
@@ -519,13 +519,13 @@ def generateDRAMFabrication(String componentName) {
     Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_fifty_nine', 'wafer.' + componentName + '.step_sixty', 'silicon_nitride', 20) // Under-etch SiN to form 0.5f spacer
 
     // ILD1
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_sixty', 'wafer.' + componentName + '.step_sixty_one', 24, "borophosphosilicate_glass") // BPSG ILD (150nm)
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_sixty', 'wafer.' + componentName + '.step_sixty_one', 300, "borophosphosilicate_glass") // BPSG ILD, covers the ~245 nm tall bitline stack
     Doping.generateDriveInRecipe('wafer.' + componentName + '.step_sixty_one', 'wafer.' + componentName + '.step_sixty_two', 100) // Annealing for reflow
     Mechanicals.generateChemicalMechanicalPolishingRecipe('wafer.' + componentName + '.step_sixty_two', 'wafer.' + componentName + '.step_sixty_three', 'basic_cmp_slurry', 400, HV) // Oxide Selective CMP
 
     // SNC Plug opening
     Lithography.generatePhotolithographyRecipes('wafer.' + componentName + '.step_sixty_three', 'wafer.' + componentName + '.step_sixty_four', 'methacrylate_resist', 'mask_set.' + componentName, true) // SNC Mask (Tight Double Checkerboard or Relax Perpendicular Parallel Double Mask Crossing)
-    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_sixty_four', 'wafer.' + componentName + '.step_sixty_five', 'borophosphosilicate_glass', 120) // Etch ILD1
+    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_sixty_four', 'wafer.' + componentName + '.step_sixty_five', 'borophosphosilicate_glass', 280) // Etch ILD1
     Lithography.generateResistStrippingRecipes('wafer.' + componentName + '.step_sixty_five', 'wafer.' + componentName + '.step_sixty_six', 1, false)
 
     // Titanium salicide process for contact formation
@@ -536,30 +536,30 @@ def generateDRAMFabrication(String componentName) {
 
     // Plug formation
     Deposition.generateSputteringRecipe('wafer.' + componentName + '.step_seventy', 'wafer.' + componentName + '.step_seventy_one', ['titanium' : 1000])
-    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_seventy_one', 'wafer.' + componentName + '.step_seventy_two', 0.1, 'titanium_nitride') // Barrier layer deposition for tungsten plugs
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_seventy_two', 'wafer.' + componentName + '.step_seventy_three', 80, 'tungsten') // Tungsten hexafluoride plug fill
+    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_seventy_one', 'wafer.' + componentName + '.step_seventy_two', 5, 'titanium_nitride') // Barrier layer deposition for tungsten plugs
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_seventy_two', 'wafer.' + componentName + '.step_seventy_three', 100, 'tungsten') // Tungsten hexafluoride plug fill
     Mechanicals.generateChemicalMechanicalPolishingRecipe('wafer.' + componentName + '.step_seventy_three', 'wafer.' + componentName + '.step_seventy_four', 'oxidative_cmp_slurry', 400, HV) // Tungsten CMP
 
     // Source-Node Module
     // ILD2
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_seventy_four', 'wafer.' + componentName + '.step_seventy_five', 4, 'silicon_nitride.silane') // Etch stop layer
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_seventy_five', 'wafer.' + componentName + '.step_seventy_six', 16, 'silicon_oxycarbide_hydride') // ILD2
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_seventy_four', 'wafer.' + componentName + '.step_seventy_five', 25, 'silicon_nitride.silane') // Etch stop layer
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_seventy_five', 'wafer.' + componentName + '.step_seventy_six', 100, 'silicon_oxycarbide_hydride') // ILD2
 
     // ONON Sacrificial layer
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_seventy_six', 'wafer.' + componentName + '.step_seventy_seven', 20, 'silicon_nitride.silane') // Etch stop layer (bottom)
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_seventy_seven', 'wafer.' + componentName + '.step_seventy_eight', 320, 'silicon_dioxide.teos') // SiO2 sacrificial layer
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_seventy_eight', 'wafer.' + componentName + '.step_seventy_nine', 8, 'silicon_nitride.silane') // Etch stop layer (top 2)
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_seventy_nine', 'wafer.' + componentName + '.step_eighty', 16, 'silicon_dioxide.teos') // SiO2 sacrificial layer
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_eighty', 'wafer.' + componentName + '.step_eighty_one', 8, 'silicon_nitride.silane') // Etch stop layer (top 1)
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_seventy_six', 'wafer.' + componentName + '.step_seventy_seven', 125, 'silicon_nitride.silane') // Etch stop layer (bottom)
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_seventy_seven', 'wafer.' + componentName + '.step_seventy_eight', 2000, 'silicon_dioxide.teos') // SiO2 sacrificial layer
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_seventy_eight', 'wafer.' + componentName + '.step_seventy_nine', 50, 'silicon_nitride.silane') // Etch stop layer (top 2)
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_seventy_nine', 'wafer.' + componentName + '.step_eighty', 100, 'silicon_dioxide.teos') // SiO2 sacrificial layer
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_eighty', 'wafer.' + componentName + '.step_eighty_one', 50, 'silicon_nitride.silane') // Etch stop layer (top 1)
 
     // Source-Node Etch (High Aspect Ratio: time modifier debuff on line of sight etch, trench fill)
     Lithography.generatePhotolithographyRecipes('wafer.' + componentName + '.step_eighty_one', 'wafer.' + componentName + '.step_eighty_two', 'methacrylate_resist', 'mask_set.' + componentName, true) // SN Mask (Relax Double Checkerboard)
-    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_eighty_two', 'wafer.' + componentName + '.step_eighty_three', 'silicon_nitride', 50) // Etch first etch stop layer
+    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_eighty_two', 'wafer.' + componentName + '.step_eighty_three', 'silicon_nitride', 60) // Etch first etch stop layer
     Lithography.generateResistStrippingRecipes('wafer.' + componentName + '.step_eighty_three', 'wafer.' + componentName + '.step_eighty_four', 1, false)
     Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_eighty_four', 'wafer.' + componentName + '.step_eighty_five', 'silicon_nitride_silica_coetch', 10000) // HAR Etch (500s) until hitting SNC
 
     // Middle Storage Node Electrode
-    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_eighty_five', 'wafer.' + componentName + '.step_eighty_six', 0.1, 'titanium_nitride') // TiN film middle cylindrical storage node electrode, NOTE: ALD bypass the HAR penalty
+    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_eighty_five', 'wafer.' + componentName + '.step_eighty_six', 10, 'titanium_nitride') // TiN film middle cylindrical storage node electrode, NOTE: ALD bypass the HAR penalty
 
     RESIST_PROCESSOR.recipeBuilder() // Photoresist coating, NOTE: spin coater bypass the HAR penalty
         .inputs(metaitem('wafer.' + componentName + '.step_eighty_six'))
@@ -589,13 +589,13 @@ def generateDRAMFabrication(String componentName) {
         .buildAndRegister()
 
     // ZrO2/Al2O3/ZrO (ZAZ) Deposition
-    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_ninety_four', 'wafer.' + componentName + '.step_ninety_five', 0.1, 'zirconia')
-    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_ninety_five', 'wafer.' + componentName + '.step_ninety_six', 0.1, 'alumina')
-    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_ninety_six', 'wafer.' + componentName + '.step_ninety_seven', 0.1, 'zirconia')
+    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_ninety_four', 'wafer.' + componentName + '.step_ninety_five', 3, 'zirconia')
+    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_ninety_five', 'wafer.' + componentName + '.step_ninety_six', 1, 'alumina')
+    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_ninety_six', 'wafer.' + componentName + '.step_ninety_seven', 3, 'zirconia')
 
     // TiN Ground Electrode and SiGe Filler Inner/Outer Deposition
-    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_ninety_seven', 'wafer.' + componentName + '.step_ninety_eight', 0.1, 'titanium_nitride') // TiN film inner/outer cylindrical ground electrode, NOTE: ALD bypass the HAR penalty
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_ninety_eight', 'wafer.' + componentName + '.step_ninety_nine', 20, 'silicon_germanium') // SiGe filler for mechanical stability
+    Deposition.generateAtomicLayerDepositionRecipe('wafer.' + componentName + '.step_ninety_seven', 'wafer.' + componentName + '.step_ninety_eight', 10, 'titanium_nitride') // TiN film inner/outer cylindrical ground electrode, NOTE: ALD bypass the HAR penalty
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_ninety_eight', 'wafer.' + componentName + '.step_ninety_nine', 125, 'silicon_germanium') // SiGe filler for mechanical stability
 
     VACUUM_CHAMBER.recipeBuilder() // SiGe Hemispherical grain transformation
         .inputs(metaitem('wafer.' + componentName + '.step_ninety_nine'))
@@ -606,11 +606,11 @@ def generateDRAMFabrication(String componentName) {
 
     // ILD3
     Lithography.generatePhotolithographyRecipes('wafer.' + componentName + '.step_one_hundred', 'wafer.' + componentName + '.step_one_hundred_one', 'methacrylate_resist', 'mask_set.' + componentName, true)  // Peripherial Area Mask, NOTE: not sure how to handle without CMP so just follow the textbook
-    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_one_hundred_one', 'wafer.' + componentName + '.step_one_hundred_two', 'silicon', 50) // Etch top SiGe, NOTE: Si RIE etch work for SiGe
+    Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_one_hundred_one', 'wafer.' + componentName + '.step_one_hundred_two', 'silicon', 150) // Etch top SiGe, NOTE: Si RIE etch work for SiGe
     Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_one_hundred_two', 'wafer.' + componentName + '.step_one_hundred_three', 'titanium_nitride', 50) // Etch top TiN, NOTE: RIE?
     Etching.generateReactiveIonEtchingRecipe('wafer.' + componentName + '.step_one_hundred_three', 'wafer.' + componentName + '.step_one_hundred_four', 'zirconia_alumina_coetch', 50) // Etch top ZAZ, NOTE: CMP not mentioned but doesn't make sense?
     Lithography.generateResistStrippingRecipes('wafer.' + componentName + '.step_one_hundred_four', 'wafer.' + componentName + '.step_one_hundred_five', 10, false)
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_one_hundred_five', 'wafer.' + componentName + '.step_one_hundred_six', 20, 'silicon_oxycarbide_hydride') // ILD3
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_one_hundred_five', 'wafer.' + componentName + '.step_one_hundred_six', 125, 'silicon_oxycarbide_hydride') // ILD3
     Mechanicals.generateChemicalMechanicalPolishingRecipe('wafer.' + componentName + '.step_one_hundred_six', 'wafer.' + componentName + '.step_one_hundred_seven', 'basic_cmp_slurry', 400, HV) // Oxide Selective CMP
 
     // Wordline
