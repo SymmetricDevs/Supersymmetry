@@ -942,6 +942,8 @@ class SuSyMaterials {
     public static Material BurnedGas
     public static Material FlammableGas
     public static Material FireThroughDielectricPaste
+    public static Material WoodAshLeach
+    public static Material CrudePotash
 
     // Petrochem Materials
 
