@@ -7,16 +7,7 @@ mods.jei.ingredient.yeet(
 
 // From wood
 
-// Pyrotech: leach and boil down in one pot over a campfire. The soaking pot takes exactly one item and gives one
-// stack, and the barrel needs four single items with no item output, so the two-step leach -> evaporate can't be
-// built from them. 1 ash -> 0.5 K2CO3, slightly below the 0.6 of the electric route.
-mods.pyrotech.soaking_pot.recipeBuilder()
-    .input(ore('dustWoodAsh'))
-    .fluidInput(fluid('water') * 100)
-    .output(metaitem('dustSmallPotassiumCarbonate') * 2)
-    .time(300)
-    .campfireRequired(true)
-    .register()
+// Pyrotech route (barrel, soaking pot, kiln) is in mod/Pyrotech.groovy, after its removeAll() calls
 
 MIXER.recipeBuilder()
     .inputs(ore('dustWoodAsh') * 10)
