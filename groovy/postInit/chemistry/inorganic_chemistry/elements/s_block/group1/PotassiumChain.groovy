@@ -7,19 +7,16 @@ mods.jei.ingredient.yeet(
 
 // From wood
 
-mods.pyrotech.barrel.recipeBuilder()
-    .inputs(ore('dustWoodAsh') * 10)
-    .fluidInputs(fluid('water') * 1000)
-    .fluidOutputs(fluid('potassium_carbonate_solution') * 1000)
-    .duration(300)
-    .buildAndRegister()
-
+// Pyrotech: leach and boil down in one pot over a campfire. The soaking pot takes exactly one item and gives one
+// stack, and the barrel needs four single items with no item output, so the two-step leach -> evaporate can't be
+// built from them. 1 ash -> 0.5 K2CO3, slightly below the 0.6 of the electric route.
 mods.pyrotech.soaking_pot.recipeBuilder()
-    .fluidInputs(fluid('potassium_carbonate_solution') * 1000)
-    .outputs(metaitem('dustPotassiumCarbonate') * 6)
-    .duration(300)
+    .input(ore('dustWoodAsh'))
+    .fluidInput(fluid('water') * 100)
+    .output(metaitem('dustSmallPotassiumCarbonate') * 2)
+    .time(300)
     .campfireRequired(true)
-    .buildAndRegister()
+    .register()
 
 MIXER.recipeBuilder()
     .inputs(ore('dustWoodAsh') * 10)

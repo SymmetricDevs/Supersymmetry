@@ -6,7 +6,7 @@ The old potash dust from GregTech is hidden from JEI; potassium carbonate and po
 
 | Source | Process |
 |---|---|
-| Wood ash (Pyrotech) | Barrel leach in water → K₂CO₃ solution; evaporation in a soaking pot over a campfire → K₂CO₃ for use in potash-lime glass |
+| Wood ash (Pyrotech) | Soaking pot over a campfire: 1 wood ash + 100 L water → 2 small K₂CO₃ (leach and boil down in one step), for potash-lime glass |
 | Wood ash (Electric) | Mixer leach (dark ash by-product), distillery evaporation |
 | Potash concentrate | Slurried in brine and floated (hexadecylammonium acetate, MIBC) → rock salt; or simply **sifted** (was centrifuged in previous versions) |
 | Kainite, carnallite | From evaporites: leached in water, crystalliser removes MgSO₄ / MgCl₂ → KCl solution |
