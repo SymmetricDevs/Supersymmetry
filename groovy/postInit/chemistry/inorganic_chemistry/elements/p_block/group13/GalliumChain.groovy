@@ -67,7 +67,7 @@ VACUUM_DT.recipeBuilder()
 
 // Trimethylgallium
 
-BR.recipeBuilder()
+LCR.recipeBuilder()
     .notConsumable(fluid('argon') * 1000)
     .fluidInputs(fluid('trimethylaluminium') * 1000)
     .fluidInputs(fluid('gallium_trichloride') * 1000)
