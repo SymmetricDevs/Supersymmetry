@@ -933,8 +933,8 @@ eventManager.listen { PostMaterialEvent event ->
         registerWaferSteps("zener_diode.alloy", 2)
         registerWaferSteps("diode.drift", 1, [start: 1, photoresist: [1]]) // shared by power + schottky diodes
         registerWaferSteps("diode.planar", 10, [start: 1, mask: false, photoresist: [1], bsg: [4]])
-        registerWaferSteps("diode.power", 14, [mask: true, photoresist: [4, 10], liftoff: [10]])
-        registerWaferSteps("diode.schottky", 13, [mask: true, photoresist: [6, 9], liftoff: [9]])
+        registerWaferSteps("diode.power", 14, [mask: true, photoresist: [3, 9], liftoff: [9]])
+        registerWaferSteps("diode.schottky", 13, [mask: true, photoresist: [5, 8], liftoff: [8]])
         registerWaferSteps("thyristor", 10, [start: 1, mask: true, photoresist: [3, 7], liftoff: [7]])
         registerCMOSMetaitems("cmos_gpu")
         registerBCDMetaitems() // enable together with the BCD recipe chain (still commented in NanoIntegratedCircuits.groovy)
