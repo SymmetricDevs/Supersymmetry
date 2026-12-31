@@ -236,7 +236,7 @@ class Deposition {
         Map reactants // baseline consumption, scales with thickness. value: L
         Map carriers // consumption scales w/ duration/thickness, value: L/s
         Map offgases // consumption scales w/ duration/thickness, value: L/s
-        int vt
+        int voltageTier
         int deposition_rate // measured in nm/s
         int parallels = 1 // # of wafers processed per recipe
         int minimum_duration = 5 // measured in s
