@@ -130,7 +130,7 @@ ASSEMBLER.recipeBuilder()
     .cleanroom(CleanroomType.CLEANROOM)
     .buildAndRegister();
 
-// Planar power diodes (mesa diodes w/ drift layer)
+// Epitaxial power diodes (mesa diodes w/ drift layer)
 
 // Deposit drift layer and dope p-side
 Deposition.generateChemicalVaporDepositionRecipe('wafer.small.silicon.heavily_n_doped', 'wafer.diode.drift.step_one', 5000, 'lightly_n_doped_silicon', true)
@@ -139,9 +139,9 @@ Doping.generateIonImplantationRecipes('wafer.diode.drift.step_one', 'wafer.diode
 // Mask mesa/contact and etch
 Deposition.generateChemicalVaporDepositionRecipe('wafer.diode.power.step_two', 'wafer.diode.power.step_three', 100, 'silicon_nitride.silane', true)
 Lithography.generatePhotolithographyRecipes('wafer.diode.power.step_three', 'wafer.diode.power.step_four', 'novolac_resist', 'mask_set.diode.power', true)
-Etching.generateWetEtchingRecipe('wafer.diode.power.step_four', 'wafer.diode.power.step_five', 'silicon_nitride', 5500, false)
+Etching.generateWetEtchingRecipe('wafer.diode.power.step_four', 'wafer.diode.power.step_five', 'silicon_nitride', 100, false)
 Lithography.generateResistStrippingRecipes('wafer.diode.power.step_five', 'wafer.diode.power.step_six', 1, false, true)
-Etching.generateWetEtchingRecipe('wafer.diode.power.step_six', 'wafer.diode.power.step_seven', 'silicon', 400, false)
+Etching.generateWetEtchingRecipe('wafer.diode.power.step_six', 'wafer.diode.power.step_seven', 'silicon', 5500, false)
 
 // Grow passivation oxide
 Deposition.generateSiliconDioxideGrowthRecipe('wafer.diode.power.step_seven', 'wafer.diode.power.step_eight', 400, true)
@@ -174,8 +174,8 @@ Lithography.generatePhotolithographyRecipes('wafer.diode.drift.step_one', 'wafer
 Doping.generateIonImplantationRecipes('wafer.diode.schottky.step_two', 'wafer.diode.schottky.step_three', 100, 'boron_trifluoride')
 Lithography.generateResistStrippingRecipes('wafer.diode.schottky.step_three', 'wafer.diode.schottky.step_four', 1, false, true)
 
-// Deposit passivation oxide
-Deposition.generateChemicalVaporDepositionRecipe('wafer.diode.schottky.step_four', 'wafer.diode.schottky.step_five', 500, 'silicon_dioxide.silane', true)
+// Grow passivation oxide
+Deposition.generateSiliconDioxideGrowthRecipe('wafer.diode.schottky.step_four', 'wafer.diode.schottky.step_five', 400, true)
 Lithography.generatePhotolithographyRecipes('wafer.diode.schottky.step_five', 'wafer.diode.schottky.step_six', 'novolac_resist', 'mask_set.diode.schottky', true)
 Etching.generateWetEtchingRecipe('wafer.diode.schottky.step_six', 'wafer.diode.schottky.step_seven', 'silicon_dioxide', 550, false)
 Lithography.generateResistStrippingRecipes('wafer.diode.schottky.step_seven', 'wafer.diode.schottky.step_eight', 1, false, true)
