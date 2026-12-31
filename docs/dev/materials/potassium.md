@@ -6,7 +6,7 @@ The old potash dust from GregTech is hidden from JEI; potassium carbonate and po
 
 | Source | Process |
 |---|---|
-| Wood ash (Pyrotech) | Barrel: 4 wood ash + 1000 L water → wood ash leach. Soaking pot over a campfire: bowl + 500 L leach → bowl of potash. Crafting: bowl of potash → crude potash (bowl returned). Pit kiln (also stone and brick kilns): crude potash → K₂CO₃. 0.5 K₂CO₃ per ash; recipes are in `mod/Pyrotech.groovy` because that file clears the barrel and kiln registries first |
+| Wood ash (Pyrotech) | Barrel: 4 wood ash + 1000 L water → wood ash leach. Soaking pot over a campfire: bowl + 500 L leach → bowl of potash. Crafting: bowl of potash → crude potash (bowl returned). Pit kiln (also stone and brick kilns): crude potash → K₂CO₃. 0.5 K₂CO₃ per ash |
 | Wood ash (Electric) | Mixer leach (dark ash by-product), distillery evaporation |
 | Potash concentrate | Slurried in brine and floated (hexadecylammonium acetate, MIBC) → rock salt; or simply **sifted** (was centrifuged in previous versions) |
 | Kainite, carnallite | From evaporites: leached in water, crystalliser removes MgSO₄ / MgCl₂ → KCl solution |
