@@ -7,7 +7,39 @@ mods.jei.ingredient.yeet(
 
 // From wood
 
-// Pyrotech route (barrel, soaking pot, kiln) is in mod/Pyrotech.groovy, after its removeAll() calls
+// Pyrotech: leach wood ash in a barrel, boil the leach down in a bowl over a campfire, scrape out the crude
+// potash and calcine it in a kiln (pearl ash). 4 ash -> 2 K2CO3, below the 0.6/ash of the electric route.
+mods.pyrotech.barrel.recipeBuilder()
+    .name('susy:wood_ash_leach')
+    .input(ore('dustWoodAsh'), ore('dustWoodAsh'), ore('dustWoodAsh'), ore('dustWoodAsh'))
+    .fluidInput(fluid('water') * 1000)
+    .fluidOutput(fluid('wood_ash_leach') * 1000)
+    .duration(300)
+    .register()
+
+mods.pyrotech.soaking_pot.recipeBuilder()
+    .name('susy:potash_bowl')
+    .input(item('minecraft:bowl'))
+    .fluidInput(fluid('wood_ash_leach') * 500)
+    .output(metaitem('bowl.potash'))
+    .time(300)
+    .campfireRequired(true)
+    .register()
+
+crafting.shapelessBuilder()
+    .name('susy:crude_potash_from_bowl')
+    .output(metaitem('dustCrudePotash'))
+    .input(metaitem('bowl.potash').transform({ _ -> item('minecraft:bowl') }))
+    .register()
+
+mods.pyrotech.pit_kiln.recipeBuilder()
+    .name('susy:potassium_carbonate_from_crude_potash')
+    .input(metaitem('dustCrudePotash'))
+    .output(metaitem('dustPotassiumCarbonate'))
+    .burnTime(1200)
+    .failureChance(0f)
+    .inherit(true)
+    .register()
 
 MIXER.recipeBuilder()
     .inputs(ore('dustWoodAsh') * 10)
