@@ -260,18 +260,18 @@ class Deposition {
                 .outputs(metaitem(output) * this.parallels)
 
             for (reactant in this.reactants) {
-                tmp.fluidInputs((int) (fluid(reactant.key) * reactant.value * reactant_scale))
+                tmp.fluidInputs(fluid(reactant.key) * (int) Math.round(reactant.value * reactant_scale))
             }
 
             for (carrier in this.carriers) {
-                tmp.fluidInputs(fluid(carrier.key) * carrier.value * duration * area_factor)
+                tmp.fluidInputs(fluid(carrier.key) * (int) Math.round(carrier.value * duration * area_factor))
             }
 
             for (offgas in this.offgases) {
-                tmp.fluidOutputs(fluid(offgas.key) * offgas.value * duration * area_factor)
+                tmp.fluidOutputs(fluid(offgas.key) * (int) Math.round(offgas.value * duration * area_factor))
             }
 
-            tmp.duration(duration * 20)
+            tmp.duration((int) Math.round(duration * 20))
                 .EUt(VA[this.voltageTier])
                 .cleanroom(CleanroomType.CLEANROOM)
                 .buildAndRegister()
@@ -280,11 +280,10 @@ class Deposition {
 
     // Low pressure chemical vapor deposition, high parallel capability, less carrier gas consumption, slower deposition.
     public static class lpcvdRecipe extends cvdRecipe {
-        int parallels = 10
-        int minimum_duration = 20
-
         lpcvdRecipe(Map reactants, Map carriers, Map offgases, int vt, int deposition_rate) {
             super(reactants, carriers, offgases, vt, deposition_rate)
+            this.parallels = 10
+            this.minimum_duration = 20
         }
     }
 
@@ -295,6 +294,7 @@ class Deposition {
         // Silicon
         "silicon": new lpcvdRecipe(['silane' : 100], ['hydrogen' : 100], ['flammable_gas' : 100], HV, 50), // LPCVD in H2 carrier gas
         "n_doped_silicon": new lpcvdRecipe(['silane' : 100, 'diluted_phosphine' : 2], ['hydrogen' : 100], ['flammable_gas' : 100], HV, 50), // LPCVD in H2 carrier gas with 2 ppm PH3 for n-type doping (~10^16 sites/cm^3)
+        "ultra_heavily_n_doped_silicon": new lpcvdRecipe(['silane' : 100, 'diluted_phosphine' : 200], ['hydrogen' : 100], ['flammable_gas' : 100], HV, 50), // LPCVD in H2 carrier gas with 200 ppm PH3 for n++ doping (~10^18 sites/cm^3)
         "p_doped_silicon": new lpcvdRecipe(['silane' : 100, 'diluted_diborane' : 1], ['hydrogen' : 100], ['flammable_gas' : 100], HV, 50), // LPCVD in H2 carrier gas with 1 ppm B2H6 for p-type doping (~10^16 sites/cm^3)
         
         // Germanium
@@ -335,7 +335,7 @@ class Deposition {
         // ---- Silicon compounds ----
 
         // Silicate glasses
-        "silicon_dioxide.teos": new lpcvdRecipe([], ['tetraethyl_orthosilicate' : 50], ['flammable_gas' : 100], EV, 100), // LPCVD via TEOS decomposition
+        "silicon_dioxide.teos": new lpcvdRecipe([:], ['tetraethyl_orthosilicate' : 50], ['flammable_gas' : 100], EV, 100), // LPCVD via TEOS decomposition
         "silicon_dioxide.silane": new lpcvdRecipe(['silane' : 50], ['oxygen' : 100], ['flammable_gas' : 100], HV, 50),  // LPCVD in O2 carrier gas via silane oxidation
         "fluorosilicate_glass": new cvdRecipe(['silane' : 36, 'silicon_tetrafluoride' : 12], ['oxygen' : 100], ['corrosive_gas' : 100], HV, 200), // PECVD in O2 carrier gas, SiF4 as fluorine source
         "phosphosilicate_glass": new cvdRecipe(['silane' : 36, 'phosphine' : 4], ['oxygen' : 80], ['corrosive_gas' : 80], HV, 200), // PECVD in O2 carrier gas, PH3 as phosphorus source
@@ -347,21 +347,19 @@ class Deposition {
         "silicon_nitride.silane": new lpcvdRecipe(['silane' : 15, 'ammonia' : 20], ['hydrogen' : 350], ['flammable_gas' : 350], HV, 50), // Silane LPCVD in H2 carrier gas with NH3
     ]
 
-    static void generateChemicalVaporDepositionRecipe(String input, String product, double thickness, boolean small, String recipe) {
+    static void generateChemicalVaporDepositionRecipe(String input, String product, double thickness, String recipe, boolean small = false) {
             def cvd_process = cvdRecipes[recipe]
             if (cvd_process == null) {
             log.infoMC("cvd recipe for " + recipe + " does not exist")
         } else {
-            cvd_process.generateRecipe(input, product, small, thickness)
+            cvd_process.generateRecipe(input, product, thickness, small)
         }
     }
 
     public static class aldRecipe extends cvdRecipe {
-        int minimum_duration = 10 // measured in s
-        
         aldRecipe(Map reactants, Map carriers, Map offgases, int vt, int deposition_rate) {
             super(reactants, carriers, offgases, vt, deposition_rate)
-            this.purge_gases = purge_gases
+            this.minimum_duration = 10 // measured in s
         }
 
         def generateRecipe(String input, String output, double thickness, boolean small) {
@@ -373,18 +371,18 @@ class Deposition {
                 .outputs(metaitem(output) * this.parallels)
 
             for (reactant in this.reactants) {
-                tmp.fluidInputs((int) (fluid(reactant.key) * carrier.value * duration * area_factor))
+                tmp.fluidInputs(fluid(reactant.key) * (int) Math.round(reactant.value * duration * area_factor))
             }
 
             for (carrier in this.carriers) {
-                tmp.fluidInputs(fluid(carrier.key) * carrier.value * duration * area_factor)
+                tmp.fluidInputs(fluid(carrier.key) * (int) Math.round(carrier.value * duration * area_factor))
             }
 
             for (offgas in this.offgases) {
-                tmp.fluidOutputs(fluid(offgas.key) * offgas.value * duration * area_factor)
+                tmp.fluidOutputs(fluid(offgas.key) * (int) Math.round(offgas.value * duration * area_factor))
             }
 
-            tmp.duration(duration * 20)
+            tmp.duration((int) Math.round(duration * 20))
                 .EUt(VA[this.voltageTier])
                 .cleanroom(CleanroomType.CLEANROOM)
                 .buildAndRegister()
@@ -392,18 +390,18 @@ class Deposition {
     }
 
     public static final aldRecipes = [
-        "titanium_nitride": new aldRecipe(['titanium_tetrachloride' : 3, 'ammonia' : 4], ['corrosive_gas' : 60], ['nitrogen' : 48], EV, 10), // ALD via TiCl4 and NH3 reaction
-        "titanium_aluminide": new aldRecipe(['titanium_tetrachloride' : 5, 'trimethylaluminium' : 5], ['corrosive_gas' : 65], ['nitrogen' : 50], EV, 10), // ALD via TiCl4 and TMA reaction
-        "hafnium_dioxide" : new aldRecipe(['tetrakis_dimethylamido_hafnium' : 5, 'water' : 10], ['dimethylamine' : 20, 'nitrogen' : 50], ['nitrogen' : 50], EV, 10) // ALD via Hf(NMe2)4 and H2O reaction
+        "titanium_nitride": new aldRecipe(['titanium_tetrachloride' : 3, 'ammonia' : 4], ['nitrogen' : 60], ['corrosive_gas' : 60], EV, 10), // ALD via TiCl4 and NH3 reaction
+        "titanium_aluminide": new aldRecipe(['titanium_tetrachloride' : 5, 'trimethylaluminium' : 5], ['nitrogen' : 50], ['corrosive_gas' : 50], EV, 10), // ALD via TiCl4 and TMA reaction
+        "hafnium_dioxide" : new aldRecipe(['tetrakis_dimethylamido_hafnium' : 5, 'water' : 10], ['nitrogen' : 50], ['corrosive_gas' : 50], EV, 10) // ALD via Hf(NMe2)4 and H2O reaction
     ]
 
     // ALD
-    static void generateAtomicLayerDepositionRecipe(String input, String product, double thickness, boolean small, String recipe) {
+    static void generateAtomicLayerDepositionRecipe(String input, String product, double thickness, String recipe, boolean small = false) {
         def ald_process = aldRecipes[recipe]
         if (ald_process == null) {
             log.infoMC("ald recipe for " + recipe + " does not exist")
         } else {
-            ald_process.generateRecipe(input, product, small, thickness)
+            ald_process.generateRecipe(input, product, thickness, small)
         }
     }
 }
