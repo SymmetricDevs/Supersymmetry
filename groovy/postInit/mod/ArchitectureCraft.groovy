@@ -26,6 +26,12 @@ crafting.replaceShaped('architecturecraft:item.architecturecraft.hammer4', item(
         [ore('craftingToolFile'), item('minecraft:stick'), ore('craftingToolHardHammer')]
 ])
 
+crafting.replaceShaped('architecturecraft:item.architecturecraft.paintbrush5', item('architecturecraft:paintbrush'), [
+        [null, ore('twine'), ore('twine')],
+        [null, item('gregtech:meta_ring', 32767), ore('twine')],
+        [ore('stickWood'), null, null]
+])
+
 mods.gregtech.assembler.recipeBuilder()
     .inputs(ore('plateIron') * 3)
     .inputs(item('minecraft:stick'))

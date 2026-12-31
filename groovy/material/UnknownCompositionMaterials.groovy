@@ -4004,5 +4004,8 @@ class UnknownCompositionMaterials {
                 .color(0xffa500)
                 .flags(FLAMMABLE)
                 .build()
+        
+        Zincite.setFormula("(?)(ZnO)", true)
+
     }
 }
