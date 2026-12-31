@@ -877,6 +877,10 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(8015, "wafer.treated.silicon")
         */
 
+        addItem(8013, "wafer.germanium.p_doped")
+        addItem(8014, "wafer.germanium.p_doped.polished")
+        addItem(8015, "wafer.germanium.p_doped.raw")
+
         // new wafers in overhaul; not going to delete any already existing materials
         // ^ you might not, but i will -j3k
         addItem(8016, "wafer.quartz.at_cut.tuned")
@@ -906,10 +910,6 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(8040, "wafer.gallium_arsenide.n_doped")
         addItem(8041, "wafer.gallium_arsenide.n_doped.polished")
         addItem(8042, "wafer.gallium_arsenide.n_doped.raw")
-        // 8043-8047 are taken by the NMOS/CMOS wafers below
-        addItem(8048, "wafer.germanium.p_doped")
-        addItem(8049, "wafer.germanium.p_doped.polished")
-        addItem(8050, "wafer.germanium.p_doped.raw")
 
         addItem(8043, "wafer.nmos.step_one") // the suffering begins
         // its cmos time baby
