@@ -156,7 +156,7 @@ Lithography.generatePhotolithographyRecipes('wafer.signal_mosfet.step_twenty_six
 Etching.generateWetEtchingRecipe('wafer.signal_mosfet.step_twenty_seven', 'wafer.signal_mosfet.step_twenty_eight', 'silicon_nitride', 550, false)
 Lithography.generateResistStrippingRecipes('wafer.signal_mosfet.step_twenty_eight', 'wafer.signal_mosfet.step_twenty_nine', 1, true, true)
 Mechanicals.generateBackgrindingRecipe('wafer.signal_mosfet.step_twenty_nine', 'wafer.signal_mosfet.step_thirty', 400, HV)
-Packaging.generateDicingRecipe('wafer.signal_mosfet.step_thirty', 'die.signal_mosfet', 4, 400, HV)
+Packaging.generateDicingRecipe('wafer.signal_mosfet.step_thirty', 'die.signal_mosfet', 64, 400, HV)
 Packaging.generateWireBondingRecipe('die.signal_mosfet', 'die.signal_mosfet.bonded', 'aluminium', 50, HV)
 
 ASSEMBLER.recipeBuilder()
