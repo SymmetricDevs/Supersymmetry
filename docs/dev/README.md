@@ -1,7 +1,6 @@
 # Developer docs
 
-Short notes on how a system works and what to watch when changing it. Recipes stay the source of truth;
-these explain the parts that are not obvious from reading one script.
+Short notes on how a system works and what details to watch when changing it.
 
 ## Semiconductors
 

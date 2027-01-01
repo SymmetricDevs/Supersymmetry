@@ -7,8 +7,6 @@ mods.jei.ingredient.yeet(
 
 // From wood
 
-// Pyrotech: leach wood ash in a barrel, boil the leach down in a bowl over a campfire, scrape out the crude
-// potash and calcine it in a kiln (pearl ash). 4 ash -> 2 K2CO3, below the 0.6/ash of the electric route.
 mods.pyrotech.barrel.recipeBuilder()
     .name('susy:wood_ash_leach')
     .input(ore('dustWoodAsh'), ore('dustWoodAsh'), ore('dustWoodAsh'), ore('dustWoodAsh'))
