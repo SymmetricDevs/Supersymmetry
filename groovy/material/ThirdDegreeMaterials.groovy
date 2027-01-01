@@ -976,21 +976,21 @@ class ThirdDegreeMaterials {
                 .flags(DISABLE_DECOMPOSITION)
                 .build()
 
-        TrimethylGalliumSolution = new Material.Builder(24152, SuSyUtility.susyId('trimethyl_gallium_solution'))
+        TrimethylgalliumSolution = new Material.Builder(24152, SuSyUtility.susyId('trimethylgallium_solution'))
                 .liquid()
-                .components(TrimethylGallium, Toluene)
+                .components(Trimethylgallium, Toluene)
                 .color(0x424242)
                 .build()
 
-        TrimethylGalliumSolution.setFormula('Ga(CH3)33(C6H5CH3)', true)
+        TrimethylgalliumSolution.setFormula('Ga(CH3)33(C6H5CH3)', true)
 
-        TrimethylIndiumSolution = new Material.Builder(24153, SuSyUtility.susyId('trimethyl_indium_solution'))
+        TrimethylindiumSolution = new Material.Builder(24153, SuSyUtility.susyId('trimethylindium_solution'))
                 .liquid()
-                .components(TrimethylIndium, Toluene)
+                .components(Trimethylindium, Toluene)
                 .color(0x3b2f61)
                 .build()
 
-        TrimethylIndiumSolution.setFormula('In(CH3)3(C6H5CH3)', true)
+        TrimethylindiumSolution.setFormula('In(CH3)3(C6H5CH3)', true)
 
         DiallyldimethylammoniumChlorideSolution = new Material.Builder(24154, SuSyUtility.susyId('diallyldimethylammonium_chloride_solution'))
                 .liquid()
@@ -1524,5 +1524,91 @@ class ThirdDegreeMaterials {
                 .build()
 
         PolyhydroxystyreneResist.setFormula('(?)(C6H10O3)3(C4H10O2)', true)
+
+        CrudeTerpineol = new Material.Builder(24264, SuSyUtility.susyId('crude_terpineol'))
+                .liquid()
+                .components(Terpineol * 8, Limonene, Water)
+                .colorAverage()
+                .build()
+
+        EthylCelluloseSuspension = new Material.Builder(24265, SuSyUtility.susyId('ethyl_cellulose_suspension'))
+                .liquid()
+                .components(EthylCellulose * 2, Salt * 11, SodiumHydroxide, Water * 22)
+                .colorAverage()
+                .build()
+
+        EthylCelluloseWaste = new Material.Builder(24266, SuSyUtility.susyId('ethyl_cellulose_waste'))
+                .liquid()
+                .components(Ethanol * 2, DiethylEther * 2, Chloroethane * 7, Water * 9)
+                .colorAverage()
+                .build()
+
+        NeutralizedEthylCelluloseSuspension = new Material.Builder(24267, SuSyUtility.susyId('neutralized_ethyl_cellulose_suspension'))
+                .liquid()
+                .components(EthylCellulose, Salt * 6, Water * 12)
+                .colorAverage()
+                .build()
+
+        CrudeDiethylzinc = new Material.Builder(24268, SuSyUtility.susyId('crude_diethylzinc'))
+                .gas(new FluidBuilder().temperature(390))
+                .components(Diethylzinc, Argon)
+                .colorAverage()
+                .build()
+
+        DilutedDiethylzinc = new Material.Builder(24269, SuSyUtility.susyId('diluted_diethylzinc'))
+                .gas(new FluidBuilder().temperature(390))
+                .components(Diethylzinc, Hydrogen * 9999)
+                .color(0x4c5ea8)
+                .build()
+
+        DilutedDiethyltelluride = new Material.Builder(24270, SuSyUtility.susyId('diluted_diethyltelluride'))
+                .gas(new FluidBuilder().temperature(410))
+                .components(Diethyltelluride, Hydrogen * 99)
+                .color(0xa1d6a9)
+                .build()
+
+        DilutedSilane = new Material.Builder(24271, SuSyUtility.susyId('diluted_silane'))
+                .gas()
+                .components(Silane, Hydrogen * 999)
+                .color(0x7b8f83)
+                .build()
+
+        DilutedPhosphine = new Material.Builder(24272, SuSyUtility.susyId('diluted_phosphine'))
+                .gas()
+                .components(Phosphine, Hydrogen * 9999)
+                .color(0x728ba8)
+                .build()
+
+        DilutedDiborane = new Material.Builder(24273, SuSyUtility.susyId('diluted_diborane'))
+                .gas()
+                .components(Diborane, Hydrogen * 9999)
+                .color(0x83a699)
+                .build()
+
+        DilutedCarbonTetrabromide = new Material.Builder(24274, SuSyUtility.susyId('diluted_carbon_tetrabromide'))
+                .gas(new FluidBuilder().temperature(368))
+                .components(CarbonTetrabromide, Hydrogen * 9)
+                .colorAverage()
+                .build()
+
+        DilutedBismethylcyclopentadienylBeryllium = new Material.Builder(24275, SuSyUtility.susyId('diluted_bismethylcyclopentadienyl_beryllium'))
+                .gas(new FluidBuilder().temperature(506))
+                .components(BismethylcyclopentadienylBeryllium, Hydrogen * 999)
+                .color(0x9fd68c)
+                .build()
+
+        SodiumMethylcyclopentadienideSolution = new Material.Builder(24276, SuSyUtility.susyId('sodium_methylcyclopentadienide_solution'))
+                .liquid()
+                .components(Sodium * 1, Carbon * 6, Hydrogen * 7, DiethylEther)
+                .colorAverage()
+                .build()
+
+        SodiumMethylcyclopentadienideSolution.setFormula('(C6H7Na)(C4H10O)', true)
+
+        BismethylcyclopentadienylBerylliumSolution = new Material.Builder(24277, SuSyUtility.susyId('bismethylcyclopentadienyl_beryllium_solution'))
+                .liquid()
+                .components(BismethylcyclopentadienylBeryllium, DiethylEther * 2)
+                .colorAverage()
+                .build()
     }
 }

@@ -106,7 +106,7 @@ DISTILLERY.recipeBuilder()
     .buildAndRegister()
 
 VACUUM_DT.recipeBuilder()
-    .inputs(metaitem('dustRosin'))
+    .inputs(metaitem('dustRosin') * 3)
     .outputs(metaitem('dustAbieticAcid'))
     .duration(40)
     .EUt(VA[LV])

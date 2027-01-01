@@ -59,6 +59,9 @@ MAT = {
     'epi':      dict(kind='semi', rgb=(100, 102, 114)),
     'sige':     dict(kind='semi', rgb=(118, 108, 96)),
     'gaas':     dict(kind='semi', rgb=(88, 92, 70)),
+    'ingap':    dict(kind='semi', rgb=(104, 84, 74)),
+    'alinp':    dict(kind='semi', rgb=(112, 100, 84)),
+    'algaas':   dict(kind='semi', rgb=(96, 96, 78)),
     'ge':       dict(kind='semi', rgb=(118, 118, 124)),
     'quartz':   dict(kind='opaque', rgb=(214, 216, 222)),
     'sio2':     dict(kind='film', n=1.0),
@@ -85,6 +88,7 @@ MAT = {
     'ag':       dict(kind='metal', rgb=(218, 218, 224)),
     'au':       dict(kind='metal', rgb=(222, 180, 64)),
     'ausb':     dict(kind='metal', rgb=(206, 170, 86)),
+    'auge':     dict(kind='metal', rgb=(214, 176, 92)),
     'solder':   dict(kind='metal', rgb=(186, 188, 190), matte=True),
     'bump':     dict(kind='metal', rgb=(204, 206, 210)),
     'ni2si':    dict(kind='opaque', rgb=(104, 98, 104)),
@@ -129,9 +133,25 @@ DEPOSIT = {
     'titanium_nitride': 'tin', 'titanium_aluminide': 'tial', 'tungsten': 'w',
     'aluminium': 'al', 'copper': 'cu', 'tantalum': 'ta', 'tantalum_nitride': 'tan', 'titanium': 'ti',
     'nickel': 'ni', 'platinum': 'pt', 'cobalt': 'co', 'chromium': 'cr', 'silver': 'ag', 'gold': 'au',
-    'gold_antimony': 'ausb', 'nichrome': 'nicr',
+    'gold_antimony': 'ausb', 'gold_germanium': 'auge', 'nichrome': 'nicr', 'germanium': 'ge',
 }
 EPI_DOPING = {'p_doped_silicon': 'p', 'n_doped_silicon': 'n'}
+
+# Doped CVD keys ('heavily_n_doped_indium_gallium_phosphide', ...) -> (layer token, dopant type)
+COMPOUND_SEMI = [('aluminium_gallium_arsenide', 'algaas'), ('gallium_arsenide', 'gaas'),
+                 ('indium_gallium_phosphide', 'ingap'), ('aluminium_indium_phosphide', 'alinp'),
+                 ('indium_aluminium_phosphide', 'alinp'), ('silicon_germanium', 'sige'),
+                 ('germanium', 'ge'), ('silicon', 'epi')]
+
+
+def deposit_token(mat):
+    if mat in DEPOSIT and mat not in EPI_DOPING:
+        return DEPOSIT[mat], EPI_DOPING.get(mat)
+    for key, tok in COMPOUND_SEMI:
+        if mat.endswith(key):
+            dt = 'n' if 'n_doped' in mat else 'p' if 'p_doped' in mat else None
+            return tok, dt
+    return DEPOSIT.get(mat, mat.split('.')[0]), EPI_DOPING.get(mat)
 
 ETCH = {
     'silicon_nitride': {'si3n4'},
@@ -296,6 +316,8 @@ def describe(r, out):
     if m == 'ion_implantation':
         src = args[3] if meth == 'generateIonImplantationRecipes' else (fl[0] if fl else 'phosphine')
         return ('implant', dict(type=DOPANT_TYPE.get(src, 'n'), source=src))
+    if m == 'evaporation_deposition' and meth is None and any('Dioxide' in i for i in r['inputs']):
+        return ('deposit', dict(material='silicon_dioxide', thickness=1.6))  # e-beam evaporated oxide ARC stack
     if m == 'sputter_deposition' or m == 'evaporation_deposition':
         if meth == 'generateSputteringRecipe' and isinstance(args[2], dict):
             # sequential stacks (Ta/Cu, Ti/Ni/Ag) vs alloy targets (Al-1%Si, Al-0.5%Cu): drop minor constituents
@@ -599,8 +621,7 @@ def apply(graph, state, item, op, params):
         if s.snapshot is None and not s.back:
             s.snapshot = {p: list(v) for p, v in s.stack.items()}
         if op == 'deposit':
-            tok = DEPOSIT.get(params['material'], params['material'].split('.')[0])
-            dt = EPI_DOPING.get(params['material'])
+            tok, dt = deposit_token(params['material'])
             layer = T(tok, params['thickness'], 0.3 if dt == 'n' else 0.0, 0.3 if dt == 'p' else 0.0)
             for p in s.pixels:
                 s.stack[p].append(layer)

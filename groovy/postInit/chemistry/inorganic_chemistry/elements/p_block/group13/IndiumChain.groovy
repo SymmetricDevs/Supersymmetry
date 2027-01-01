@@ -128,3 +128,24 @@ ELECTROLYTIC_CELL.recipeBuilder()
     .EUt(VA[MV])
     .duration(100)
     .buildAndRegister()
+
+// Trimethylindium
+
+BR.recipeBuilder()
+    .notConsumable(fluid('argon') * 1000)
+    .fluidInputs(fluid('trimethylaluminium') * 1000)
+    .inputs(ore('dustIndiumChloride') * 4)
+    .fluidInputs(fluid('toluene') * 1000)
+    .outputs(metaitem('dustAluminiumChloride') * 4)
+    .fluidOutputs(fluid('trimethylindium_solution') * 2000)
+    .duration(200)
+    .EUt(VA[MV])
+    .buildAndRegister();
+
+VACUUM_DT.recipeBuilder()
+    .fluidInputs(fluid('trimethylindium_solution') * 2000)
+    .fluidOutputs(fluid('trimethylindium') * 1000)
+    .fluidOutputs(fluid('toluene') * 1000)
+    .EUt(VA[MV])
+    .duration(1000)
+    .buildAndRegister()
