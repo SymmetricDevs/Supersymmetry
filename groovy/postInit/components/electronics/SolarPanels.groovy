@@ -9,6 +9,8 @@ import globals.semiconductors.Packaging
 import globals.semiconductors.Doping
 import globals.semiconductors.Mechanicals
 
+import gregtech.api.metatileentity.multiblock.CleanroomType
+
 // Fire-through dielectric paste & stencil
 
 MIXER.recipeBuilder()
