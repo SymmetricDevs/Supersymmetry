@@ -373,13 +373,7 @@ for (item in furnace_removals) {
         furnace.removeByInput(item);
 }
 
-mods.pyrotech.pit_kiln.removeAll()
-mods.pyrotech.stone_kiln.removeAll()
-mods.pyrotech.brick_kiln.removeAll()
-mods.pyrotech.anvil.removeAll()
-mods.pyrotech.barrel.removeAll()
-mods.pyrotech.stone_oven.removeAll()
-mods.pyrotech.brick_oven.removeAll()
+// The pit/stone/brick kiln, anvil, barrel and oven registries are cleared in prePostInit/PyrotechRemovals.groovy
 
 // Util closures
 def kiln_add = { String name, IIngredient itemInput, ItemStack output, int burnTime, ArrayList<ItemStack> failureOutput,

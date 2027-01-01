@@ -941,6 +941,9 @@ class SuSyMaterials {
     public static Material RWGSCatalyst
     public static Material BurnedGas
     public static Material FlammableGas
+    public static Material FireThroughDielectricPaste
+    public static Material WoodAshLeach
+    public static Material CrudePotash
 
     // Petrochem Materials
 
@@ -1132,7 +1135,6 @@ class SuSyMaterials {
     public static Material CokingEffluents
     public static Material RPOne
     public static Material DehexanizedNaphtha
-    public static Material SodiumMethylcyclopentadienide
     public static Material BismethylcyclopentadienylBeryllium
 
     // First Degree Materials A
@@ -2151,6 +2153,7 @@ class SuSyMaterials {
     public static Material WetSupportedCalciumAluminateNickel
     public static Material SupportedCalciumAluminateNickel
     public static Material PhosphoricChromicAcidSolution
+    public static Material TelluriteGlassBlend
 
     // Organic Chemistry Materials
 

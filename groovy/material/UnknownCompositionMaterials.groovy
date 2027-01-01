@@ -3994,15 +3994,24 @@ class UnknownCompositionMaterials {
                 .build()
 
         BurnedGas = new Material.Builder(4835, SuSyUtility.susyId('burned_gas'))
-                .gas()
+                .gas(new FluidBuilder().acidic())
                 .color(0x8b4513)
-                .flags(ACIDIC)
                 .build()
 
         FlammableGas = new Material.Builder(4836, SuSyUtility.susyId('flammable_gas'))
                 .gas()
                 .color(0xffa500)
                 .flags(FLAMMABLE)
+                .build()
+
+        WoodAshLeach = new Material.Builder(4837, SuSyUtility.susyId('wood_ash_leach'))
+                .liquid()
+                .color(0x7a5230)
+                .build()
+
+        CrudePotash = new Material.Builder(4838, SuSyUtility.susyId('crude_potash'))
+                .dust()
+                .color(0x9c8a74)
                 .build()
         
         Zincite.setFormula("(?)(ZnO)", true)
