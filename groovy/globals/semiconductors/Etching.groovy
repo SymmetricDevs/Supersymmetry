@@ -95,7 +95,8 @@ class Etching {
             new Etchant("ultrapure_hydrofluoric_acid", "acidic_wastewater", MV, 40, 4, false, false),
         ],
         tungsten: [
-            //new Etchant("plasma.carbon_tetrafluoride", EV, 10, 0.0167, true, true),
+            // Fluorine plasma, W leaves as volatile WF6. SF6 is one of the main etch gases for W (US8030205)
+            new Etchant(["sulfur_hexafluoride" : 60, "nitrogen" : 10, "argon" : 30], ["corrosive_gas" : 100], EV, 16.7, true, true),
             new Etchant("hydrogen_peroxide_solution", "wastewater", MV, 40, 4, false, false),
         ],
         copper: [
@@ -118,6 +119,8 @@ class Etching {
             new Etchant("aqua_regia", "acidic_wastewater", MV, 50, 2, false, false),
         ],
         titanium_nitride: [
+            // BCl3-based with a small Cl2 addition to speed up the chemical etch, Ti leaves as volatile TiCl4 (US8030205)
+            new Etchant(["boron_trichloride" : 70, "chlorine" : 10, "argon" : 20], ["corrosive_gas" : 100], EV, 16.7, true, true),
             new Etchant("nitric_acid", "acidic_wastewater", MV, 50, 2, false, false),
             new Etchant("ultrapure_hydrofluoric_acid", "acidic_wastewater", MV, 50, 4, false, false),
         ],
@@ -134,6 +137,10 @@ class Etching {
             // Strips unreacted cobalt selectively over CoSi after the first salicide RTA;
             // nitration mixture stands in for the SPM (H2SO4/H2O2) piranha strip used industrially
             new Etchant("nitration_mixture", "acidic_wastewater", HV, 50, 10, false, false)
+        ],
+        titanium_silicide: [
+            // NH4OH/H2O2 (SC-1 type) strip of unreacted Ti and TiN, selective over TiSi2 (US6139759, US5888903)
+            new Etchant(["ammonia_solution" : 10, "ultrapure_hydrogen_peroxide_solution" : 40], ["wastewater" : 50], HV, 10, false, false)
         ],
         silicon_bosch: [
             new Etchant(["sulfur_hexafluoride" : 50, "octafluorocyclobutane" : 30, "argon" : 20], ["corrosive_gas" : 100], EV, 400, true, true)

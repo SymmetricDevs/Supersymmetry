@@ -293,6 +293,7 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(1003, "electrolyte_paper")
         addItem(1004, "hot_steel_plate")
         addItem(1005, "hot_steel_rod")
+        addItem(1006, "bowl.potash")
 
         addItem(1100, "steam.piston")
         addItem(1101, "steam.motor")
@@ -478,6 +479,8 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(2876, "component.resistor.metal_film")
         addItem(2877, "component.photodiode")
 
+        addItem(2878, "screen_printing.pattern.monosilicon_photovoltaic")
+
         // circuit overhaul dies 2950 - 3000
         addItem(2954, "die.diode.alloy")
         addItem(2955, "die.diode.planar")
@@ -622,9 +625,6 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(5017, "stencil.bjt_ulpic")
         addItem(5018, "stencil.bjt_lpic")
         addItem(5019, "stencil.bjt_pic")
-
-
-
         addItem(5020, "mask.blank")
         addItem(5021, "stencil.photodiode")
         addItem(5022, "stencil.diode.planar")
@@ -660,7 +660,7 @@ eventManager.listen { PostMaterialEvent event ->
             'mask_set.bcd_pic',
             'mask_set.bcd_hpic',
             'mask.substrate_ev',
-            'mask.multijunction_photovoltaic'
+            'mask_set.multijunction_photovoltaic'
         ]
 
         def stages = ['exposed', 'developed', 'etched']
@@ -856,6 +856,7 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(7516, "boule.germanium.n_doped")
         addItem(7517, "boule.gallium_arsenide.n_doped")
         addItem(7518, "boule.indium_phosphide")
+        addItem(7519, "boule.germanium.p_doped")
 
         //Wafers 8000-9000
         /*
@@ -876,6 +877,10 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(8014, "wafer.raw.silicon")
         addItem(8015, "wafer.treated.silicon")
         */
+
+        addItem(8013, "wafer.germanium.p_doped")
+        addItem(8014, "wafer.germanium.p_doped.polished")
+        addItem(8015, "wafer.germanium.p_doped.raw")
 
         // new wafers in overhaul; not going to delete any already existing materials
         // ^ you might not, but i will -j3k
@@ -942,8 +947,13 @@ eventManager.listen { PostMaterialEvent event ->
         toadd_list.add("cell.monosilicon_photovoltaic")
 
         // Multijunction photovoltaic cells
-        registerWaferSteps("multijunction_photovoltaic", 25, [start: 1, photoresist: [21]])
-        toadd_list.add("mask.multijunction_photovoltaic")
+        // Registered by hand to keep every later wafer ID stable: the old 25-step chain took 27 slots here.
+        // The 22 steps plus five resist variants fill them; step_eighteen.deposited is appended at the end of toadd_list.
+        registerWaferSteps("multijunction_photovoltaic", 22, [start: 1])
+        ['fifteen.coated', 'fifteen.exposed', 'fifteen.deposited', 'eighteen.coated', 'eighteen.exposed'].each {
+            toadd_list.add("wafer.multijunction_photovoltaic.step_" + it)
+        }
+        toadd_list.add("mask_set.multijunction_photovoltaic") // listed by hand (not mask: true) to keep its original slot
         toadd_list.add("cell.multijunction_photovoltaic")
 
         // Photodiodes
@@ -986,6 +996,9 @@ eventManager.listen { PostMaterialEvent event ->
             bsg:         [4],
             psg:         [10]])
 
+        // Overflow from the multijunction photovoltaic chain; appended here so earlier IDs do not shift
+        toadd_list.add("wafer.multijunction_photovoltaic.step_eighteen.deposited")
+
         log.infoMC("adding " + toadd_list.size() + " wafer metaitems")
         def start = 8250
         for (name in toadd_list) {
@@ -1010,6 +1023,7 @@ eventManager.listen { PostMaterialEvent event ->
         addItem(8987, "target.chromium")
         addItem(8988, "target.tantalum_nitride")
         addItem(8989, "target.cobalt")
+        addItem(8990, "target.gold_germanium")
 
         //Crops 9000-10000
 

@@ -79,9 +79,9 @@ def generateNMOSFabrication(String componentName, int circ) {
 
     // Gate and gate oxide formation
     Deposition.generateSiliconDioxideGrowthRecipe('wafer.' + componentName + '.step_ten', 'wafer.' + componentName + '.step_eleven', 400, false)
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_eleven', 'wafer.' + componentName + '.step_twelve', 25, 'silicon')
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.' + componentName + '.step_eleven', 'wafer.' + componentName + '.step_twelve', 400, 'silicon')
     Lithography.generatePhotolithographyRecipes('wafer.' + componentName + '.step_twelve', 'wafer.' + componentName + '.step_thirteen', 'novolac_resist', 'mask_set.' + componentName, true)
-    Etching.generateWetEtchingRecipe('wafer.' + componentName + '.step_thirteen', 'wafer.' + componentName + '.step_fourteen', 'silicon', 400, false)
+    Etching.generateWetEtchingRecipe('wafer.' + componentName + '.step_thirteen', 'wafer.' + componentName + '.step_fourteen', 'silicon', 450, false)
     Lithography.generateResistStrippingRecipes('wafer.' + componentName + '.step_fourteen', 'wafer.' + componentName + '.step_fifteen', 1, false, true)
 
     // Source/drain doping
@@ -135,9 +135,9 @@ Etching.generateWetEtchingRecipe('wafer.nmos_dram.step_six', 'wafer.nmos_dram.st
 
 // Gate and gate oxide formation
 Deposition.generateSiliconDioxideGrowthRecipe('wafer.nmos_dram.step_seven', 'wafer.nmos_dram.step_eight', 400, false)
-Deposition.generateChemicalVaporDepositionRecipe('wafer.nmos_dram.step_eight', 'wafer.nmos_dram.step_nine', 25, 'silicon')
+Deposition.generateChemicalVaporDepositionRecipe('wafer.nmos_dram.step_eight', 'wafer.nmos_dram.step_nine', 400, 'silicon')
 Lithography.generatePhotolithographyRecipes('wafer.nmos_dram.step_nine', 'wafer.nmos_dram.step_ten', 'novolac_resist', 'mask_set.nmos_dram', true)
-Etching.generateWetEtchingRecipe('wafer.nmos_dram.step_ten', 'wafer.nmos_dram.step_eleven', 'silicon', 400, false)
+Etching.generateWetEtchingRecipe('wafer.nmos_dram.step_ten', 'wafer.nmos_dram.step_eleven', 'silicon', 450, false)
 Lithography.generateResistStrippingRecipes('wafer.nmos_dram.step_eleven', 'wafer.nmos_dram.step_twelve', 1, false, true)
 
 // Source/drain doping
@@ -361,7 +361,7 @@ CIRCUIT_ASSEMBLER.recipeBuilder()
     Doping.generateDriveInRecipe('wafer.bjt_pic_base.step_three', 'wafer.bjt_pic_base.step_four', 100)
 
     // N collector body epitaxy
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.bjt_pic_base.step_four', 'wafer.bjt_pic_base.step_five', 80, 'n_doped_silicon')
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.bjt_pic_base.step_four', 'wafer.bjt_pic_base.step_five', 3000, 'n_doped_silicon')
 
     // P+ isolation formation
     Lithography.generatePhotolithographyRecipes('wafer.bjt_pic_base.step_five', 'wafer.bjt_pic_base.step_six', 'novolac_resist', 'mask_set.bjt_pic_base', true)
@@ -405,7 +405,7 @@ CIRCUIT_ASSEMBLER.recipeBuilder()
     // Polysilicon resistor formation (shared by LPIC and PIC)
 
     // Deposit polysilicon, dope it to adjust sheet resistance, then pattern. Drive-in is deferred so it can co-anneal with the PNP body implant.
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.bjt_lpic.step_three', 'wafer.bjt_lpic.step_four', 20, 'silicon')
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.bjt_lpic.step_three', 'wafer.bjt_lpic.step_four', 100, 'silicon')
     Doping.generateIonImplantationRecipes('wafer.bjt_lpic.step_four', 'wafer.bjt_lpic.step_five', 100, 'phosphine')
     Lithography.generatePhotolithographyRecipes('wafer.bjt_lpic.step_five', 'wafer.bjt_lpic.step_six', 'novolac_resist', 'mask_set.bjt_lpic', true)
     Etching.generateWetEtchingRecipe('wafer.bjt_lpic.step_six', 'wafer.bjt_lpic.step_seven', 'silicon', 400, false)
@@ -417,9 +417,9 @@ CIRCUIT_ASSEMBLER.recipeBuilder()
     // LPIC (HV) BEOL
 
     // Deposit dielectric
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.bjt_lpic.step_nine', 'wafer.bjt_lpic.step_ten', 120, 'phosphosilicate_glass')
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.bjt_lpic.step_nine', 'wafer.bjt_lpic.step_ten', 600, 'phosphosilicate_glass')
     Lithography.generatePhotolithographyRecipes('wafer.bjt_lpic.step_ten', 'wafer.bjt_lpic.step_eleven', 'novolac_resist', 'mask_set.bjt_lpic', true)
-    Etching.generateWetEtchingRecipe('wafer.bjt_lpic.step_eleven', 'wafer.bjt_lpic.step_twelve', 'silicon_dioxide', 400, false)
+    Etching.generateWetEtchingRecipe('wafer.bjt_lpic.step_eleven', 'wafer.bjt_lpic.step_twelve', 'silicon_dioxide', 650, false)
     Lithography.generateResistStrippingRecipes('wafer.bjt_lpic.step_twelve', 'wafer.bjt_lpic.step_thirteen', 1, false, true)
 
     // Deposit diffusion barrier
@@ -453,9 +453,9 @@ CIRCUIT_ASSEMBLER.recipeBuilder()
     Lithography.generateResistStrippingRecipes('wafer.bjt_pic.step_seven', 'wafer.bjt_pic.step_eight', 1, false, true)
 
     // Interlayer dielectric (ILD)
-    Deposition.generateChemicalVaporDepositionRecipe('wafer.bjt_pic.step_eight', 'wafer.bjt_pic.step_nine', 120, 'phosphosilicate_glass')
+    Deposition.generateChemicalVaporDepositionRecipe('wafer.bjt_pic.step_eight', 'wafer.bjt_pic.step_nine', 600, 'phosphosilicate_glass')
     Lithography.generatePhotolithographyRecipes('wafer.bjt_pic.step_nine', 'wafer.bjt_pic.step_ten', 'novolac_resist', 'mask_set.bjt_pic', true)
-    Etching.generateWetEtchingRecipe('wafer.bjt_pic.step_ten', 'wafer.bjt_pic.step_eleven', 'silicon_dioxide', 400, false)
+    Etching.generateWetEtchingRecipe('wafer.bjt_pic.step_ten', 'wafer.bjt_pic.step_eleven', 'silicon_dioxide', 650, false)
     Lithography.generateResistStrippingRecipes('wafer.bjt_pic.step_eleven', 'wafer.bjt_pic.step_twelve', 1, false, true)
 
     // Second metal layer (M2) allows formation of capacitors and accomodates additional routing for the more complex PIC design

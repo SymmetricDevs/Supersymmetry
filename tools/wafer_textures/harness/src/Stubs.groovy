@@ -36,20 +36,34 @@ class Dummy {
 class Stack {
     String kind; String name; int amount = 1
     def multiply(x) { new Stack(kind: kind, name: name, amount: (x instanceof Number ? (int) x : 1) * amount) }
+    def multiply(Number x) { new Stack(kind: kind, name: name, amount: ((int) x) * amount) }
     def withNbt(Object... a) { this }
     def methodMissing(String n, args) { this }
     String toString() { kind + ':' + name }
 }
 class Builder {
     String map
-    Map r = [inputs: [], outputs: [], fluidInputs: [], fluidOutputs: [], notConsumable: [], chancedOutputs: []]
-    def inputs(Object... xs) { xs.flatten().each { r.inputs << str(it) }; this }
-    def outputs(Object... xs) { xs.flatten().each { r.outputs << str(it) }; this }
-    def fluidInputs(Object... xs) { xs.flatten().each { r.fluidInputs << str(it) }; this }
-    def fluidOutputs(Object... xs) { xs.flatten().each { r.fluidOutputs << str(it) }; this }
+    // Name-only lists are what generate.py reads; the *Stacks lists and the scalar fields below add the
+    // amounts, chances and machine settings that chain_costs.py needs
+    Map r = [inputs: [], outputs: [], fluidInputs: [], fluidOutputs: [], notConsumable: [], chancedOutputs: [],
+             inputStacks: [], outputStacks: [], fluidInputStacks: [], fluidOutputStacks: [], chancedOutputStacks: [],
+             duration: null, eut: null, circuit: null, cleanroom: null]
+    def inputs(Object... xs) { xs.flatten().each { r.inputs << str(it); r.inputStacks << stack(it) }; this }
+    def outputs(Object... xs) { xs.flatten().each { r.outputs << str(it); r.outputStacks << stack(it) }; this }
+    def fluidInputs(Object... xs) { xs.flatten().each { r.fluidInputs << str(it); r.fluidInputStacks << stack(it) }; this }
+    def fluidOutputs(Object... xs) { xs.flatten().each { r.fluidOutputs << str(it); r.fluidOutputStacks << stack(it) }; this }
     def notConsumable(Object... xs) { xs.flatten().each { r.notConsumable << str(it) }; this }
-    def chancedOutput(Object x, Object... rest) { r.chancedOutputs << str(x); this }
+    def chancedOutput(Object x, Object... rest) {
+        r.chancedOutputs << str(x)
+        r.chancedOutputStacks << (stack(x) + [chance: rest.length > 0 && rest[0] instanceof Number ? rest[0] : null])
+        this
+    }
+    def duration(Object t) { r.duration = t instanceof Number ? t : null; this }
+    def EUt(Object e) { r.eut = e instanceof Number ? e : null; this }
+    def circuitMeta(Object c) { r.circuit = c instanceof Number ? c : null; this }
+    def cleanroom(Object c) { r.cleanroom = c instanceof gregtech.api.metatileentity.multiblock.CleanroomType ? c.name : String.valueOf(c); this }
     static String str(x) { x instanceof Stack ? x.kind + ':' + x.name : String.valueOf(x) }
+    static Map stack(x) { [id: str(x), amount: x instanceof Stack ? x.amount : 1] }
     def buildAndRegister() {
         r.map = map
         r.script = Stubs.currentScript

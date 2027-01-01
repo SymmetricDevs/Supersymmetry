@@ -312,7 +312,8 @@ DRYER.recipeBuilder()
     ['bcd_base', 19, 6],
     ['bcd_lpic', 3, 7],
     ['bcd_pic', 4, 8],
-    ['bcd_hpic', 5, 9]
+    ['bcd_hpic', 5, 9],
+    ['multijunction_photovoltaic', 2, 11] // front contact grid + ARC window
 ].each { name, maskCount, circuit ->
     ELECTRON_BEAM_LITHOGRAPHY.recipeBuilder()
         .circuitMeta(circuit)
@@ -356,8 +357,7 @@ DRYER.recipeBuilder()
 }
 
 [   //E-Beam Mask Singles
-    ['substrate_ev', 1, 10],
-    ['multijunction_photovoltaic', 1, 11]
+    ['substrate_ev', 1, 10]
 ].each { name, maskCount, circuit ->
     ELECTRON_BEAM_LITHOGRAPHY.recipeBuilder()
         .circuitMeta(circuit)

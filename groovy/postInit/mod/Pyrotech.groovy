@@ -373,13 +373,7 @@ for (item in furnace_removals) {
         furnace.removeByInput(item);
 }
 
-mods.pyrotech.pit_kiln.removeAll()
-mods.pyrotech.stone_kiln.removeAll()
-mods.pyrotech.brick_kiln.removeAll()
-mods.pyrotech.anvil.removeAll()
-mods.pyrotech.barrel.removeAll()
-mods.pyrotech.stone_oven.removeAll()
-mods.pyrotech.brick_oven.removeAll()
+// The pit/stone/brick kiln, anvil, barrel and oven registries are cleared in prePostInit/PyrotechRemovals.groovy
 
 // Util closures
 def kiln_add = { String name, IIngredient itemInput, ItemStack output, int burnTime, ArrayList<ItemStack> failureOutput,
@@ -1366,23 +1360,6 @@ mods.gregtech.coke_oven.recipeBuilder()
         .fluidOutputs(fluid('creosote') * 1125)
         .duration(900)
         .buildAndRegister()
-
-// Slag glass
-ALLOY_SMELTER.recipeBuilder()
-        .inputs(item('pyrotech:slag') * 9)
-        .notConsumable(metaitem('shape.mold.block'))
-        .outputs(item('pyrotech:slag_glass'))
-        .duration(100)
-        .EUt(VA[LV])
-        .buildAndRegister();
-
-ALLOY_SMELTER.recipeBuilder()
-        .inputs(item('pyrotech:pile_slag'))
-        .notConsumable(metaitem('shape.mold.block'))
-        .outputs(item('pyrotech:slag_glass'))
-        .duration(100)
-        .EUt(VA[LV])
-        .buildAndRegister();
 
 // Brick series for deco
 COMPRESSOR.recipeBuilder()
