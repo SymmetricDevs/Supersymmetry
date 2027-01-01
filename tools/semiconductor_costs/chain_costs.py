@@ -275,6 +275,9 @@ def main():
     rs = Recipes(recipes, [m for m in a.prefer.split(',') if m])
     chains = build_chains(rs, a.chain)
     text = report(rs, chains, a.by_machine)
+    for path in (a.out, a.json):
+        if path and os.path.dirname(path):
+            os.makedirs(os.path.dirname(path), exist_ok=True)
     if a.out:
         with open(a.out, 'w') as f:
             f.write(text + '\n')
