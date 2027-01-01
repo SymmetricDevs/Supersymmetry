@@ -315,7 +315,7 @@ BCR.recipeBuilder()
 
 // Chloroethane
 
-FBR.recipeBuilder()
+FIXED_BR.recipeBuilder()
     .notConsumable(ore('catalystBedSupportedAluminiumChloride'))
     .fluidInputs(fluid('hydrogen_chloride') * 50)
     .fluidInputs(fluid('ethylene') * 50)
